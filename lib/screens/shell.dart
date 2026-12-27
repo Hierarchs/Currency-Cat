@@ -17,6 +17,7 @@ import 'folders_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
 import 'split_screen.dart';
+import 'translate_screen.dart';
 import 'unit_screen.dart';
 
 /// Lets any screen switch to another one.
@@ -148,6 +149,7 @@ class _ShellState extends State<Shell> {
           Tool.weight => UnitScreen(Kind.weight, preset: preset),
           Tool.distance => UnitScreen(Kind.distance, preset: preset),
           Tool.volume => UnitScreen(Kind.volume, preset: preset),
+          Tool.translate => const TranslateScreen(),
           Tool.split => const SplitScreen(),
           Tool.folders => FoldersScreen(openId: _folder),
         },

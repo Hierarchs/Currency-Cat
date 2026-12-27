@@ -10,10 +10,10 @@ The home screen shows saved favorites. Along the top are a drop-down menu of
 everything and a calculator, whose answer can go straight into the open screen.
 Bill splits can be filed in folders, counting one person's share or all of it.
 On Android there's a home screen widget with number keys, which converts without
-opening the app.
+opening the app. A translator covers English, Spanish, Chinese, French, German,
+Korean and Japanese, and works offline once a language is downloaded.
 
-**Planned:** translator, receipt scanning, friend groups, iPhone widget, final
-mascot art.
+**Planned:** receipt scanning, friend groups, iPhone widget, final mascot art.
 
 ## Run it
 
@@ -41,6 +41,23 @@ mascot art.
   tested against `android/app/src/test/resources/widget_cases.json`.
 - Android tests: `flutter build apk` once, then in `android` run
   `./gradlew :app:testDebugUnitTest`.
+
+## The translator
+
+- Translation is powered by Google Translate, through
+  [ML Kit](https://developers.google.com/ml-kit/language/translation), which runs
+  on the phone. See Google's [Cloud Translation](https://cloud.google.com/translate)
+  site for more.
+- Each language is a download of 35 to 48 MB. English comes built in, and Google
+  goes through it to get between two other languages.
+- To add a language, add a line to `lib/logic/language.dart`.
+- [Google's rules](https://developers.google.com/ml-kit/language/translation/translation-terms)
+  require its badge beside every translation, the words "Translate with Google"
+  on whatever starts one, and a mention of Google Translate with a link to Cloud
+  Translation in the store description.
+- The words stay on the phone, but ML Kit sends Google
+  [technical details](https://developers.google.com/ml-kit/android-data-disclosure).
+  The store's data safety form has to say so.
 
 ## Layout
 

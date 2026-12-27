@@ -12,6 +12,7 @@ enum Outfit {
   scientist,
   waiter,
   archivist,
+  interpreter,
 }
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
@@ -162,8 +163,35 @@ class _CatPainter extends CustomPainter {
     );
   }
 
+  void _label(Canvas c, String text, Color color, double top) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontFamily: 'DM Sans',
+          fontSize: 13,
+          height: 1,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(c, Offset(50 - tp.width / 2, top));
+  }
+
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.interpreter:
+        // A speech bubble, coming from the mouth.
+        final bubble = Path.combine(
+          PathOperation.union,
+          Path()..addRRect(_box(29, 75, 42, 20, 7)),
+          _poly([51, 70, 48, 78, 59, 78]),
+        );
+        c.drawPath(bubble, _f(Colors.white));
+        c.drawPath(bubble, _s(const Color(0xFFC9D6E2), 1.2));
+        _label(c, '¡Hola!', const Color(0xFF2B5C8A), 79);
       case Outfit.archivist:
         // Hugging a folder with papers sticking out.
         c.drawPath(_poly([35, 73, 63, 71, 64, 82, 36, 84]), _f(Colors.white));
@@ -236,20 +264,7 @@ class _CatPainter extends CustomPainter {
         }
       case Outfit.runner:
         c.drawRRect(_box(33, 72, 34, 16, 4), _f(Colors.white));
-        final tp = TextPainter(
-          text: const TextSpan(
-            text: '09',
-            style: TextStyle(
-              fontFamily: 'DM Sans',
-              fontSize: 13,
-              height: 1,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF3B4A8C),
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        tp.paint(c, Offset(50 - tp.width / 2, 74));
+        _label(c, '09', const Color(0xFF3B4A8C), 74);
         for (final x in [29.0, 54.0]) {
           c.drawRRect(_box(x, 90, 18, 9, 4), _f(const Color(0xFFE0483E)));
           c.drawRRect(_box(x, 96, 18, 3, 1.5), _f(Colors.white));
@@ -285,6 +300,28 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.interpreter:
+        // A headset with a microphone.
+        c.drawPath(
+          Path()
+            ..moveTo(15, 46)
+            ..cubicTo(15, 12, 85, 12, 85, 46),
+          _s(const Color(0xFF353C44), 5),
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(15, 54)
+            ..quadraticBezierTo(17, 69, 34, 66),
+          _s(const Color(0xFF353C44), 2.6),
+        );
+        c.drawOval(_oval(36, 65.5, 8, 5.5), _f(const Color(0xFF353C44)));
+        for (final x in [15.0, 85.0]) {
+          c.drawRRect(
+            _box(x - 6, 39, 12, 19, 5.5),
+            _f(const Color(0xFF353C44)),
+          );
+          c.drawRRect(_box(x - 3, 43, 6, 11, 3), _f(const Color(0xFF4E8FC7)));
+        }
       case Outfit.archivist:
         final frame = _s(const Color(0xFF7A2E3A), 2.8);
         for (final x in [35.0, 65.0]) {

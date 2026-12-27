@@ -9,13 +9,16 @@ import '../logic/rates.dart';
 import '../logic/split.dart';
 import 'currencies.dart';
 import 'rates_store.dart';
+import 'translator.dart';
 
 /// Everything the screens share: current rates and the user's saved choices.
 class AppState extends ChangeNotifier {
-  AppState(this.prefs, this.store, this.rates);
+  AppState(this.prefs, this.store, this.rates, {TranslationEngine? engine})
+    : translator = Translator(engine ?? GoogleEngine());
 
   final SharedPreferences prefs;
   final RatesStore store;
+  final Translator translator;
   Rates rates;
   bool updating = false;
 
@@ -32,10 +35,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  static Future<AppState> create({RatesStore? store}) async {
+  static Future<AppState> create({
+    RatesStore? store,
+    TranslationEngine? engine,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     final s = store ?? RatesStore(prefs);
-    return AppState(prefs, s, await s.load());
+    return AppState(prefs, s, await s.load(), engine: engine);
   }
 
   /// Called on launch and whenever the app comes back to the front.

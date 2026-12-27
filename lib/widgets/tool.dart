@@ -11,6 +11,7 @@ enum Tool {
   weight('Weight', Outfit.gym, Color(0xFFD5DBE1)),
   distance('Distance', Outfit.runner, Color(0xFFCBD3F0)),
   volume('Volume', Outfit.scientist, Color(0xFFCDE8C9)),
+  translate('Translate', Outfit.interpreter, Color(0xFFBFDDF6)),
   split('Bill split', Outfit.waiter, Color(0xFFE6CFEE)),
   folders('Folders', Outfit.archivist, Color(0xFFE2E6A6));
 

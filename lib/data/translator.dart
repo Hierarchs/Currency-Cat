@@ -1,0 +1,119 @@
+import 'package:flutter/foundation.dart';
+import 'package:google_mlkit_translation/google_mlkit_translation.dart';
+
+import '../logic/language.dart';
+
+/// What does the translating, so tests can stand in for it.
+abstract interface class TranslationEngine {
+  Future<bool> has(Language language);
+  Future<void> download(Language language);
+  Future<void> delete(Language language);
+  Future<String> translate(String text, Language from, Language to);
+}
+
+/// Google's translator, running on the phone. Each language is a download of
+/// 35 to 48 MB, and after that it works offline.
+class GoogleEngine implements TranslationEngine {
+  final _models = OnDeviceTranslatorModelManager();
+  OnDeviceTranslator? _translator;
+
+  static TranslateLanguage _google(Language l) =>
+      BCP47Code.fromRawValue(l.code)!;
+
+  @override
+  Future<bool> has(Language language) =>
+      _models.isModelDownloaded(language.code);
+
+  @override
+  Future<void> download(Language language) async {
+    // The button says how big it is, so mobile data is the user's choice.
+    if (!await _models.downloadModel(language.code, isWifiRequired: false)) {
+      throw StateError('${language.label} was not downloaded');
+    }
+  }
+
+  @override
+  Future<void> delete(Language language) => _models.deleteModel(language.code);
+
+  @override
+  Future<String> translate(String text, Language from, Language to) {
+    var t = _translator;
+    if (t == null ||
+        t.sourceLanguage != _google(from) ||
+        t.targetLanguage != _google(to)) {
+      t?.close();
+      t = _translator = OnDeviceTranslator(
+        sourceLanguage: _google(from),
+        targetLanguage: _google(to),
+      );
+    }
+    return t.translateText(text);
+  }
+}
+
+/// Whether a language is on the phone.
+enum Pack { checking, missing, downloading, failed, ready }
+
+/// Keeps track of the languages on the phone, and translates between them.
+class Translator extends ChangeNotifier {
+  Translator(this._engine);
+  final TranslationEngine _engine;
+
+  final _packs = <Language, Pack>{};
+  Pack pack(Language l) => _packs[l] ?? Pack.checking;
+
+  void _set(Language l, Pack p) {
+    if (_packs[l] == p) return;
+    _packs[l] = p;
+    notifyListeners();
+  }
+
+  /// Looks at what's on the phone. Downloads in progress carry on.
+  Future<void> check() => Future.wait([
+    for (final l in Language.values)
+      if (pack(l) != Pack.downloading) _check(l),
+  ]);
+
+  Future<void> _check(Language l) async {
+    var has = false;
+    try {
+      has = await _engine.has(l);
+    } catch (e) {
+      debugPrint('Could not check ${l.label}: $e');
+    }
+    if (pack(l) == Pack.downloading) return; // Started in the meantime.
+    if (has || pack(l) != Pack.failed) _set(l, has ? Pack.ready : Pack.missing);
+  }
+
+  Future<void> download(Language l) async {
+    if (pack(l) == Pack.downloading) return;
+    _set(l, Pack.downloading);
+    try {
+      await _engine.download(l);
+      _set(l, Pack.ready);
+    } catch (e) {
+      debugPrint('Could not download ${l.label}: $e');
+      _set(l, Pack.failed);
+    }
+  }
+
+  Future<void> delete(Language l) async {
+    try {
+      await _engine.delete(l);
+    } catch (e) {
+      debugPrint('Could not delete ${l.label}: $e');
+    }
+    await _check(l);
+  }
+
+  /// Line by line, so that line breaks stay where they were.
+  Future<String> translate(String text, Language from, Language to) async {
+    final lines = [
+      for (final line in text.trim().split('\n'))
+        line.trim().isEmpty
+            ? Future.value('')
+            : _engine.translate(line.trim(), from, to),
+    ];
+    return (await Future.wait(lines)).join('\n');
+  }
+}

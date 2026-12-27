@@ -522,11 +522,82 @@ class _ConvertCardsState extends State<ConvertCards> {
     super.dispose();
   }
 
+  @override
+  Widget build(BuildContext context) => SwapCards(
+    from: widget.from,
+    to: widget.to,
+    onSwap: widget.onSwap,
+    actions: [
+      FavoriteButton(widget.conversion),
+      FolderButton(widget.conversion),
+    ],
+  );
+}
+
+/// Two cards with a swap button between them. The lower one has the answer.
+class SwapCards extends StatefulWidget {
+  const SwapCards({
+    super.key,
+    required this.from,
+    required this.to,
+    required this.onSwap,
+    required this.actions,
+  });
+  final Widget from, to;
+  final VoidCallback onSwap;
+
+  /// Round buttons, down the side of the answer.
+  final List<Widget> actions;
+
+  @override
+  State<SwapCards> createState() => _SwapCardsState();
+}
+
+class _SwapCardsState extends State<SwapCards> with WidgetsBindingObserver {
+  Timer? _keyboardSettles;
+  bool _keyboardUp = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _keyboardSettles?.cancel();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  /// The keyboard would cover the answer on most phones, so once it's up the
+  /// cards move to the top of the page.
+  @override
+  void didChangeMetrics() {
+    _keyboardSettles?.cancel();
+    _keyboardSettles = Timer(const Duration(milliseconds: 100), () {
+      if (!mounted) return;
+      final up = View.of(context).viewInsets.bottom > 0;
+      if (up == _keyboardUp) return;
+      _keyboardUp = up;
+      if (up && _focus.hasFocus) {
+        Scrollable.ensureVisible(context, duration: motion, curve: easeOut);
+      }
+    });
+  }
+
+  /// Knows when something in the cards is being typed in.
+  final _focus = FocusNode(canRequestFocus: false, skipTraversal: true);
+
   /// Half turns so far, so the arrows keep spinning the same way.
   int _swaps = 0;
 
   @override
-  Widget build(BuildContext context) => _Overlap(
+  Widget build(BuildContext context) =>
+      Focus(focusNode: _focus, child: _cards(context));
+
+  Widget _cards(BuildContext context) => _Overlap(
     children: [
       // Leaves room for the button over the seam.
       Panel(
@@ -540,14 +611,8 @@ class _ConvertCardsState extends State<ConvertCards> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(child: widget.to),
-            const SizedBox(width: 8),
-            Column(
-              children: [
-                FavoriteButton(widget.conversion),
-                const SizedBox(height: 8),
-                FolderButton(widget.conversion),
-              ],
-            ),
+            if (widget.actions.isNotEmpty) const SizedBox(width: 8),
+            Column(spacing: 8, children: widget.actions),
           ],
         ),
       ),
