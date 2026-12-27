@@ -69,15 +69,17 @@ class _UnitScreenState extends State<UnitScreen> {
 
     return PageBody(
       title: kind.tool.title,
-      outfit: kind.tool.outfit,
-      beside: kind == Kind.volume
-          ? ChoiceRow(
-              options: const [('us', 'US sizes'), ('uk', 'UK sizes')],
-              selected: uk ? 'uk' : 'us',
-              onChanged: (s) => app.choose('volume_system', s),
-            )
-          : null,
+      tool: kind.tool,
       children: [
+        if (kind == Kind.volume) ...[
+          ChoiceRow(
+            scroll: true,
+            options: const [('us', 'US sizes'), ('uk', 'UK sizes')],
+            selected: uk ? 'uk' : 'us',
+            onChanged: (s) => app.choose('volume_system', s),
+          ),
+          const SizedBox(height: 12),
+        ],
         ConvertCards(
           onSwap: swap,
           conversion: v == null || v == 0
@@ -105,15 +107,15 @@ class _UnitScreenState extends State<UnitScreen> {
           ),
         ),
         const SectionTitle('In other units'),
-        for (final u in units)
-          if (u != from && u != to) ...[
-            ValueRow(
-              label: u.name,
-              value: '${inUnit(u)} ${u.symbol}',
-              onTap: () => set('to', u),
-            ),
-            const Divider(),
-          ],
+        RowsCard([
+          for (final u in units)
+            if (u != from && u != to)
+              ValueRow(
+                label: u.name,
+                value: '${inUnit(u)} ${u.symbol}',
+                onTap: () => set('to', u),
+              ),
+        ]),
       ],
     );
   }

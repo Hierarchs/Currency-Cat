@@ -10,6 +10,7 @@ import '../logic/split.dart';
 import '../screens/shell.dart';
 import 'common.dart';
 import 'currency_picker.dart';
+import 'motion.dart';
 
 /// Files the current result into a folder.
 class FolderButton extends StatelessWidget {
@@ -17,9 +18,8 @@ class FolderButton extends StatelessWidget {
   final Conversion? conversion;
 
   @override
-  Widget build(BuildContext context) => IconButton(
+  Widget build(BuildContext context) => RoundButton(
     tooltip: 'Save to a folder',
-    color: Theme.of(context).colorScheme.primary,
     icon: const Icon(Icons.create_new_folder_outlined),
     onPressed: conversion == null
         ? null
@@ -68,13 +68,7 @@ Future<bool> _file(
   final app = AppScope.of(context);
   final shell = ShellScope.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final picked = await showModalBottomSheet<_Picked>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => picker,
-  );
+  final picked = await showSheet<_Picked>(context, (_) => picker);
   if (picked == null) return false;
   final (folder, note, person) = picked;
   app.putFolder(folder.adding(items(app, folder, note, person), app.rates));
@@ -144,9 +138,9 @@ class _FolderPickerState extends State<_FolderPicker> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         children: [
-          const Text('Save to a folder', style: _sheetTitle),
+          const Text('Save to a folder', style: sheetTitleStyle),
           const SizedBox(height: 4),
           Text(
             split != null
@@ -166,7 +160,8 @@ class _FolderPickerState extends State<_FolderPicker> {
               onChanged: (p) => setState(() => _person = p),
             ),
           ],
-          if (items.length == 1)
+          if (items.length == 1) ...[
+            const SizedBox(height: 16),
             TextField(
               controller: _note,
               textCapitalization: TextCapitalization.sentences,
@@ -176,36 +171,41 @@ class _FolderPickerState extends State<_FolderPicker> {
                 hintText: 'Ramen',
               ),
             ),
-          const SizedBox(height: 12),
-          for (final f in app.folders)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.folder_rounded),
-              title: Text(f.name, style: _rowTitle),
-              subtitle: Text(
-                split != null && f.holdsSplit(split.id)
-                    ? 'Already here. Saving again replaces it.'
-                    : folderSubtitle(f),
+          ],
+          const SizedBox(height: 16),
+          RowsCard([
+            for (final f in app.folders)
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                leading: const Icon(Icons.folder_rounded),
+                title: Text(f.name, style: _rowTitle),
+                subtitle: Text(
+                  split != null && f.holdsSplit(split.id)
+                      ? 'Already here. Saving again replaces it.'
+                      : folderSubtitle(f),
+                ),
+                onTap: () => _choose(f),
               ),
-              onTap: () => _choose(f),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+              leading: const Icon(Icons.add_rounded),
+              title: const Text('New folder', style: _rowTitle),
+              onTap: () async {
+                final f = await editFolder(
+                  context,
+                  currency: _suggestedCurrency,
+                );
+                if (f != null && mounted) _choose(f);
+              },
             ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.add_rounded),
-            title: const Text('New folder', style: _rowTitle),
-            onTap: () async {
-              final f = await editFolder(context, currency: _suggestedCurrency);
-              if (f != null && mounted) _choose(f);
-            },
-          ),
+          ]),
         ],
       ),
     );
   }
 }
 
-const _sheetTitle = TextStyle(fontWeight: FontWeight.w900, fontSize: 22);
-const _rowTitle = TextStyle(fontWeight: FontWeight.w700, fontSize: 17);
+const _rowTitle = TextStyle(fontWeight: FontWeight.w500, fontSize: 17);
 
 String folderSubtitle(Folder f) {
   final n = f.items.length;
@@ -350,13 +350,7 @@ Future<void> addSplitTo(BuildContext context, Folder folder) async {
 
 /// Types spending straight into [folder], without visiting the converter.
 Future<void> addSpending(BuildContext context, Folder folder) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => _SpendingSheet(folder),
-    );
+    showSheet<void>(context, (_) => _SpendingSheet(folder));
 
 class _SpendingSheet extends StatefulWidget {
   const _SpendingSheet(this.folder);
@@ -402,28 +396,41 @@ class _SpendingSheetState extends State<_SpendingSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         children: [
-          Text('Add spending to ${folder.name}', style: _sheetTitle),
-          const SizedBox(height: 12),
-          AmountField(
-            controller: _amount,
-            autofocus: true,
-            onChanged: (_) => setState(() {}),
-          ),
-          PickButton(
-            label:
-                '${currencyFlag(currency)}  $currency · ${currencyNames[currency]}',
-            onTap: () async {
-              final p = await pickCurrency(context, currency);
-              if (p != null && mounted) setState(() => _picked = p);
-            },
-          ),
-          if (currency != folder.currency)
-            Text(
-              usable ? '= ${c.answer(app.rates)}' : ' ',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          Text('Add spending to ${folder.name}', style: sheetTitleStyle),
+          const SizedBox(height: 16),
+          Panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AmountField(
+                  controller: _amount,
+                  autofocus: true,
+                  onChanged: (_) => setState(() {}),
+                ),
+                PickButton(
+                  label:
+                      '${currencyFlag(currency)}  $currency · ${currencyNames[currency]}',
+                  onTap: () async {
+                    final p = await pickCurrency(context, currency);
+                    if (p != null && mounted) setState(() => _picked = p);
+                  },
+                ),
+                if (currency != folder.currency) ...[
+                  const SizedBox(height: 12),
+                  RollingText(
+                    usable ? '= ${c.answer(app.rates)}' : ' ',
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ],
             ),
+          ),
+          const SizedBox(height: 10),
           TextField(
             controller: _note,
             textCapitalization: TextCapitalization.sentences,

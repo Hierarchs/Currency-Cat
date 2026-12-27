@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../logic/folder.dart';
-import '../widgets/cat.dart';
+import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/folder_sheet.dart';
+import '../widgets/motion.dart';
+import '../widgets/tool.dart';
 
 void _say(BuildContext context, String text, {VoidCallback? undo}) =>
     ScaffoldMessenger.of(context)
@@ -35,38 +37,36 @@ class FoldersScreen extends StatelessWidget {
     builder: (context, id, _) {
       final folders = AppScope.of(context).folders;
       final open = folders.where((f) => f.id == id).firstOrNull;
-      return IndexedStack(
-        index: open == null ? 0 : 1,
-        sizing: StackFit.expand,
-        children: [
-          DefaultTabController(
-            length: 2,
-            child: Column(
-              children: [
-                const TabBar(
-                  tabs: [
-                    Tab(text: 'Folders'),
-                    Tab(text: 'Recent'),
-                  ],
-                ),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      _FolderList(folders, onOpen: (id) => openId.value = id),
-                      const _Recent(),
-                    ],
+      return Entrance(
+        trigger: open?.id,
+        child: IndexedStack(
+          index: open == null ? 0 : 1,
+          sizing: StackFit.expand,
+          children: [
+            DefaultTabController(
+              length: 2,
+              child: Column(
+                children: [
+                  const PillTabs(['Folders', 'Recent']),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        _FolderList(folders, onOpen: (id) => openId.value = id),
+                        const _Recent(),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          if (open != null)
-            _FolderPage(
-              open,
-              key: ValueKey(open.id),
-              onClose: () => openId.value = null,
-            ),
-        ],
+            if (open != null)
+              _FolderPage(
+                open,
+                key: ValueKey(open.id),
+                onClose: () => openId.value = null,
+              ),
+          ],
+        ),
       );
     },
   );
@@ -80,7 +80,8 @@ class _FolderList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PageBody(
     title: 'Folders',
-    outfit: Outfit.archivist,
+    tool: Tool.folders,
+    compact: true,
     beside: FilledButton.icon(
       onPressed: () async {
         final app = AppScope.of(context);
@@ -104,27 +105,28 @@ class _FolderList extends StatelessWidget {
         ),
       for (final f in folders) ...[
         Panel(
+          padding: const EdgeInsets.all(14),
           onTap: () => onOpen(f.id),
           child: Row(
             children: [
-              Icon(
-                Icons.folder_rounded,
-                size: 36,
-                color: Theme.of(context).colorScheme.primary,
+              const CircleAvatar(
+                radius: 26,
+                backgroundColor: Color(0xFFE2E6A6),
+                foregroundColor: onPeach,
+                child: Icon(Icons.folder_rounded),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(f.name, style: cardTitleStyle),
                     Text(
-                      f.name,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
+                      folderSubtitle(f),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    Text(folderSubtitle(f)),
                   ],
                 ),
               ),
@@ -132,7 +134,7 @@ class _FolderList extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
       ],
     ],
   );
@@ -225,18 +227,26 @@ class _FolderPage extends StatelessWidget {
     final measured = f.measured;
     return PageBody(
       title: f.name,
-      outfit: Outfit.archivist,
+      tool: Tool.folders,
       beside: Wrap(
+        spacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           TextButton.icon(
             onPressed: onClose,
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            style: TextButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+              padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
+            ),
             icon: const Icon(Icons.arrow_back_rounded),
             label: const Text('All folders'),
           ),
           PopupMenuButton<_FolderAction>(
             tooltip: 'Folder options',
+            style: IconButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+              fixedSize: const Size.square(48),
+            ),
             onSelected: (a) => _onFolder(context, a),
             itemBuilder: (_) => const [
               PopupMenuItem(
@@ -262,10 +272,7 @@ class _FolderPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Total spent',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
+                const Text('Total spent', style: TextStyle(fontSize: 16)),
                 ResultText(f.spentText),
                 if (local != null)
                   Text(local, style: const TextStyle(fontSize: 16)),
@@ -273,16 +280,14 @@ class _FolderPage extends StatelessWidget {
             ),
           ),
         if (measured.isNotEmpty) ...[
-          if (f.hasSpending) const SizedBox(height: 12),
+          if (f.hasSpending) const SizedBox(height: 8),
           Panel(
-            strong: true,
+            strong: !f.hasSpending,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Added up',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
+                const Text('Added up', style: TextStyle(fontSize: 16)),
+                const SizedBox(height: 4),
                 for (final (label, total) in measured)
                   ValueRow(label: label, value: total, dense: true),
               ],
@@ -305,17 +310,18 @@ class _FolderPage extends StatelessWidget {
         ],
         const SizedBox(height: 12),
         if (f.items.isEmpty)
-          const Text(
+          const Hint(
             'Nothing here yet. Add spending above, or tap the folder button '
             'next to any result or saved bill to put it here.',
-            style: TextStyle(fontSize: 16),
           ),
         for (final s in f.items) ...[
-          Row(
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
+          Panel(
+            padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+            child: Row(
+              children: [
+                _face(s),
+                const SizedBox(width: 12),
+                Expanded(
                   child: _ItemText(
                     title: s.note.isEmpty ? s.question : s.note,
                     detail: [
@@ -325,43 +331,45 @@ class _FolderPage extends StatelessWidget {
                     value: f.valueOf(s),
                   ),
                 ),
-              ),
-              PopupMenuButton<_ItemAction>(
-                tooltip: 'Options for ${s.note.isEmpty ? s.question : s.note}',
-                onSelected: (a) => _onItem(context, a, s),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: _ItemAction.note,
-                    child: Text(s.note.isEmpty ? 'Add a note' : 'Edit note'),
-                  ),
-                  if (canMove)
-                    const PopupMenuItem(
-                      value: _ItemAction.move,
-                      child: Text('Move to another folder'),
+                PopupMenuButton<_ItemAction>(
+                  tooltip:
+                      'Options for ${s.note.isEmpty ? s.question : s.note}',
+                  onSelected: (a) => _onItem(context, a, s),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _ItemAction.note,
+                      child: Text(s.note.isEmpty ? 'Add a note' : 'Edit note'),
                     ),
-                  const PopupMenuItem(
-                    value: _ItemAction.delete,
-                    child: Text('Delete'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const Divider(),
-        ],
-        if (f.hasSpending) ...[
-          const SizedBox(height: 12),
-          Text(
-            'Each amount keeps the exchange rate from the day you converted it '
-            'or added the bill.',
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    if (canMove)
+                      const PopupMenuItem(
+                        value: _ItemAction.move,
+                        child: Text('Move to another folder'),
+                      ),
+                    const PopupMenuItem(
+                      value: _ItemAction.delete,
+                      child: Text('Delete'),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 8),
         ],
+        if (f.hasSpending)
+          const Hint(
+            'Each amount keeps the exchange rate from the day you converted it '
+            'or added the bill.',
+          ),
       ],
     );
   }
+}
+
+/// The cat for the kind of thing it is.
+Widget _face(SavedConversion s) {
+  final tool = s.split == null ? s.conversion.kind.tool : Tool.split;
+  return FaceIcon(tool.outfit, tool.color, size: 44);
 }
 
 class _ItemText extends StatelessWidget {
@@ -373,39 +381,24 @@ class _ItemText extends StatelessWidget {
   final String title, detail, value;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Flexible(
-        flex: 5,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              detail,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
+      SideBySide(
+        label: Text(
+          title,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
-      ),
-      const SizedBox(width: 10),
-      Flexible(
-        flex: 4,
-        child: Text(
+        value: Text(
           value,
           textAlign: TextAlign.end,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            fontFeatures: [FontFeature.tabularFigures()],
-          ),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
+      ),
+      const SizedBox(height: 2),
+      Text(
+        detail,
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
       ),
     ],
   );
@@ -478,11 +471,17 @@ class _RecentState extends State<_Recent> with AutomaticKeepAliveClientMixin {
         Expanded(
           child: PageBody(
             title: 'Recent',
-            outfit: Outfit.archivist,
+            tool: Tool.folders,
+            compact: true,
             beside: recents.isEmpty
                 ? null
                 : TextButton(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    style: TextButton.styleFrom(
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainer,
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                    ),
                     onPressed: () => setState(() {
                       _ticked.clear();
                       if (!all) _ticked.addAll(recents.map((s) => s.id));
@@ -499,20 +498,23 @@ class _RecentState extends State<_Recent> with AutomaticKeepAliveClientMixin {
                   ),
                 ),
               for (final s in recents) ...[
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: _ticked.contains(s.id),
-                  onChanged: (on) => setState(
-                    () => on! ? _ticked.add(s.id) : _ticked.remove(s.id),
-                  ),
-                  title: _ItemText(
-                    title: s.conversion.question,
-                    detail: DateFormat('d MMM, HH:mm').format(s.date),
-                    value: s.answer,
+                Panel(
+                  padding: EdgeInsets.zero,
+                  child: CheckboxListTile(
+                    contentPadding: const EdgeInsets.fromLTRB(8, 4, 18, 4),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _ticked.contains(s.id),
+                    onChanged: (on) => setState(
+                      () => on! ? _ticked.add(s.id) : _ticked.remove(s.id),
+                    ),
+                    title: _ItemText(
+                      title: s.conversion.question,
+                      detail: DateFormat('d MMM, HH:mm').format(s.date),
+                      value: s.answer,
+                    ),
                   ),
                 ),
-                const Divider(),
+                const SizedBox(height: 8),
               ],
               if (recents.isNotEmpty)
                 Align(
@@ -532,26 +534,32 @@ class _RecentState extends State<_Recent> with AutomaticKeepAliveClientMixin {
             ],
           ),
         ),
-        if (chosen.isNotEmpty)
-          Material(
-            color: Theme.of(context).colorScheme.surfaceContainer,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () async {
-                      final saved = await saveToFolder(context, chosen);
-                      if (saved && mounted) setState(_ticked.clear);
-                    },
-                    child: Text('Save ${chosen.length} to a folder'),
+        ColoredBox(
+          color: Theme.of(context).colorScheme.surface,
+          child: AnimatedSize(
+            duration: motion,
+            curve: easeOut,
+            alignment: Alignment.topCenter,
+            child: chosen.isEmpty
+                ? const SizedBox(width: double.infinity)
+                : SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () async {
+                            final saved = await saveToFolder(context, chosen);
+                            if (saved && mounted) setState(_ticked.clear);
+                          },
+                          child: Text('Save ${chosen.length} to a folder'),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
           ),
+        ),
       ],
     );
   }

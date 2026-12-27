@@ -2,7 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../logic/calculator.dart';
+import '../theme.dart';
 import 'common.dart';
+import 'motion.dart';
 
 /// What's in the calculator. It outlives the panel, so closing it to look
 /// something up doesn't lose the sum.
@@ -58,34 +60,47 @@ class CalculatorBar extends StatelessWidget {
           button: true,
           expanded: open,
           child: Material(
-            color: cs.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
+            color: cs.surfaceContainer,
+            shape: const StadiumBorder(),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
+                constraints: const BoxConstraints(minHeight: 52),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: const EdgeInsets.fromLTRB(20, 5, 5, 5),
                   child: Row(
                     children: [
-                      Icon(Icons.calculate_outlined, color: cs.primary),
-                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           text,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: open || e.isEmpty
+                                ? cs.onSurfaceVariant
+                                : null,
                           ),
                         ),
                       ),
-                      Icon(
-                        open
-                            ? Icons.expand_less_rounded
-                            : Icons.expand_more_rounded,
+                      const SizedBox(width: 10),
+                      CircleAvatar(
+                        radius: 21,
+                        backgroundColor: cs.primary,
+                        foregroundColor: cs.onPrimary,
+                        child: AnimatedSwitcher(
+                          duration: quick,
+                          transitionBuilder: (child, a) =>
+                              ScaleTransition(scale: a, child: child),
+                          child: Icon(
+                            open
+                                ? Icons.keyboard_arrow_up_rounded
+                                : Icons.calculate_outlined,
+                            key: ValueKey(open),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -137,31 +152,29 @@ class CalculatorPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Material(
-      color: cs.surfaceContainer,
-      child: SingleChildScrollView(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: ListenableBuilder(
-                listenable: model,
-                builder: (context, _) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ..._display(cs),
-                    const SizedBox(height: 8),
-                    for (final row in _rows)
-                      Row(
-                        children: [
-                          for (final k in row) Expanded(child: _key(cs, k)),
-                        ],
-                      ),
-                    const SizedBox(height: 8),
-                    _actions(context),
-                  ],
-                ),
+    return SingleChildScrollView(
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+            child: ListenableBuilder(
+              listenable: model,
+              builder: (context, _) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ..._display(cs),
+                  const SizedBox(height: 8),
+                  for (final row in _rows)
+                    Row(
+                      children: [
+                        for (final k in row) Expanded(child: _key(cs, k)),
+                      ],
+                    ),
+                  const SizedBox(height: 8),
+                  _actions(context),
+                ],
               ),
             ),
           ),
@@ -188,9 +201,9 @@ class CalculatorPanel extends StatelessWidget {
             ? ' '
             : '= ${prettyExpression(answer)}',
         TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: stuck ? cs.error : cs.onSurfaceVariant,
+          fontSize: 21,
+          fontWeight: FontWeight.w500,
+          color: stuck ? cs.error : cs.tertiary,
         ),
       ),
     ];
@@ -198,38 +211,41 @@ class CalculatorPanel extends StatelessWidget {
 
   Widget _key(ColorScheme cs, String k) {
     final (back, front) = k == '='
-        ? (cs.primary, cs.onPrimary)
+        ? (peach, onPeach)
         : RegExp(r'^[\d.]$').hasMatch(k)
-        ? (cs.surface, cs.onSurface)
+        ? (cs.surfaceContainer, cs.onSurface)
         : (cs.surfaceContainerHighest, cs.onSurface);
     return Padding(
       padding: const EdgeInsets.all(4),
-      child: Material(
-        color: back,
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => model.press(k),
-          child: SizedBox(
-            height: 52,
-            child: Center(
-              child: k == '⌫'
-                  ? Icon(
-                      Icons.backspace_outlined,
-                      color: front,
-                      semanticLabel: 'Delete',
-                    )
-                  : FittedBox(
-                      child: Text(
-                        k,
-                        semanticsLabel: _spoken[k],
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: front,
+      child: Pressable(
+        depth: .92,
+        child: Material(
+          color: back,
+          borderRadius: BorderRadius.circular(20),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => model.press(k),
+            child: SizedBox(
+              height: 54,
+              child: Center(
+                child: k == '⌫'
+                    ? Icon(
+                        Icons.backspace_outlined,
+                        color: front,
+                        semanticLabel: 'Delete',
+                      )
+                    : FittedBox(
+                        child: Text(
+                          k,
+                          semanticsLabel: _spoken[k],
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w500,
+                            color: front,
+                          ),
                         ),
                       ),
-                    ),
+              ),
             ),
           ),
         ),
@@ -255,7 +271,7 @@ class CalculatorPanel extends StatelessWidget {
     return Row(
       children: [
         copy,
-        const SizedBox(width: 12),
+        const SizedBox(width: 10),
         Expanded(
           child: FilledButton(
             // Amount boxes don't take negative numbers.

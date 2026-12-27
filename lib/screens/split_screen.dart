@@ -6,10 +6,13 @@ import '../data/app_state.dart';
 import '../data/currencies.dart';
 import '../logic/numbers.dart';
 import '../logic/split.dart';
-import '../widgets/cat.dart';
+import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
 import '../widgets/folder_sheet.dart';
+import '../widgets/motion.dart';
+import '../widgets/share_arc.dart';
+import '../widgets/tool.dart';
 
 /// Bills bigger than this are typos, and would overflow the cent sums.
 const _maxBill = 1e12;
@@ -138,13 +141,7 @@ class _SplitScreenState extends State<SplitScreen>
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      TabBar(
-        controller: _tabs,
-        tabs: const [
-          Tab(text: 'New split'),
-          Tab(text: 'Saved'),
-        ],
-      ),
+      PillTabs(const ['New split', 'Saved'], controller: _tabs),
       Expanded(
         child: TabBarView(
           controller: _tabs,
@@ -170,12 +167,16 @@ class _SplitScreenState extends State<SplitScreen>
 
     return PageBody(
       title: _editing == null ? 'Bill split' : 'Edit split',
-      outfit: Outfit.waiter,
+      tool: Tool.split,
+      compact: true,
       beside: _editing == null
           ? null
           : TextButton(
               onPressed: _clear,
-              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              style: TextButton.styleFrom(
+                backgroundColor: cs.surfaceContainer,
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+              ),
               child: const Text('Cancel editing'),
             ),
       children: [
@@ -200,47 +201,44 @@ class _SplitScreenState extends State<SplitScreen>
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'People',
-                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
+        const SizedBox(height: 8),
+        _Result(split, shares),
+        const SizedBox(height: 8),
+        Panel(
+          padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+          child: Row(
+            children: [
+              const Expanded(child: Text('People', style: cardTitleStyle)),
+              RoundButton(
+                tooltip: 'Remove a person',
+                onPressed: _count > _minPeople
+                    ? () => _setCount(_count - 1)
+                    : null,
+                icon: const Icon(Icons.remove_rounded),
               ),
-            ),
-            IconButton.filledTonal(
-              tooltip: 'Remove a person',
-              onPressed: _count > _minPeople
-                  ? () => _setCount(_count - 1)
-                  : null,
-              icon: const Icon(Icons.remove_rounded),
-            ),
-            SizedBox(
-              width: 56,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  '$_count',
-                  semanticsLabel: '$_count people',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 24,
+              SizedBox(
+                width: 52,
+                child: Center(
+                  child: RollingText(
+                    '$_count',
+                    semanticsLabel: '$_count people',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 24,
+                    ),
                   ),
                 ),
               ),
-            ),
-            IconButton.filledTonal(
-              tooltip: 'Add a person',
-              onPressed: _count < _maxPeople
-                  ? () => _setCount(_count + 1)
-                  : null,
-              icon: const Icon(Icons.add_rounded),
-            ),
-          ],
+              RoundButton(
+                tooltip: 'Add a person',
+                onPressed: _count < _maxPeople
+                    ? () => _setCount(_count + 1)
+                    : null,
+                icon: const Icon(Icons.add_rounded),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 12),
-        _Result(split, shares),
         const SectionTitle('Tip and tax'),
         ChoiceRow<double>(
           options: const [(0, 'No tip'), (10, '10%'), (15, '15%'), (20, '20%')],
@@ -249,12 +247,15 @@ class _SplitScreenState extends State<SplitScreen>
               setState(() => _tip.text = t == 0 ? '' : plainNumber(t)),
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(child: _SmallField(_tip, 'Tip %', onChanged: _refresh)),
-            const SizedBox(width: 16),
-            Expanded(child: _SmallField(_tax, 'Tax %', onChanged: _refresh)),
-          ],
+        Panel(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Expanded(child: _SmallField(_tip, 'Tip %', onChanged: _refresh)),
+              const SizedBox(width: 10),
+              Expanded(child: _SmallField(_tax, 'Tax %', onChanged: _refresh)),
+            ],
+          ),
         ),
         const SectionTitle('Who pays what'),
         ChoiceRow(
@@ -269,80 +270,89 @@ class _SplitScreenState extends State<SplitScreen>
           }),
         ),
         if (_mode == SplitMode.amounts)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              'Enter what each person had. Tip and tax are shared to match. '
-              'Leave the bill empty and it adds up for you.',
-              style: TextStyle(color: cs.onSurfaceVariant),
+          const Hint(
+            'Enter what each person had. Tip and tax are shared to match. '
+            'Leave the bill empty and it adds up for you.',
+          ),
+        const SizedBox(height: 10),
+        Panel(
+          padding: const EdgeInsets.all(14),
+          child: AnimatedSize(
+            duration: motion,
+            curve: easeOut,
+            alignment: Alignment.topCenter,
+            child: Column(
+              children: [
+                for (final (i, p) in _people.take(_count).indexed) ...[
+                  if (i > 0) const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: TextField(
+                          controller: p.name,
+                          onChanged: _refresh,
+                          textCapitalization: TextCapitalization.words,
+                          textInputAction: TextInputAction.next,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(40),
+                          ],
+                          decoration: InputDecoration(
+                            labelText: 'Name',
+                            hintText: _defaultName(i),
+                            floatingLabelBehavior: FloatingLabelBehavior.always,
+                          ),
+                        ),
+                      ),
+                      if (_mode != SplitMode.equal) ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                          flex: 3,
+                          child: _SmallField(
+                            p.value,
+                            _mode == SplitMode.percent ? 'Percent' : 'Had',
+                            onChanged: _refresh,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(width: 10),
+                      Expanded(
+                        flex: 3,
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: RollingText(
+                            formatCash(shares[i], currency),
+                            semanticsLabel:
+                                '${split.people[i].name} pays '
+                                '${split.format(shares[i])}',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
             ),
           ),
-        for (final (i, p) in _people.take(_count).indexed) ...[
-          const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                flex: 4,
-                child: TextField(
-                  controller: p.name,
-                  onChanged: _refresh,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.next,
-                  inputFormatters: [LengthLimitingTextInputFormatter(40)],
-                  decoration: InputDecoration(
-                    labelText: 'Name',
-                    hintText: _defaultName(i),
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                  ),
-                ),
-              ),
-              if (_mode != SplitMode.equal) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  flex: 3,
-                  child: _SmallField(
-                    p.value,
-                    _mode == SplitMode.percent ? 'Percent' : 'Had',
-                    onChanged: _refresh,
-                  ),
-                ),
-              ],
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 3,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      formatCash(shares[i], currency),
-                      semanticsLabel:
-                          '${split.people[i].name} pays ${split.format(shares[i])}',
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                        fontFeatures: [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
         const SectionTitle('Save it'),
-        TextField(
-          controller: _title,
-          textCapitalization: TextCapitalization.sentences,
-          inputFormatters: [LengthLimitingTextInputFormatter(60)],
-          decoration: const InputDecoration(
-            labelText: 'What was it for?',
-            hintText: 'Dinner',
+        Panel(
+          padding: const EdgeInsets.all(14),
+          child: TextField(
+            controller: _title,
+            textCapitalization: TextCapitalization.sentences,
+            inputFormatters: [LengthLimitingTextInputFormatter(60)],
+            decoration: const InputDecoration(
+              labelText: 'What was it for?',
+              hintText: 'Dinner',
+            ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         FilledButton(
           // Reads the fields again, since the title doesn't trigger a rebuild.
           onPressed: split.isComplete
@@ -363,50 +373,57 @@ class _Result extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final equal = split.mode == SplitMode.equal;
     final uneven = shares.first != shares.last;
     final left = split.unassigned;
     final amount = split.mode == SplitMode.percent
         ? '${formatNumber(left.abs())}%'
         : split.format(left.abs());
+    final detail = [
+      if (equal) 'Total ${split.format(split.total)}',
+      if (split.tip > 0) 'tip ${formatCash(split.tip, split.currency)}',
+      if (split.tax > 0) 'tax ${formatCash(split.tax, split.currency)}',
+    ].join(' · ');
     return Panel(
       strong: true,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            equal ? (uneven ? 'Each pays about' : 'Each pays') : 'Total',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ShareArc(
+            split,
+            shares,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  equal ? (uneven ? 'Each pays about' : 'Each pays') : 'Total',
+                  style: const TextStyle(fontSize: 15),
+                ),
+                ResultText(split.format(equal ? shares.last : split.total)),
+              ],
+            ),
           ),
-          ResultText(split.format(equal ? shares.last : split.total)),
-          if (split.tax > 0 || split.tip > 0 || equal) ...[
-            const SizedBox(height: 4),
+          if (left != 0)
             Text(
-              [
-                if (equal) 'Total ${split.format(split.total)}',
-                if (split.tip > 0)
-                  'tip ${formatCash(split.tip, split.currency)}',
-                if (split.tax > 0)
-                  'tax ${formatCash(split.tax, split.currency)}',
-              ].join(' · '),
+              left > 0 ? '$amount still to assign' : '$amount too much',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: peach,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          if (detail.isNotEmpty)
+            Text(
+              detail,
+              textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 16),
             ),
-          ],
           if (equal && uneven)
-            const Text(
-              "It doesn't divide evenly, so the exact shares are below.",
-            ),
-          if (left != 0)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
+            const Padding(
+              padding: EdgeInsets.only(top: 4),
               child: Text(
-                left > 0 ? '$amount still to assign' : '$amount too much',
-                style: TextStyle(
-                  color: cs.error,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+                "It doesn't divide evenly, so the exact shares are below.",
+                textAlign: TextAlign.center,
               ),
             ),
         ],
@@ -473,7 +490,8 @@ class _Saved extends StatelessWidget {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return PageBody(
       title: 'Saved splits',
-      outfit: Outfit.waiter,
+      tool: Tool.split,
+      compact: true,
       children: [
         if (splits.isEmpty)
           const Panel(
@@ -485,23 +503,17 @@ class _Saved extends StatelessWidget {
           ),
         for (final s in splits) ...[
           Panel(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            s.title,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
+                          Text(s.title, style: cardTitleStyle),
                           Text(
                             DateFormat('d MMM y').format(s.date),
                             style: TextStyle(color: muted),
@@ -509,9 +521,8 @@ class _Saved extends StatelessWidget {
                         ],
                       ),
                     ),
-                    IconButton(
+                    RoundButton(
                       tooltip: 'Save ${s.title} to a folder',
-                      color: Theme.of(context).colorScheme.primary,
                       icon: const Icon(Icons.create_new_folder_outlined),
                       onPressed: () => saveSplitToFolder(context, s),
                     ),
@@ -532,9 +543,9 @@ class _Saved extends StatelessWidget {
                     ),
                   ],
                 ),
-                ValueRow(label: 'Total', value: s.format(s.total)),
-                const Divider(),
                 const SizedBox(height: 6),
+                ValueRow(label: 'Total', value: s.format(s.total), dense: true),
+                const Divider(height: 13),
                 for (final (i, share) in s.shares.indexed)
                   ValueRow(
                     label: s.people[i].name,
@@ -556,7 +567,7 @@ class _Saved extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
         ],
       ],
     );

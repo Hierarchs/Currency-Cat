@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
+import '../theme.dart';
 import '../widgets/calculator.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
+import '../widgets/motion.dart';
 import '../widgets/tool.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
@@ -170,18 +172,28 @@ class _ShellState extends State<Shell> {
             systemNavigationBarColor: cs.surface,
             systemNavigationBarIconBrightness: icons,
           ),
-          child: Scaffold(
-            body: Column(
-              children: [
-                _bar(cs),
-                Expanded(
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: _content(context),
+          // The section's color washes in behind everything.
+          child: AnimatedContainer(
+            duration: motion,
+            curve: easeOut,
+            color: switch (_current) {
+              null => cs.surface,
+              final tool => tintFor(context, tool.color),
+            },
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              body: Column(
+                children: [
+                  _bar(cs),
+                  Expanded(
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: _content(context),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -189,29 +201,40 @@ class _ShellState extends State<Shell> {
     );
   }
 
-  Widget _bar(ColorScheme cs) => Material(
-    color: cs.surfaceContainer,
-    child: SafeArea(
+  Widget _bar(ColorScheme cs) {
+    final open = _drop == _Drop.menu;
+    return SafeArea(
       bottom: false,
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
+          constraints: const BoxConstraints(maxWidth: 592),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
             child: Row(
               children: [
-                IconButton(
-                  tooltip: _drop == _Drop.menu ? 'Close menu' : 'Menu',
-                  onPressed: () => _toggle(_Drop.menu),
-                  iconSize: 30,
-                  icon: Icon(
-                    _drop == _Drop.menu
-                        ? Icons.close_rounded
-                        : Icons.menu_rounded,
+                Pressable(
+                  depth: .92,
+                  child: IconButton(
+                    tooltip: open ? 'Close menu' : 'Menu',
+                    onPressed: () => _toggle(_Drop.menu),
+                    style: IconButton.styleFrom(
+                      fixedSize: const Size.square(52),
+                      backgroundColor: cs.surfaceContainer,
+                      foregroundColor: cs.onSurface,
+                    ),
+                    icon: TweenAnimationBuilder(
+                      tween: Tween(end: open ? 1.0 : 0.0),
+                      duration: const Duration(milliseconds: 260),
+                      curve: easeOut,
+                      builder: (_, t, _) => AnimatedIcon(
+                        icon: AnimatedIcons.menu_close,
+                        progress: AlwaysStoppedAnimation(t),
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 10),
                 Expanded(
                   child: CalculatorBar(
                     _calculator,
@@ -224,53 +247,70 @@ class _ShellState extends State<Shell> {
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _content(BuildContext context) {
     final pages = _visited.keys.toList();
-    final still = MediaQuery.disableAnimationsOf(context);
     return Stack(
       children: [
         ExcludeSemantics(
           excluding: _drop != _Drop.none,
-          child: IndexedStack(
-            index: _current == null ? 0 : pages.indexOf(_current!) + 1,
-            sizing: StackFit.expand,
-            children: [const HomeScreen(), ..._visited.values],
-          ),
-        ),
-        if (_drop != _Drop.none)
-          Positioned.fill(
-            child: ModalBarrier(
-              color: Colors.black54,
-              semanticsLabel: 'Close',
-              onDismiss: () => setState(() => _drop = _Drop.none),
+          child: Entrance(
+            trigger: (_current, _visited[_current]?.key),
+            child: IndexedStack(
+              index: _current == null ? 0 : pages.indexOf(_current!) + 1,
+              sizing: StackFit.expand,
+              children: [const HomeScreen(), ..._visited.values],
             ),
           ),
+        ),
         Positioned.fill(
-          child: ClipRect(
-            child: AnimatedSwitcher(
-              duration: Duration(milliseconds: still ? 0 : 200),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              layoutBuilder: (child, old) => Stack(
-                alignment: Alignment.topCenter,
-                children: [...old, ?child],
-              ),
-              transitionBuilder: (child, a) => SlideTransition(
-                position: a.drive(
-                  Tween(begin: const Offset(0, -1), end: Offset.zero),
-                ),
+          child: AnimatedSwitcher(
+            duration: quick,
+            child: _drop == _Drop.none
+                ? null
+                : ModalBarrier(
+                    color: Colors.black45,
+                    semanticsLabel: 'Close',
+                    onDismiss: () => setState(() => _drop = _Drop.none),
+                  ),
+          ),
+        ),
+        Positioned.fill(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 280),
+            reverseDuration: const Duration(milliseconds: 110),
+            switchInCurve: easeOut,
+            switchOutCurve: Curves.easeIn,
+            layoutBuilder: (child, old) => Stack(
+              alignment: Alignment.topCenter,
+              children: [...old, ?child],
+            ),
+            // Unfolds from the button that opened it.
+            // Solid almost at once, so nothing shows through the text.
+            transitionBuilder: (child, a) => FadeTransition(
+              opacity: a.drive(CurveTween(curve: const Interval(0, .4))),
+              child: ScaleTransition(
+                scale: a.drive(Tween(begin: .92, end: 1)),
+                alignment: child.key == const ValueKey(_Drop.menu)
+                    ? const Alignment(-.86, -1)
+                    : const Alignment(.4, -1),
                 child: child,
               ),
-              child: switch (_drop) {
-                _Drop.none => null,
-                _Drop.menu => _MenuPanel(
+            ),
+            child: switch (_drop) {
+              _Drop.none => null,
+              _Drop.menu => _DropCard(
+                key: const ValueKey(_Drop.menu),
+                child: _MenuPanel(
                   current: _current,
                   onPick: (tool) => tool == null ? _show(null) : _open(tool),
                 ),
-                _Drop.calculator => CalculatorPanel(
+              ),
+              _Drop.calculator => _DropCard(
+                key: const ValueKey(_Drop.calculator),
+                child: CalculatorPanel(
                   _calculator,
                   useLabel: _amountField == null ? null : _current?.title,
                   onUse: (text) {
@@ -278,8 +318,8 @@ class _ShellState extends State<Shell> {
                     setState(() => _drop = _Drop.none);
                   },
                 ),
-              },
-            ),
+              ),
+            },
           ),
         ),
       ],
@@ -287,7 +327,33 @@ class _ShellState extends State<Shell> {
   }
 }
 
-/// Drops down from the top bar and lists every screen.
+/// The floating card that the menu and calculator open in.
+class _DropCard extends StatelessWidget {
+  const _DropCard({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 592),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Material(
+          color: Theme.of(context).brightness == Brightness.light
+              ? Theme.of(context).colorScheme.surface
+              : const Color(0xFF1D1C1A),
+          elevation: 12,
+          shadowColor: Colors.black38,
+          borderRadius: BorderRadius.circular(32),
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Lists every screen.
 class _MenuPanel extends StatelessWidget {
   const _MenuPanel({required this.current, required this.onPick});
   final Tool? current;
@@ -296,35 +362,40 @@ class _MenuPanel extends StatelessWidget {
   final ValueChanged<Tool?> onPick;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Theme.of(context).colorScheme.surfaceContainer,
-    child: SingleChildScrollView(
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(10),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final tool in [null, ...Tool.values]) ...[
-            if (tool != null) const Divider(),
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 4,
-              ),
-              leading: tool == null
-                  ? const FaceIcon(Outfit.plain, Color(0xFFFFE3BF))
-                  : FaceIcon(tool.outfit, tool.color),
-              title: Text(
-                tool?.title ?? 'Home',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
+          for (final (i, tool) in [null, ...Tool.values].indexed)
+            Cascade(
+              index: i,
+              child: Material(
+                color: tool == current
+                    ? cs.surfaceContainer
+                    : Colors.transparent,
+                shape: const StadiumBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.fromLTRB(8, 2, 20, 2),
+                  leading: tool == null
+                      ? const FaceIcon(Outfit.plain, Color(0xFFFFD9B8))
+                      : FaceIcon(tool.outfit, tool.color),
+                  title: Text(
+                    tool?.title ?? 'Home',
+                    style: const TextStyle(fontSize: 17),
+                  ),
+                  trailing: tool == current
+                      ? const CircleAvatar(radius: 4, backgroundColor: peach)
+                      : null,
+                  onTap: () => onPick(tool),
                 ),
               ),
-              selected: tool == current,
-              onTap: () => onPick(tool),
             ),
-          ],
         ],
       ),
-    ),
-  );
+    );
+  }
 }

@@ -50,7 +50,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(const [
-      'Nunito',
+      'DM Sans',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
   final state = await AppState.create();
@@ -89,8 +89,8 @@ class _ConversionCatAppState extends State<ConversionCatApp> {
     child: MaterialApp(
       title: 'Conversion Cat',
       debugShowCheckedModeBanner: false,
-      theme: appTheme(Brightness.light),
-      darkTheme: appTheme(Brightness.dark),
+      theme: lightTheme,
+      darkTheme: darkTheme,
       home: const Shell(),
     ),
   );

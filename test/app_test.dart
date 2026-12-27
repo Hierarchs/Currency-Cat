@@ -83,6 +83,7 @@ void main() {
     await t.pump();
     expect(find.text('180'), findsOneWidget);
 
+    await t.ensureVisible(find.text('Scale recipe'));
     await t.tap(find.text('Scale recipe'));
     await t.pumpAndSettle();
     await t.enterText(find.widgetWithText(TextField, 'Ingredient'), 'Flour');
@@ -258,7 +259,7 @@ void main() {
       await keys(t, '123456789×98765+123456789');
       expect(t.takeException(), null);
       await t.ensureVisible(find.text('Use in Precious metals'));
-      await t.tap(find.byIcon(Icons.expand_less_rounded));
+      await t.tap(find.byIcon(Icons.keyboard_arrow_up_rounded));
       await t.pumpAndSettle();
       expect(t.takeException(), null);
     });
@@ -343,7 +344,7 @@ void main() {
         .state<ScrollableState>(
           find
               .descendant(
-                of: find.byType(ListView).hitTestable(),
+                of: find.byType(CustomScrollView).hitTestable(),
                 matching: find.byType(Scrollable),
               )
               .first,
@@ -427,7 +428,7 @@ void main() {
     await t.tap(find.text('Recent'));
     await t.pumpAndSettle();
     await t.tap(find.text('Select all'));
-    await t.pump();
+    await t.pumpAndSettle();
     await t.tap(find.text('Save 2 to a folder'));
     await t.pumpAndSettle();
     await t.tap(find.text('Hike'));
@@ -489,6 +490,33 @@ void main() {
       expect(t.takeException(), null);
     });
   }
+
+  testWidgets('sheets opened from the charcoal card stay in light mode', (
+    t,
+  ) async {
+    await launch(t);
+    await open(t, 'Weight');
+    await t.tap(find.byTooltip('Save to a folder'));
+    await t.pumpAndSettle();
+    final sheet = t.element(find.text('New folder'));
+    expect(Theme.of(sheet).brightness, Brightness.light);
+  });
+
+  testWidgets('the cat blinks, but not when asked for less motion', (t) async {
+    await launch(t);
+    await open(t, 'Weight'); // At home it naps, since the test is offline.
+    await t.pump(const Duration(seconds: 7));
+    await t.pump(const Duration(milliseconds: 16));
+    expect(t.hasRunningAnimations, true);
+    await t.pumpAndSettle();
+
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 7));
+    await t.pump(const Duration(milliseconds: 16));
+    expect(t.hasRunningAnimations, false);
+  });
 
   testWidgets('split a bill, save it, edit it, delete it, undo', (t) async {
     final app = await launch(t);
@@ -619,6 +647,7 @@ void main() {
         await open(t, name);
         if (name == 'Baking') {
           for (final tab in ['Oven', 'Scale recipe']) {
+            await t.ensureVisible(find.text(tab));
             await t.tap(find.text(tab));
             await t.pumpAndSettle();
           }

@@ -6,9 +6,9 @@ import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../logic/rates.dart';
 import '../logic/units.dart';
-import '../widgets/cat.dart';
 import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
+import '../widgets/tool.dart';
 
 class MetalsScreen extends StatefulWidget {
   const MetalsScreen({super.key, this.preset});
@@ -71,19 +71,16 @@ class _MetalsScreenState extends State<MetalsScreen> {
 
     return PageBody(
       title: 'Metals',
-      outfit: Outfit.miner,
+      tool: Tool.metals,
       asleep: app.offline,
-      beside: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ChoiceRow(
-            options: [for (final m in Metal.values) (m, m.label)],
-            selected: _metal,
-            onChanged: (m) => setState(() => _metal = m),
-          ),
-        ],
-      ),
       children: [
+        ChoiceRow(
+          scroll: true,
+          options: [for (final m in Metal.values) (m, m.label)],
+          selected: _metal,
+          onChanged: (m) => setState(() => _metal = m),
+        ),
+        const SizedBox(height: 12),
         ConvertCards(
           onSwap: () => setState(() => _toMoney = !_toMoney),
           conversion: v == 0 ? null : conversion,
@@ -113,13 +110,9 @@ class _MetalsScreenState extends State<MetalsScreen> {
         ],
         const SizedBox(height: 16),
         const RatesStatus(),
-        const SizedBox(height: 4),
-        Text(
+        const Hint(
           'These are market prices for the metal itself. A shop will charge '
           'more when you buy and pay less when you sell.',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
         ),
       ],
     );

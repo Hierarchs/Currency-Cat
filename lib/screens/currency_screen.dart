@@ -4,9 +4,9 @@ import '../data/app_state.dart';
 import '../data/currencies.dart';
 import '../logic/conversion.dart';
 import '../logic/numbers.dart';
-import '../widgets/cat.dart';
 import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
+import '../widgets/tool.dart';
 
 class CurrencyScreen extends StatefulWidget {
   const CurrencyScreen({super.key, this.preset});
@@ -54,11 +54,11 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     final others = app.pinned.where((c) => c != from && c != to).toList();
     return PageBody(
       title: 'Currency',
-      outfit: Outfit.travel,
+      tool: Tool.currency,
       asleep: app.offline,
       beside: Text(
         '1 $from = ${formatNumber(app.rates.convert(1, from, to), digits: 5)} $to',
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       ),
       children: [
         ConvertCards(
@@ -83,21 +83,17 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         const RatesStatus(),
         if (others.isNotEmpty) ...[
           const SectionTitle('Pinned currencies'),
-          for (final c in others) ...[
-            ValueRow(
-              label: '${currencyFlag(c)}  ${currencyNames[c]}',
-              value: '${inCode(c)} $c',
-              onTap: () => app.choose('to', c),
-            ),
-            const Divider(),
-          ],
+          RowsCard([
+            for (final c in others)
+              ValueRow(
+                label: '${currencyFlag(c)}  ${currencyNames[c]}',
+                value: '${inCode(c)} $c',
+                onTap: () => app.choose('to', c),
+              ),
+          ]),
         ],
-        const SizedBox(height: 12),
-        Text(
+        const Hint(
           'Tap the star next to a currency in the list to pin it here.',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
         ),
       ],
     );

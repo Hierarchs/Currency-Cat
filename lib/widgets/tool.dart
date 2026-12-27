@@ -40,11 +40,14 @@ class FaceIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(size * .32),
+  Widget build(BuildContext context) => ClipOval(
     child: ColoredBox(
       color: color,
-      child: Cat(outfit, size: size, faceOnly: true),
+      child: Transform.scale(
+        scale: .84,
+        alignment: const Alignment(0, .5),
+        child: Cat(outfit, size: size, faceOnly: true),
+      ),
     ),
   );
 }

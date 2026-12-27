@@ -37,7 +37,10 @@ friend groups, final mascot art.
 - `lib/data`: saving, downloading and app settings
 - `lib/screens`, `lib/widgets`: the interface. `shell.dart` holds the top bar
   and menu, and `tool.dart` lists every tool. `cat.dart` holds the mascot, with
-  each outfit as its own layer.
+  each outfit as its own layer. `common.dart` has the page layout and cards, and
+  `motion.dart` the animations.
+- `lib/theme.dart`: colors, shapes and type. The font is DM Sans (OFL), with
+  thirds and eighths added since it has none of its own.
 
 Android release builds are signed with a debug key. Set up a real signing key
 before publishing to the Play Store.

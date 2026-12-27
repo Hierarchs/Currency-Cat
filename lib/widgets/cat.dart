@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'motion.dart';
+
 enum Outfit {
   plain,
   travel,
@@ -31,10 +33,12 @@ class Cat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(
-      size: Size.square(size),
-      painter: _CatPainter(outfit, asleep, faceOnly),
-    ),
+    child: faceOnly || asleep ? _paint(0) : Blink(builder: _paint),
+  );
+
+  Widget _paint(double closed) => CustomPaint(
+    size: Size.square(size),
+    painter: _CatPainter(outfit, asleep, faceOnly, closed),
   );
 }
 
@@ -45,9 +49,12 @@ const _ink = Color(0xFF3A2519);
 const _pink = Color(0xFFF08C8C);
 
 class _CatPainter extends CustomPainter {
-  _CatPainter(this.outfit, this.asleep, this.faceOnly);
+  _CatPainter(this.outfit, this.asleep, this.faceOnly, this.closed);
   final Outfit outfit;
   final bool asleep, faceOnly;
+
+  /// How far through a blink, from 0 to 1.
+  final double closed;
 
   Paint _f(Color c) => Paint()..color = c;
   Paint _s(Color c, double w) => Paint()
@@ -134,8 +141,10 @@ class _CatPainter extends CustomPainter {
       if (asleep) {
         c.drawArc(_oval(x, 47, 10, 7), 0.2, 2.75, false, _s(_ink, 2.4));
       } else {
-        c.drawOval(_oval(x, 48, 9, 11), _f(_ink));
-        c.drawCircle(Offset(x + 1.6, 45.6), 1.9, _f(Colors.white));
+        c.drawOval(_oval(x, 48 + closed, 9, 11 - 8.6 * closed), _f(_ink));
+        if (closed < .4) {
+          c.drawCircle(Offset(x + 1.6, 45.6), 1.9, _f(Colors.white));
+        }
       }
       c.drawOval(
         _oval(x < 50 ? 28 : 72, 58, 9, 5),
@@ -231,10 +240,10 @@ class _CatPainter extends CustomPainter {
           text: const TextSpan(
             text: '09',
             style: TextStyle(
-              fontFamily: 'Nunito',
+              fontFamily: 'DM Sans',
               fontSize: 13,
               height: 1,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w600,
               color: Color(0xFF3B4A8C),
             ),
           ),
@@ -404,5 +413,8 @@ class _CatPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CatPainter o) =>
-      o.outfit != outfit || o.asleep != asleep || o.faceOnly != faceOnly;
+      o.outfit != outfit ||
+      o.asleep != asleep ||
+      o.faceOnly != faceOnly ||
+      o.closed != closed;
 }

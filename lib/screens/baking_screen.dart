@@ -4,8 +4,8 @@ import '../data/app_state.dart';
 import '../logic/baking.dart';
 import '../logic/conversion.dart';
 import '../logic/numbers.dart';
-import '../widgets/cat.dart';
 import '../widgets/common.dart';
+import '../widgets/tool.dart';
 
 class BakingScreen extends StatelessWidget {
   const BakingScreen({super.key, this.preset});
@@ -17,13 +17,7 @@ class BakingScreen extends StatelessWidget {
     initialIndex: preset?.kind == Kind.oven ? 1 : 0,
     child: Column(
       children: [
-        const TabBar(
-          tabs: [
-            Tab(text: 'Ingredients'),
-            Tab(text: 'Oven'),
-            Tab(text: 'Scale recipe'),
-          ],
-        ),
+        const PillTabs(['Ingredients', 'Oven', 'Scale recipe']),
         Expanded(
           child: TabBarView(
             children: [
@@ -102,25 +96,31 @@ class _IngredientsState extends State<_Ingredients>
 
     return PageBody(
       title: 'Baking',
-      outfit: Outfit.chef,
-      beside: ChoiceRow(
-        options: [for (final s in MeasureSystem.values) (s, s.label)],
-        selected: system,
-        onChanged: (s) => app.choose('baking_system', s.name),
-      ),
+      tool: Tool.baking,
+      compact: true,
       children: [
-        Panel(
-          child: PickButton(
-            label: _ingredient.name,
-            onTap: () async {
-              final i = await pickFromList(context, 'Ingredient', [
-                for (final i in ingredients) (i, i.name),
-              ], _ingredient);
-              if (i != null) setState(() => _ingredient = i);
-            },
-          ),
+        ChoiceRow(
+          scroll: true,
+          options: [for (final s in MeasureSystem.values) (s, s.label)],
+          selected: system,
+          onChanged: (s) => app.choose('baking_system', s.name),
         ),
         const SizedBox(height: 12),
+        Panel(
+          onTap: () async {
+            final i = await pickFromList(context, 'Ingredient', [
+              for (final i in ingredients) (i, i.name),
+            ], _ingredient);
+            if (i != null) setState(() => _ingredient = i);
+          },
+          child: Row(
+            children: [
+              Expanded(child: Text(_ingredient.name, style: cardTitleStyle)),
+              const Icon(Icons.expand_more_rounded),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
         ConvertCards(
           onSwap: _swap,
           conversion: v == 0 ? null : conversion,
@@ -138,7 +138,14 @@ class _IngredientsState extends State<_Ingredients>
                 children: [
                   for (final f in ['¼', '⅓', '½', '⅔', '¾'])
                     ActionChip(
-                      label: Text(f),
+                      label: Text(f, style: const TextStyle(fontSize: 19)),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 6,
+                      ),
+                      color: WidgetStatePropertyAll(
+                        Theme.of(context).colorScheme.surfaceContainerHighest,
+                      ),
                       tooltip: 'Add $f',
                       onPressed: () => setState(() {
                         final whole = RegExp(r'^\d+(?=$|\s|[¼½¾⅓⅔⅛⅜⅝⅞])')
@@ -161,14 +168,10 @@ class _IngredientsState extends State<_Ingredients>
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Text(
+        Hint(
           'Cup is ${formatNumber(system.cupMl, digits: 3)} ml, tablespoon is '
           '${formatNumber(system.tbspMl, digits: 3)} ml. Weights are typical '
           'values for a level cup and vary a little by brand.',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
         ),
       ],
     );
@@ -206,7 +209,8 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
     final other = v == null ? null : (_isF ? fToC(v) : cToF(v));
     return PageBody(
       title: 'Baking',
-      outfit: Outfit.chef,
+      tool: Tool.baking,
+      compact: true,
       children: [
         ConvertCards(
           onSwap: () => setState(() {
@@ -233,23 +237,20 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
                 gas == null
                     ? 'No matching gas mark'
                     : 'Closest gas mark: ${gas.gas}',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
-                ),
+                style: const TextStyle(fontSize: 16),
               ),
             ],
           ),
         ),
         const SectionTitle('Cookbook oven chart'),
-        for (final s in ovenSteps) ...[
-          ValueRow(
-            label: 'Gas ${s.gas} · ${s.feel}',
-            value: '${s.c} °C / ${s.f} °F',
-            onTap: () => setState(() => _temp.text = '${_isF ? s.f : s.c}'),
-          ),
-          const Divider(),
-        ],
+        RowsCard([
+          for (final s in ovenSteps)
+            ValueRow(
+              label: 'Gas ${s.gas} · ${s.feel}',
+              value: '${s.c} °C / ${s.f} °F',
+              onTap: () => setState(() => _temp.text = '${_isF ? s.f : s.c}'),
+            ),
+        ]),
       ],
     );
   }
@@ -314,21 +315,24 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
     final lines = app.recipe;
     return PageBody(
       title: 'Baking',
-      outfit: Outfit.chef,
-      beside: ChoiceRow(
-        options: const [
-          (0.5, 'Half'),
-          (1.5, '1½×'),
-          (2.0, 'Double'),
-          (3.0, 'Triple'),
-        ],
-        selected: _factor,
-        onChanged: (f) => setState(() {
-          _factor = f;
-          _custom.clear();
-        }),
-      ),
+      tool: Tool.baking,
+      compact: true,
       children: [
+        ChoiceRow(
+          scroll: true,
+          options: const [
+            (0.5, 'Half'),
+            (1.5, '1½×'),
+            (2.0, 'Double'),
+            (3.0, 'Triple'),
+          ],
+          selected: _factor,
+          onChanged: (f) => setState(() {
+            _factor = f;
+            _custom.clear();
+          }),
+        ),
+        const SizedBox(height: 12),
         Panel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -339,6 +343,7 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
                 textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(labelText: 'Ingredient'),
               ),
+              const SizedBox(height: 10),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -354,7 +359,7 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       isExpanded: true,
@@ -391,25 +396,27 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
         ),
         SectionTitle('Recipe × ${formatKitchen(_factor)}'),
         if (lines.isEmpty)
-          const Text('Add your ingredients above to see the new amounts.'),
-        for (final (i, l) in lines.indexed) ...[
-          Row(
-            children: [
-              Expanded(
-                child: ValueRow(
-                  label: '${l.name}\nwas ${_show(l.amount, l.unit)}',
-                  value: _show(l.amount * _factor, l.unit),
-                ),
+          const Hint('Add your ingredients above to see the new amounts.')
+        else
+          RowsCard([
+            for (final (i, l) in lines.indexed)
+              Row(
+                children: [
+                  Expanded(
+                    child: ValueRow(
+                      label: '${l.name}\nwas ${_show(l.amount, l.unit)}',
+                      value: _show(l.amount * _factor, l.unit),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Remove ${l.name}',
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => app.recipe = [...lines]..removeAt(i),
+                  ),
+                  const SizedBox(width: 6),
+                ],
               ),
-              IconButton(
-                tooltip: 'Remove ${l.name}',
-                icon: const Icon(Icons.close_rounded),
-                onPressed: () => app.recipe = [...lines]..removeAt(i),
-              ),
-            ],
-          ),
-          const Divider(),
-        ],
+          ]),
         if (lines.length > 1)
           Align(
             alignment: Alignment.centerLeft,
