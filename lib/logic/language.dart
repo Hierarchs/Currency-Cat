@@ -7,7 +7,8 @@ enum Script { latin, chinese, japanese, korean }
 enum Language {
   english('en', 'English', 'English', 0),
   spanish('es', 'Spanish', 'Español', 36),
-  chinese('zh', 'Chinese', '中文', 35),
+  mandarin('zh', 'Mandarin', '普通话', 35),
+  cantonese('yue', 'Cantonese', '廣東話', 35),
   french('fr', 'French', 'Français', 36),
   german('de', 'German', 'Deutsch', 36),
   korean('ko', 'Korean', '한국어', 41),
@@ -22,14 +23,37 @@ enum Language {
   /// Size of the download, as of December 2026. English comes with the app.
   final int megabytes;
 
+  /// The language to download for this one. Google only has Mandarin, and the
+  /// app gets from there to Cantonese by itself.
+  Language get pack => this == cantonese ? mandarin : this;
+
+  /// Every download.
+  static final packs = [
+    for (final l in values)
+      if (l.pack == l) l,
+  ];
+
+  /// What to call the download.
+  String get packLabel => pack == mandarin ? 'Chinese' : label;
+
   /// Chinese and Japanese share characters that are drawn differently, so text
-  /// needs to say which one it is. Google translates to Simplified Chinese.
-  Locale get locale => this == chinese
-      ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans')
-      : Locale(code);
+  /// needs to say which one it is. Google translates to simplified characters,
+  /// and Cantonese is written in traditional ones.
+  Locale get locale => switch (this) {
+    mandarin => const Locale.fromSubtags(
+      languageCode: 'zh',
+      scriptCode: 'Hans',
+    ),
+    cantonese => const Locale.fromSubtags(
+      languageCode: 'zh',
+      scriptCode: 'Hant',
+      countryCode: 'HK',
+    ),
+    _ => Locale(code),
+  };
 
   Script get script => switch (this) {
-    chinese => Script.chinese,
+    mandarin || cantonese => Script.chinese,
     japanese => Script.japanese,
     korean => Script.korean,
     _ => Script.latin,

@@ -1,11 +1,16 @@
 import 'dart:math';
 import 'dart:ui';
 
+import 'cantonese.dart';
 import 'language.dart';
+
+/// The edge of a sign, taken for a letter.
+final _edge = RegExp(r'^[|｜]\s*(?=[\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7A3])');
 
 /// One line of text found in a photo.
 class PhotoLine {
-  const PhotoLine(this.text, this.corners, {this.language});
+  PhotoLine(String text, this.corners, {this.language})
+    : text = text.replaceFirst(_edge, '');
   final String text;
 
   /// Clockwise from the start of the first letter's top, so a tilted line has
@@ -256,20 +261,25 @@ int lettersIn(PhotoText photo, Script script) {
   return switch (script) {
     Script.latin => n.latin,
     Script.chinese => n.han,
-    // Without any kana it's Chinese.
-    Script.japanese => n.kana == 0 ? 0 : n.kana + n.han,
+    // With hardly any kana it's Chinese.
+    Script.japanese => n.kana * 8 > n.han ? n.kana + n.han : 0,
     Script.korean => n.hangul,
   };
 }
 
 /// What the words in a photo seem to be written in, or null when it can't be
-/// told.
-Language? photoLanguage(PhotoText photo) {
+/// told. Many signs say the same thing in English too, so when [expected] is
+/// an Asian kind of writing, a little of it is enough.
+Language? photoLanguage(PhotoText photo, {Script expected = Script.latin}) {
   final (:latin, :kana, :hangul, :han, digits: _) = _count(photo);
   // Latin names and brands are common on Asian signs, but not the reverse.
-  if ((kana + hangul + han) * 4 > latin) {
+  if ((kana + hangul + han) * 4 > latin ||
+      expected != Script.latin && lettersIn(photo, expected) > 1) {
     if (hangul > kana + han) return Language.korean;
-    return kana * 8 > han ? Language.japanese : Language.chinese;
+    if (kana * 8 > han) return Language.japanese;
+    return photo.lines.any((l) => looksCantonese(l.text))
+        ? Language.cantonese
+        : Language.mandarin;
   }
   final letters = <Language, int>{};
   for (final l in photo.lines) {

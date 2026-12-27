@@ -142,7 +142,7 @@ class ConverterWidget : AppWidgetProvider() {
             mapOf(
                 "currency" to R.drawable.face_currency, "metals" to R.drawable.face_metals,
                 "baking" to R.drawable.face_baking, "weight" to R.drawable.face_weight,
-                "distance" to R.drawable.face_distance, "volume" to R.drawable.face_volume,
+                "distance" to R.drawable.face_distance, "volume" to R.drawable.face_baking,
             )
     }
 }

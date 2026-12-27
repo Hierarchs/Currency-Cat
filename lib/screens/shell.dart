@@ -188,7 +188,6 @@ class _ShellState extends State<Shell> {
           Tool.baking => BakingScreen(preset: preset),
           Tool.weight => UnitScreen(Kind.weight, preset: preset),
           Tool.distance => UnitScreen(Kind.distance, preset: preset),
-          Tool.volume => UnitScreen(Kind.volume, preset: preset),
           Tool.translate => const TranslateScreen(),
           Tool.split => SplitScreen(key: _split),
           Tool.folders => FoldersScreen(openId: _folder),

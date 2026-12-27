@@ -7,6 +7,7 @@ import '../logic/numbers.dart';
 import '../logic/recipe.dart';
 import '../widgets/common.dart';
 import '../widgets/tool.dart';
+import 'unit_screen.dart';
 
 class BakingScreen extends StatelessWidget {
   const BakingScreen({super.key, this.preset});
@@ -14,15 +15,24 @@ class BakingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
-    length: 3,
-    initialIndex: preset?.kind == Kind.oven ? 1 : 0,
+    length: 4,
+    initialIndex: switch (preset?.kind) {
+      Kind.volume => 1,
+      Kind.oven => 2,
+      _ => 0,
+    },
     child: Column(
       children: [
-        const PillTabs(['Ingredients', 'Oven', 'Scale recipe']),
+        const PillTabs(['Ingredients', 'Volume', 'Oven', 'Recipe']),
         Expanded(
           child: TabBarView(
             children: [
               _Ingredients(preset?.kind == Kind.baking ? preset : null),
+              UnitScreen(
+                Kind.volume,
+                preset: preset?.kind == Kind.volume ? preset : null,
+                tab: 1,
+              ),
               _Oven(preset?.kind == Kind.oven ? preset : null),
               const _Scale(),
             ],
@@ -223,7 +233,7 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
               : Conversion(Kind.oven, v, _isF ? 'F' : 'C', _isF ? 'C' : 'F'),
           from: AmountField(
             controller: _temp,
-            isShowing: () => DefaultTabController.of(context).index == 1,
+            isShowing: () => DefaultTabController.of(context).index == 2,
             label: _isF ? 'Fahrenheit (°F)' : 'Celsius (°C)',
             onChanged: (_) => setState(() {}),
           ),

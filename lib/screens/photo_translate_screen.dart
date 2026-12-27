@@ -7,7 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import '../data/app_state.dart';
 import '../data/photos.dart';
 import '../data/translator.dart';
+import '../logic/cantonese.dart';
 import '../logic/language.dart';
+import '../logic/mou.dart';
 import '../logic/photo_text.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -88,31 +90,38 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
         _pixels = await image.toByteData();
       }
       final size = Size(_image!.width + .0, _image!.height + .0);
-      Future<PhotoText> read(Script script) =>
-          _app.photos.read(_path, size, script);
-
-      final script = guess && _from.script == Script.latin
-          ? _to.script
-          : _from.script;
-      var text = await read(script);
-      var found = guess ? photoLanguage(text) : _from;
-      if (found == null) {
-        // Every reader knows Latin, but only one of the others.
-        for (final other in Script.values.skip(1)) {
-          if (other == script) continue;
-          final again = await read(other);
-          if (lettersIn(again, other) <= lettersIn(text, other)) continue;
-          (text, found) = (again, photoLanguage(again));
-        }
-      } else if (found.script != script && found.script != Script.latin) {
-        text = await read(found.script);
-      }
+      var (text, found) = guess
+          ? await readAnyLanguage(
+              _app.photos,
+              _path,
+              size,
+              // Every reader knows Latin, so the other one covers both.
+              likely: _from.script == Script.latin ? _to.script : _from.script,
+              from: _from.script,
+            )
+          : (await _app.photos.read(_path, size, _from.script), _from);
       if (!mounted || request != _request) return;
+      if (found == Language.cantonese || guess && found == Language.mandarin) {
+        text = fixMou(text, _pixels!, size);
+        if (text.lines.any((l) => l.text.contains('冇'))) {
+          found = Language.cantonese;
+        }
+      }
+      // Plenty of signs in Hong Kong could be either.
+      if (guess &&
+          found == Language.mandarin &&
+          (_from == Language.cantonese || _to == Language.cantonese) &&
+          !text.lines.any((l) => looksSimplified(l.text))) {
+        found = Language.cantonese;
+      }
       setState(() {
         if (found != null && found != _from) {
           // Into the other language, or the one the phone is in.
           final phone = View.of(context).platformDispatcher.locale.languageCode;
-          if (found == _to || _to.code != phone) _to = _from;
+          if (found == _to ||
+              found.pack != _from.pack && _to.locale.languageCode != phone) {
+            _to = _from;
+          }
           _from = found;
         }
         _pieces = [
@@ -181,16 +190,8 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
       children: [
         _languages(),
         const SizedBox(height: 10),
-        if (image != null) ...[
-          PhotoCard(
-            image,
-            label: 'Your photo. Opens full screen.',
-            overlay: translated == null || _original
-                ? null
-                : _Overlay(pieces!, translated, _to.locale),
-          ),
-          const SizedBox(height: 10),
-        ],
+        // Above the photo. Below a tall one it would be off the screen, and it
+        // would look like nothing was happening.
         if (_failed)
           const Panel(
             child: Text("Couldn't read that photo", style: cardTitleStyle),
@@ -213,10 +214,20 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
             selected: _original,
             onChanged: (o) => setState(() => _original = o),
           ),
-          const SizedBox(height: 10),
-          _words(pieces, translated),
         ] else
           const Reading(what: 'Translating'),
+        const SizedBox(height: 10),
+        if (image != null) ...[
+          PhotoCard(
+            image,
+            label: 'Your photo. Opens full screen.',
+            overlay: translated == null || _original
+                ? null
+                : _Overlay(pieces!, translated, _to.locale),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (translated != null) _words(pieces!, translated),
         const SizedBox(height: 14),
         OutlinedButton.icon(
           onPressed: _another,
@@ -279,10 +290,12 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: GoogleBadge(),
+                  child: _translator.usesGoogle(_from, _to)
+                      ? const GoogleBadge()
+                      : null,
                 ),
               ),
               RoundButton(

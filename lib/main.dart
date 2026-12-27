@@ -55,6 +55,12 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const [
       'DM Sans',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    // Where characters.txt and ordinary.txt in assets/chinese come from.
+    for (final name in ['OpenCC', 'jieba']) {
+      yield LicenseEntryWithLineBreaks([
+        name,
+      ], await rootBundle.loadString('assets/chinese/LICENSE-$name.txt'));
+    }
   });
   final state = await AppState.create();
   runApp(ConversionCatApp(state, widgetTaps: homeWidgetTaps()));

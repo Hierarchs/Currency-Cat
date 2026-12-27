@@ -548,13 +548,17 @@ total 6''',
         ('german_sign', Language.german),
         ('english_sign', Language.english),
         ('japanese_menu', Language.japanese),
-        ('chinese_sign', Language.chinese),
+        ('chinese_sign', Language.mandarin),
         ('korean_menu', Language.korean),
         ('japanese_receipt_as_chinese', Language.japanese),
       ]) {
         expect(photoLanguage(photo(name)), language, reason: name);
       }
       expect(photoLanguage(typed('12.50\n13.00')), null);
+      // Mostly English, with the Chinese for it.
+      final sign = typed('請勿吸煙\nNo smoking anywhere in this building');
+      expect(photoLanguage(sign), isNot(Language.mandarin));
+      expect(photoLanguage(sign, expected: Script.chinese), Language.mandarin);
     });
 
     test('knows when the wrong reader was used', () {

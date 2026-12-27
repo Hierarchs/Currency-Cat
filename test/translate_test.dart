@@ -102,11 +102,11 @@ void main() {
   test('languages', () {
     expect(
       [for (final l in Language.values) l.code].join(' '),
-      'en es zh fr de ko ja',
+      'en es zh yue fr de ko ja',
     );
     expect(Language.fromCode('ko'), Language.korean);
     expect(Language.fromCode('??'), Language.english);
-    expect(Language.chinese.locale.toLanguageTag(), 'zh-Hans');
+    expect(Language.mandarin.locale.toLanguageTag(), 'zh-Hans');
   });
 
   test('keeps line breaks', () async {

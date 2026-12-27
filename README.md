@@ -2,17 +2,17 @@
 
 An offline-first converter for iPhone and Android, built with Flutter.
 
-**Built so far:** currency (152 currencies), precious metals, baking, weight,
-distance and volume, a bill splitter with saved history, and folders that keep
+**Built so far:** currency (152 currencies), precious metals, baking and volume,
+weight and distance, a bill splitter with saved history, and folders that keep
 conversions together and add them up. A placeholder cat mascot dresses for each
 section.
 The home screen shows saved favorites. Along the top are a drop-down menu of
 everything and a calculator, whose answer can go straight into the open screen.
 Bill splits can be filed in folders, counting one person's share or all of it.
 On Android there's a home screen widget with number keys, which converts without
-opening the app. A translator covers English, Spanish, Chinese, French, German,
-Korean and Japanese, and works offline once a language is downloaded. It also
-translates photos of signs and menus, writing the translation over the words.
+opening the app. A translator covers English, Spanish, Mandarin, Cantonese, French,
+German, Korean and Japanese, and works offline once a language is downloaded. It
+also translates photos of signs and menus, writing the translation over the words.
 The bill splitter can read a photo of a receipt, and split it by who had what.
 Everything can be saved to a backup file and restored on another phone.
 
@@ -61,6 +61,29 @@ Everything can be saved to a backup file and restored on another phone.
 - The words stay on the phone, but ML Kit sends Google
   [technical details](https://developers.google.com/ml-kit/android-data-disclosure).
   The store's data safety form has to say so.
+
+### Cantonese
+
+- Google's translator only has Mandarin on the phone. `lib/logic/cantonese.dart`
+  turns written Cantonese into Mandarin before Google sees it, and Google's
+  Mandarin into Cantonese after. Both use the one Chinese download.
+- The words are in `assets/chinese/cantonese.txt`, one `from=to` pair each. The
+  longest match wins, so a wrong translation is fixed by adding the whole phrase.
+  Word order and grammar are the rules in `cantonese.dart`.
+- `assets/chinese/characters.txt` turns traditional characters into simplified
+  ones and back. `tool/chinese_characters.py` makes it from
+  [OpenCC](https://github.com/BYVoid/OpenCC) (Apache 2.0).
+- `assets/chinese/ordinary.txt` is words to leave alone, because one character of
+  them is on the list. `tool/ordinary_words.dart` makes it from
+  [jieba](https://github.com/fxsjy/jieba)'s dictionary (MIT). Run it again after
+  changing `cantonese.txt`.
+- On 120 sentences from [Tatoeba](https://tatoeba.org) that weren't used to make
+  the lists, this doubled the score of Google alone (BLEU 23 instead of 11).
+  Short everyday sentences come out well, and slang and long ones often don't.
+  佢 always becomes "he", because Cantonese doesn't say.
+- A photo counts as Cantonese when it has a word that Mandarin doesn't use.
+- Google's reader doesn't know 冇, "there isn't any", and takes it for 有, "there
+  is". `lib/logic/mou.dart` looks at the picture to tell them apart.
 
 ## Reading photos
 

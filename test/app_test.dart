@@ -80,14 +80,14 @@ void main() {
 
   testWidgets('baking: fractions and scaling', (t) async {
     await launch(t);
-    await open(t, 'Baking');
+    await open(t, 'Baking & volume');
     expect(find.text('120'), findsOneWidget);
     await t.tap(find.text('½'));
     await t.pump();
     expect(find.text('180'), findsOneWidget);
 
-    await t.ensureVisible(find.text('Scale recipe'));
-    await t.tap(find.text('Scale recipe'));
+    await t.ensureVisible(find.text('Recipe'));
+    await t.tap(find.text('Recipe'));
     await t.pumpAndSettle();
     await t.enterText(find.widgetWithText(TextField, 'Ingredient'), 'Flour');
     await t.enterText(find.widgetWithText(TextField, 'Amount'), '3/4');
@@ -162,17 +162,17 @@ void main() {
       await launch(t);
       await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
-      expect(find.text('Volume'), findsOneWidget);
+      expect(find.text('Weight'), findsOneWidget);
       expect(t.getTopLeft(find.byType(ListTile).first).dy, lessThan(100));
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
-      expect(find.text('Volume'), findsNothing);
+      expect(find.text('Weight'), findsNothing);
 
       await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Volume'));
+      await t.tap(find.text('Weight'));
       await t.pumpAndSettle();
-      expect(find.text('0.264172'), findsOneWidget);
+      expect(find.text('2.20462'), findsOneWidget);
     },
   );
 
@@ -230,6 +230,36 @@ void main() {
     expect(find.text('44.0925'), findsOneWidget);
   });
 
+  testWidgets('volume is a tab of Baking', (t) async {
+    await launch(
+      t,
+      favorites: [const Conversion(Kind.volume, 2, 'l', 'ml'), oven],
+    );
+    // A favorite from when it had its own page still opens.
+    await t.tap(find.text('2 L'));
+    await t.pumpAndSettle();
+    expect(find.text('2,000'), findsOneWidget);
+    expect(find.text('Ingredients'), findsOneWidget);
+    // The number stays while looking at another tab.
+    await t.tap(find.text('Ingredients'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Volume').first);
+    await t.pumpAndSettle();
+    expect(find.text('2,000'), findsOneWidget);
+    // The calculator fills in this tab, not the first.
+    await t.tap(find.text('Calculator'));
+    await t.pumpAndSettle();
+    await keys(t, '7');
+    await t.tap(find.textContaining('Use in'));
+    await t.pumpAndSettle();
+    expect(find.text('7,000'), findsOneWidget);
+    // It isn't in the menu by itself anymore.
+    await t.tap(find.byTooltip('Menu'));
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'Volume'), findsNothing);
+    expect(find.widgetWithText(ListTile, 'Baking & volume'), findsOneWidget);
+  });
+
   testWidgets('calculator fills the box on the tab that is showing', (t) async {
     await launch(t);
     Finder use() => find.textContaining('Use in');
@@ -238,7 +268,8 @@ void main() {
     expect(use(), findsNothing); // Nothing to fill in on the home screen.
     await keys(t, '400');
     await open(t, 'Weight');
-    await open(t, 'Baking');
+    await open(t, 'Baking & volume');
+    await t.ensureVisible(find.text('Oven'));
     await t.tap(find.text('Oven'));
     await t.pumpAndSettle();
     await t.tap(find.text('400'));
@@ -246,7 +277,8 @@ void main() {
     await t.tap(use());
     await t.pumpAndSettle();
     expect(find.text('204 °C'), findsOneWidget);
-    await t.tap(find.text('Scale recipe'));
+    await t.ensureVisible(find.text('Recipe'));
+    await t.tap(find.text('Recipe'));
     await t.pumpAndSettle();
     await t.tap(find.text('400'));
     await t.pumpAndSettle();
@@ -674,16 +706,15 @@ void main() {
     for (final name in [
       'Currency',
       'Precious metals',
-      'Baking',
+      'Baking & volume',
       'Weight',
       'Distance',
-      'Volume', //
     ]) {
       testWidgets('$name fits a small phone at ${scale}x text', (t) async {
         await launch(t, textScale: scale);
         await open(t, name);
-        if (name == 'Baking') {
-          for (final tab in ['Oven', 'Scale recipe']) {
+        if (name == 'Baking & volume') {
+          for (final tab in ['Volume', 'Oven', 'Recipe']) {
             await t.ensureVisible(find.text(tab));
             await t.tap(find.text(tab));
             await t.pumpAndSettle();

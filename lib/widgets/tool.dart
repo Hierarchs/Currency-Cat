@@ -7,10 +7,9 @@ import 'cat.dart';
 enum Tool {
   currency('Currency', Outfit.travel, Color(0xFFBFE3E0)),
   metals('Precious metals', Outfit.miner, Color(0xFFFBE3A0)),
-  baking('Baking', Outfit.chef, Color(0xFFF9CFC4)),
+  baking('Baking & volume', Outfit.chef, Color(0xFFF9CFC4)),
   weight('Weight', Outfit.gym, Color(0xFFD5DBE1)),
   distance('Distance', Outfit.runner, Color(0xFFCBD3F0)),
-  volume('Volume', Outfit.scientist, Color(0xFFCDE8C9)),
   translate('Translate', Outfit.interpreter, Color(0xFFBFDDF6)),
   split('Bill split', Outfit.waiter, Color(0xFFE6CFEE)),
   folders('Folders', Outfit.archivist, Color(0xFFE2E6A6)),
@@ -23,14 +22,13 @@ enum Tool {
 }
 
 extension KindTool on Kind {
-  /// The screen that does this kind of conversion. The oven is in Baking.
+  /// The screen that does this kind of conversion.
   Tool get tool => switch (this) {
     Kind.currency => Tool.currency,
     Kind.metals => Tool.metals,
-    Kind.baking || Kind.oven => Tool.baking,
+    Kind.baking || Kind.oven || Kind.volume => Tool.baking,
     Kind.weight => Tool.weight,
     Kind.distance => Tool.distance,
-    Kind.volume => Tool.volume,
   };
 }
 

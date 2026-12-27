@@ -187,8 +187,136 @@ void main() {
       );
       await goTo(t, 'Translate');
       await takePhoto(t, translatePhoto);
-      expect(photos.asked, [Script.japanese]);
+      expect(photos.asked, isNot(contains(Script.latin)));
       await scrollTo(t, find.text('[en] 焼き鳥'));
+    });
+
+    /// What each of Google's readers made of the same picture.
+    FakePhotos everyReader(String name) => FakePhotos({
+      Script.chinese: fixture(name),
+      for (final s in Script.values)
+        if (s != Script.chinese) s: fixture('${name}_as_${s.name}'),
+    });
+
+    // Used to say "Download Korean", because the Korean reader sees a few
+    // Korean letters in Chinese ones.
+    testWidgets('reads a Chinese menu with nothing chosen', (t) async {
+      final engine = FakeEngine({Language.spanish, Language.mandarin});
+      await open(t, everyReader('mainland_menu'), engine: engine);
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      expect(find.text('Mandarin'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      await scrollTo(t, find.text('[en] 宫保鸡丁'));
+    });
+
+    testWidgets('reads a Hong Kong menu as Cantonese', (t) async {
+      final engine = FakeEngine({Language.spanish, Language.mandarin});
+      await open(t, everyReader('hong_kong_menu'), engine: engine);
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      expect(find.text('Cantonese'), findsOneWidget);
+      await scrollTo(t, find.text('[en] 冰柠檬茶'));
+      // The reader mixes up 叉 and 又.
+      expect(engine.asked, contains('叉烧饭'));
+    });
+
+    testWidgets('reads the Chinese on a sign with more English', (t) async {
+      final engine = FakeEngine({Language.mandarin});
+      await open(
+        t,
+        everyReader('hong_kong_sign'),
+        engine: engine,
+        saved: {'choice_translate_from': 'yue', 'choice_translate_to': 'en'},
+      );
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      expect(find.text('Cantonese'), findsOneWidget);
+      await scrollTo(t, find.text('[en] 小心地滑'));
+    });
+
+    testWidgets('reads a sign that goes down, and one in slang', (t) async {
+      final engine = FakeEngine({Language.spanish, Language.mandarin});
+      final photos = everyReader('hong_kong_vertical');
+      await open(t, photos, engine: engine);
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      expect(find.text('Mandarin'), findsOneWidget);
+      expect(engine.asked, ['老字号原茶铺']);
+      photos.found = everyReader('cantonese_shop').found;
+      await scrollTo(t, find.text('Translate another photo with Google'));
+      await t.tap(find.text('Translate another photo with Google'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Take a photo'));
+      await settle(t);
+      expect(engine.asked, contains('我们搬了去隔壁街'));
+      await scrollTo(t, find.text('Cantonese'), by: -120);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('goes from Mandarin to Cantonese when told to', (t) async {
+      final engine = FakeEngine({Language.mandarin});
+      await open(
+        t,
+        everyReader('hong_kong_sign'),
+        engine: engine,
+        saved: {'choice_translate_from': 'en', 'choice_translate_to': 'yue'},
+      );
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      expect(find.text('Cantonese'), findsOneWidget);
+      for (final (now, next) in [
+        ('Cantonese', 'Mandarin'),
+        ('English', 'Cantonese'),
+      ]) {
+        await t.tap(find.text(now).first);
+        await t.pumpAndSettle();
+        await t.tap(find.text(next).last);
+        await settle(t);
+      }
+      expect(
+        t.getTopLeft(find.text('Mandarin')).dx,
+        lessThan(t.getTopLeft(find.text('Cantonese')).dx),
+      );
+      // This pair doesn't need Google, so its badge would be wrong.
+      expect(
+        find.bySemanticsLabel('Powered by Google Translate'),
+        findsNothing,
+      );
+    });
+
+    for (final (from, to) in [('en', 'yue'), ('yue', 'en'), ('zh', 'en')]) {
+      testWidgets('mainland signs are Mandarin with $from to $to', (t) async {
+        final engine = FakeEngine({Language.mandarin});
+        await open(
+          t,
+          everyReader('mainland_notice'),
+          engine: engine,
+          saved: {'choice_translate_from': from, 'choice_translate_to': to},
+        );
+        await goTo(t, 'Translate');
+        await takePhoto(t, translatePhoto);
+        expect(find.text('Mandarin'), findsOneWidget);
+        await scrollTo(t, find.textContaining('[en] 本店营业时间'));
+      });
+    }
+
+    testWidgets('says what is happening above the photo', (t) async {
+      final engine = FakeEngine({Language.spanish});
+      await open(t, everyReader('mainland_menu'), engine: engine);
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      // Without scrolling. Below a tall photo, nobody would find it.
+      final download = find.text('Download Chinese');
+      expect(download, findsOneWidget);
+      expect(
+        t.getBottomLeft(find.text('Download')).dy,
+        lessThan(t.getTopLeft(find.byType(PhotoCard)).dy),
+      );
+      expect(t.getBottomLeft(find.text('Download')).dy, lessThan(740));
+      await t.tap(find.text('Download'));
+      await settle(t);
+      await scrollTo(t, find.text('[en] 宫保鸡丁'));
     });
 
     testWidgets('notices any other language by itself', (t) async {

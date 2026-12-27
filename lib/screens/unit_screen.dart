@@ -7,19 +7,27 @@ import '../logic/units.dart';
 import '../widgets/common.dart';
 import '../widgets/tool.dart';
 
-/// Weight, distance and volume all work the same way.
+/// Weight, distance and volume all work the same way. Volume is a tab in
+/// Baking.
 class UnitScreen extends StatefulWidget {
-  const UnitScreen(this.kind, {super.key, this.preset});
+  const UnitScreen(this.kind, {super.key, this.preset, this.tab});
   final Kind kind;
   final Conversion? preset;
+
+  /// Which tab this is, when it's inside another screen.
+  final int? tab;
   @override
   State<UnitScreen> createState() => _UnitScreenState();
 }
 
-class _UnitScreenState extends State<UnitScreen> {
+class _UnitScreenState extends State<UnitScreen>
+    with AutomaticKeepAliveClientMixin {
   late final _amount = TextEditingController(
     text: widget.preset?.amountText ?? '1',
   );
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void dispose() {
@@ -29,8 +37,9 @@ class _UnitScreenState extends State<UnitScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final app = AppScope.of(context);
-    final kind = widget.kind;
+    final kind = widget.kind, tab = widget.tab;
     final uk = app.choice('volume_system', 'us') == 'uk';
     final units = unitsFor(kind, system: uk ? 'uk' : 'us');
     final (fromDefault, toDefault) = switch (kind) {
@@ -59,7 +68,7 @@ class _UnitScreenState extends State<UnitScreen> {
     Widget pick(String side, Unit unit, Unit other) => PickButton(
       label: unit.name,
       onTap: () async {
-        final u = await pickFromList(context, kind.tool.title, [
+        final u = await pickFromList(context, 'Unit', [
           for (final u in units) (u, '${u.name} (${u.symbol})'),
         ], unit);
         if (u == null) return;
@@ -68,8 +77,9 @@ class _UnitScreenState extends State<UnitScreen> {
     );
 
     return PageBody(
-      title: kind.tool.title,
+      title: kind == Kind.volume ? 'Volume' : kind.tool.title,
       tool: kind.tool,
+      compact: tab != null,
       children: [
         if (kind == Kind.volume) ...[
           ChoiceRow(
@@ -96,6 +106,9 @@ class _UnitScreenState extends State<UnitScreen> {
             children: [
               AmountField(
                 controller: _amount,
+                isShowing: tab == null
+                    ? null
+                    : () => DefaultTabController.of(context).index == tab,
                 onChanged: (_) => setState(() {}),
               ),
               pick('from', from, to),

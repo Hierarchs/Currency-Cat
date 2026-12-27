@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+import '../logic/cantonese.dart';
 import '../logic/language.dart';
 
-/// What does the translating, so tests can stand in for it.
+/// What does the translating, so tests can stand in for it. Only asked about
+/// languages that are a [Language.pack].
 abstract interface class TranslationEngine {
   Future<bool> has(Language language);
   Future<void> download(Language language);
@@ -54,13 +59,27 @@ class GoogleEngine implements TranslationEngine {
 /// Whether a language is on the phone.
 enum Pack { checking, missing, downloading, failed, ready }
 
+Future<Cantonese> _loadCantonese() async {
+  Future<String> read(String name) async => utf8.decode(
+    Uint8List.sublistView(await rootBundle.load('assets/chinese/$name.txt')),
+  );
+  return Cantonese(
+    await read('characters'),
+    await read('cantonese'),
+    await read('ordinary'),
+  );
+}
+
 /// Keeps track of the languages on the phone, and translates between them.
 class Translator extends ChangeNotifier {
   Translator(this._engine);
   final TranslationEngine _engine;
 
   final _packs = <Language, Pack>{};
-  Pack pack(Language l) => _packs[l] ?? Pack.checking;
+  Pack pack(Language l) => _packs[l.pack] ?? Pack.checking;
+
+  /// Only loaded for Chinese.
+  late final Future<Cantonese> _cantonese = _loadCantonese();
 
   void _set(Language l, Pack p) {
     if (_packs[l] == p) return;
@@ -71,13 +90,17 @@ class Translator extends ChangeNotifier {
   /// What still has to be downloaded for this pair. Google goes through
   /// English to get from one language to another.
   List<Language> needed(Language from, Language to) => [
-    for (final l in {from, to, Language.english})
-      if (pack(l) != Pack.ready) l,
+    if (usesGoogle(from, to))
+      for (final l in {from.pack, to.pack, Language.english})
+        if (pack(l) != Pack.ready) l,
   ];
+
+  /// Mandarin and Cantonese go straight from one to the other.
+  bool usesGoogle(Language from, Language to) => from.pack != to.pack;
 
   /// Looks at what's on the phone. Downloads in progress carry on.
   Future<void> check() => Future.wait([
-    for (final l in Language.values)
+    for (final l in Language.packs)
       if (pack(l) != Pack.downloading) _check(l),
   ]);
 
@@ -119,8 +142,23 @@ class Translator extends ChangeNotifier {
       for (final line in text.trim().split('\n'))
         line.trim().isEmpty
             ? Future.value('')
-            : _engine.translate(line.trim(), from, to),
+            : _translateLine(line.trim(), from, to),
     ];
     return (await Future.wait(lines)).join('\n');
+  }
+
+  Future<String> _translateLine(String line, Language from, Language to) async {
+    if (from.pack == Language.mandarin) {
+      final cantonese = await _cantonese;
+      line = from == Language.cantonese
+          ? cantonese.toMandarin(line)
+          : cantonese.toSimplified(line);
+    }
+    if (usesGoogle(from, to)) {
+      line = await _engine.translate(line, from.pack, to.pack);
+    }
+    return to == Language.cantonese
+        ? (await _cantonese).toCantonese(line)
+        : line;
   }
 }

@@ -493,17 +493,18 @@ void main() {
 
     testWidgets('other pages start over with what was restored', (t) async {
       await show(t, Backup(date: DateTime(2026), favorites: const [cups]));
-      await open(t, 'Baking');
+      await open(t, 'Baking & volume');
       await open(t, 'Currency');
-      expect(find.textContaining('USD'), findsWidgets);
-      expect(find.textContaining('JPY'), findsNothing);
+      // The two that are chosen. Yen is also pinned, further down.
+      expect(find.textContaining('USD · US Dollar'), findsOneWidget);
+      expect(find.textContaining('JPY · '), findsNothing);
       await open(t, 'Backup');
       files.toOpen = full().encode();
       await t.tap(find.text('Restore a backup'));
       await t.pumpAndSettle();
       await press(t, "Replace what's on this phone");
       await open(t, 'Currency');
-      expect(find.textContaining('JPY'), findsWidgets);
+      expect(find.textContaining('JPY · '), findsOneWidget);
     });
 
     testWidgets('fits a small screen with large text', (t) async {

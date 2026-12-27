@@ -11,7 +11,6 @@ enum Outfit {
   chef,
   gym,
   runner,
-  scientist,
   waiter,
   archivist,
   interpreter,
@@ -291,21 +290,6 @@ class _CatPainter extends CustomPainter {
           c.drawRRect(_box(x, 90, 18, 9, 4), _f(const Color(0xFFE0483E)));
           c.drawRRect(_box(x, 96, 18, 3, 1.5), _f(Colors.white));
         }
-      case Outfit.scientist:
-        c.drawPath(_poly([27, 72, 42, 69, 46, 97, 28, 95]), _f(Colors.white));
-        c.drawPath(_poly([73, 72, 58, 69, 54, 97, 72, 95]), _f(Colors.white));
-        c.drawPath(
-          _poly([78, 70, 86, 70, 86, 77, 93, 93, 71, 93, 78, 77]),
-          _f(const Color(0xFFD8F1F5)),
-        );
-        c.drawPath(
-          _poly([75.5, 83, 88.5, 83, 93, 93, 71, 93]),
-          _f(const Color(0xFF3FB6A8)),
-        );
-        c.drawPath(
-          _poly([78, 70, 86, 70, 86, 77, 93, 93, 71, 93, 78, 77]),
-          _s(const Color(0xFF5E8C94), 1.6),
-        );
     }
     if (outfit == Outfit.plain) {
       c.drawArc(
@@ -476,22 +460,6 @@ class _CatPainter extends CustomPainter {
             ..close(),
           _f(const Color(0xFF2B3768)),
         );
-      case Outfit.scientist:
-        c.drawPath(
-          Path()
-            ..moveTo(19, 38)
-            ..quadraticBezierTo(50, 22, 81, 38),
-          _s(const Color(0xFF353C44), 4),
-        );
-        for (final x in [38.0, 62.0]) {
-          c.drawCircle(Offset(x, 29), 9, _f(const Color(0xFFBFE8EE)));
-          c.drawCircle(Offset(x, 29), 9, _s(const Color(0xFF353C44), 3));
-          c.drawLine(
-            Offset(x - 3, 28),
-            Offset(x + 1, 24.5),
-            _s(Colors.white, 2),
-          );
-        }
     }
   }
 

@@ -235,13 +235,19 @@ class _TranslateScreenState extends State<TranslateScreen> {
         ),
         const SectionTitle('Languages'),
         RowsCard([
-          for (final l in Language.values) _LanguageRow(_translator, l),
+          for (final l in Language.packs) _LanguageRow(_translator, l),
         ]),
         const Hint(
           'Your words are translated on your phone and never leave it. Google '
           'does get technical details, such as your phone model and how long a '
           'translation took. Short, simple sentences work best.',
         ),
+        const Hint(
+          'Google only has Mandarin on the phone, so Conversion Cat turns '
+          "Cantonese into Mandarin and back by itself. It's a good guide, but "
+          'not what a native speaker would write.',
+        ),
+        const GoogleNotice(),
       ],
     );
   }
@@ -263,7 +269,7 @@ class _TranslateScreenState extends State<TranslateScreen> {
               : Text(_result, style: _style(_result, to)),
         ),
         const SizedBox(height: 10),
-        const GoogleBadge(),
+        if (_translator.usesGoogle(_from, to)) const GoogleBadge(),
         const SizedBox(height: 8),
       ],
     ),
@@ -287,10 +293,10 @@ class _LanguageRow extends StatelessWidget {
       title: Text.rich(
         TextSpan(
           children: [
-            TextSpan(text: l.label),
+            TextSpan(text: l.packLabel),
             if (l.native != l.label)
               TextSpan(
-                text: '  ${l.native}',
+                text: '  ${l == Language.mandarin ? '中文' : l.native}',
                 style: TextStyle(
                   locale: l.locale,
                   fontWeight: FontWeight.w400,
@@ -301,6 +307,9 @@ class _LanguageRow extends StatelessWidget {
         ),
       ),
       subtitle: Text(switch (pack) {
+        Pack.missing || Pack.ready when l == Language.mandarin =>
+          '${pack == Pack.ready ? 'Ready offline' : 'About ${l.megabytes} MB'}, '
+              'for Mandarin and Cantonese',
         Pack.checking => '',
         Pack.missing => 'About ${l.megabytes} MB',
         Pack.downloading => 'Downloading',
@@ -318,12 +327,12 @@ class _LanguageRow extends StatelessWidget {
         ),
         Pack.ready when builtIn => null,
         Pack.ready => IconButton(
-          tooltip: 'Delete ${l.label}',
+          tooltip: 'Delete ${l.packLabel}',
           icon: const Icon(Icons.delete_outline_rounded),
           onPressed: () => _delete(context),
         ),
         Pack.missing || Pack.failed => IconButton(
-          tooltip: 'Download ${l.label}',
+          tooltip: 'Download ${l.packLabel}',
           icon: const Icon(Icons.download_rounded),
           onPressed: () => translator.download(l),
         ),
@@ -335,7 +344,7 @@ class _LanguageRow extends StatelessWidget {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete ${language.label}?'),
+        title: Text('Delete ${language.packLabel}?'),
         content: const Text(
           'This frees up space. You need the internet to download it again.',
         ),

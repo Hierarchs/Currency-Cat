@@ -269,6 +269,7 @@ class PillTabs extends StatelessWidget {
                 controller: controller,
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 14),
                 tabs: [for (final l in labels) Tab(text: l, height: 40)],
               ),
             ),

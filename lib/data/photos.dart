@@ -93,6 +93,33 @@ class PhoneEngine implements PhotoEngine {
   }
 }
 
+/// Reads a photo that could be in any language, and says which one it is, or
+/// null when it can't be told. Tries the [likely] kind of writing first. On a
+/// sign in two languages, [from] is the one to go for.
+Future<(PhotoText, Language?)> readAnyLanguage(
+  PhotoEngine photos,
+  String path,
+  Size size, {
+  required Script likely,
+  required Script from,
+}) async {
+  final first = await photos.read(path, size, likely);
+  var best = first, language = photoLanguage(first, expected: from);
+  if (language?.script == Script.latin) return (first, language);
+  // The Asian readers each see something in the others' writing, so the one
+  // that makes sense of the most wins.
+  var most = language?.script == likely ? lettersIn(first, likely) : 0;
+  for (final script in Script.values.skip(1)) {
+    if (script == likely) continue;
+    final text = await photos.read(path, size, script);
+    final found = photoLanguage(text), letters = lettersIn(text, script);
+    if (found?.script == script && letters > most) {
+      (best, language, most) = (text, found, letters);
+    }
+  }
+  return (best, language);
+}
+
 /// For receipts, which can be in any language. Every reader knows Latin, so
 /// the others are only needed when there's little but numbers.
 Future<PhotoText> readAnyScript(

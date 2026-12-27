@@ -17,17 +17,46 @@ class GoogleBadge extends StatelessWidget {
   );
 }
 
+/// Google asks for this, word for word, in apps that show its translations.
+class GoogleNotice extends StatelessWidget {
+  const GoogleNotice({super.key});
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton(
+      onPressed: () => showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('About Google Translate'),
+          content: const Text(
+            'THIS SERVICE MAY CONTAIN TRANSLATIONS POWERED BY GOOGLE. GOOGLE '
+            'DISCLAIMS ALL WARRANTIES RELATED TO THE TRANSLATIONS, EXPRESS OR '
+            'IMPLIED, INCLUDING ANY WARRANTIES OF ACCURACY, RELIABILITY, AND '
+            'ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A '
+            'PARTICULAR PURPOSE AND NONINFRINGEMENT.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      ),
+      child: const Text('About Google Translate'),
+    ),
+  );
+}
+
 Future<Language?> pickLanguage(BuildContext context, Language current) =>
     pickFromList(context, 'Language', [
       for (final l in Language.values) (l, l.label),
     ], current);
 
-String _names(List<Language> l) => switch (l) {
-  [final one] => one.label,
-  [final a, final b] => '${a.label} and ${b.label}',
-  _ =>
-    '${l.take(l.length - 1).map((l) => l.label).join(', ')} and '
-        '${l.last.label}',
+String _names(List<Language> l) => switch ([for (final x in l) x.packLabel]) {
+  [final one] => one,
+  [...final rest, final last] => '${rest.join(', ')} and $last',
+  _ => '',
 };
 
 /// Stands in for the answer until the languages it needs are on the phone.
