@@ -65,7 +65,7 @@ String _money(String code) => currencyDecimals(code) == 0 ? 'money0' : 'money';
 String _title(Conversion c, Rates rates) {
   final day = DateFormat('d MMM').format(rates.date);
   return switch (c.kind) {
-    Kind.currency => 'Rates from $day',
+    Kind.currency => '$day rates',
     // Short, since the widget can be narrow. This is the day of the rates.
     Kind.metals =>
       '${c.metalName[0].toUpperCase()}${c.metalName.substring(1)}, $day',

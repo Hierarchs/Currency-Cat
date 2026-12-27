@@ -95,7 +95,7 @@ void main() {
   test('without favorites it starts with the home page suggestions', () {
     final deck = jsonDecode(encodeDeck([], _rates)) as List;
     expect(deck, hasLength(starterConversions.length));
-    expect(deck.first['title'], 'Rates from 27 Dec');
+    expect(deck.first['title'], '27 Dec rates');
   });
 
   test('leaves out favorites without a rate, and stops at twelve', () {
