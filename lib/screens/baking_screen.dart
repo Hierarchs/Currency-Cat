@@ -2,18 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../logic/baking.dart';
+import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
+import 'shell.dart';
 
 class BakingScreen extends StatelessWidget {
-  const BakingScreen({super.key});
+  const BakingScreen({super.key, this.preset});
+  final Conversion? preset;
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
     length: 3,
+    initialIndex: preset?.kind == Kind.oven ? 1 : 0,
     child: Scaffold(
       appBar: AppBar(
+        leading: const ConverterMenu(),
         title: const Text('Baking'),
         bottom: const TabBar(
           tabs: [
@@ -23,22 +28,32 @@ class BakingScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: const TabBarView(children: [_Ingredients(), _Oven(), _Scale()]),
+      body: TabBarView(
+        children: [
+          _Ingredients(preset?.kind == Kind.baking ? preset : null),
+          _Oven(preset?.kind == Kind.oven ? preset : null),
+          const _Scale(),
+        ],
+      ),
     ),
   );
 }
 
 class _Ingredients extends StatefulWidget {
-  const _Ingredients();
+  const _Ingredients(this.preset);
+  final Conversion? preset;
   @override
   State<_Ingredients> createState() => _IngredientsState();
 }
 
 class _IngredientsState extends State<_Ingredients>
     with AutomaticKeepAliveClientMixin {
-  final _amount = TextEditingController(text: '1');
-  Ingredient _ingredient = ingredients.first;
-  String _from = 'cup', _to = 'g';
+  late final _amount = TextEditingController(
+    text: widget.preset?.amountText ?? '1',
+  );
+  late Ingredient _ingredient = widget.preset?.ingredient ?? ingredients.first;
+  late String _from = widget.preset?.from ?? 'cup';
+  late String _to = widget.preset?.to ?? 'g';
 
   @override
   bool get wantKeepAlive => true;
@@ -75,13 +90,16 @@ class _IngredientsState extends State<_Ingredients>
         MeasureSystem.values.asNameMap()[app.choice('baking_system', 'us')] ??
         MeasureSystem.us;
     final v = parseAmount(_amount.text);
-    String result() {
-      if (v == null) return '–';
-      final r = convertIngredient(v, _from, _to, _ingredient, system);
-      return const {'cup', 'tbsp', 'tsp'}.contains(_to)
-          ? formatKitchen(r)
-          : formatNumber(r, digits: 4);
-    }
+    final conversion = v == null
+        ? null
+        : Conversion(
+            Kind.baking,
+            v,
+            _from,
+            _to,
+            of: _ingredient.name,
+            system: system.name,
+          );
 
     return PageBody(
       outfit: Outfit.chef,
@@ -105,6 +123,7 @@ class _IngredientsState extends State<_Ingredients>
         const SizedBox(height: 12),
         ConvertCards(
           onSwap: _swap,
+          conversion: v == 0 ? null : conversion,
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -135,7 +154,10 @@ class _IngredientsState extends State<_Ingredients>
           ),
           to: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [ResultText(result()), _pick(_to, _from, (u) => _to = u)],
+            children: [
+              ResultText(conversion?.value(app.rates) ?? '–'),
+              _pick(_to, _from, (u) => _to = u),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -153,14 +175,17 @@ class _IngredientsState extends State<_Ingredients>
 }
 
 class _Oven extends StatefulWidget {
-  const _Oven();
+  const _Oven(this.preset);
+  final Conversion? preset;
   @override
   State<_Oven> createState() => _OvenState();
 }
 
 class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
-  final _temp = TextEditingController(text: '350');
-  bool _isF = true;
+  late final _temp = TextEditingController(
+    text: widget.preset?.amountText ?? '350',
+  );
+  late bool _isF = widget.preset?.from != 'C';
 
   @override
   bool get wantKeepAlive => true;
@@ -186,6 +211,9 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
             if (other != null) _temp.text = other.round().toString();
             _isF = !_isF;
           }),
+          conversion: v == null || v == 0
+              ? null
+              : Conversion(Kind.oven, v, _isF ? 'F' : 'C', _isF ? 'C' : 'F'),
           from: AmountField(
             controller: _temp,
             label: _isF ? 'Fahrenheit (°F)' : 'Celsius (°C)',

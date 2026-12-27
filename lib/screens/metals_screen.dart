@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../data/currencies.dart';
+import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../logic/rates.dart';
 import '../logic/units.dart';
@@ -10,17 +11,23 @@ import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
 
 class MetalsScreen extends StatefulWidget {
-  const MetalsScreen({super.key});
+  const MetalsScreen({super.key, this.preset});
+  final Conversion? preset;
   @override
   State<MetalsScreen> createState() => _MetalsScreenState();
 }
 
 class _MetalsScreenState extends State<MetalsScreen> {
-  final _amount = TextEditingController(text: '1');
-  bool _toMoney = true;
-  Metal _metal = Metal.gold;
-  Unit _unit = troyOunce;
-  int _karat = 24;
+  late final _amount = TextEditingController(
+    text: widget.preset?.amountText ?? '1',
+  );
+  late bool _toMoney = widget.preset?.toMoney ?? true;
+  late Metal _metal = widget.preset?.metal ?? Metal.gold;
+  late Unit _unit = metalWeightUnits.firstWhere(
+    (u) => u.id == widget.preset?.from || u.id == widget.preset?.to,
+    orElse: () => troyOunce,
+  );
+  late int _karat = widget.preset?.karat ?? 24;
 
   @override
   void dispose() {
@@ -32,16 +39,18 @@ class _MetalsScreenState extends State<MetalsScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final cur = app.currencyChoice('metal_currency', 'USD');
-    final purity = _metal == Metal.gold ? _karat / 24 : 1.0;
     final v = parseAmount(_amount.text);
-    final result = v == null
-        ? '–'
-        : _toMoney
-        ? formatMoney(metalValue(app.rates, _metal, v, _unit, purity, cur), cur)
-        : formatNumber(
-            metalWeight(app.rates, _metal, v, _unit, purity, cur),
-            digits: 5,
+    final conversion = v == null
+        ? null
+        : Conversion(
+            Kind.metals,
+            v,
+            _toMoney ? _unit.id : cur,
+            _toMoney ? cur : _unit.id,
+            of: _metal.code,
+            karat: _metal == Metal.gold ? _karat : 24,
           );
+    final result = conversion?.value(app.rates) ?? '–';
 
     final unitPick = PickButton(
       label: '${_unit.name} of ${_metal.label.toLowerCase()}',
@@ -77,6 +86,7 @@ class _MetalsScreenState extends State<MetalsScreen> {
       children: [
         ConvertCards(
           onSwap: () => setState(() => _toMoney = !_toMoney),
+          conversion: v == 0 ? null : conversion,
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

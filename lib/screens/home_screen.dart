@@ -1,148 +1,132 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
+import '../logic/baking.dart';
+import '../logic/conversion.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
-import 'baking_screen.dart';
-import 'currency_screen.dart';
-import 'metals_screen.dart';
-import 'unit_screen.dart';
+import '../widgets/favorites.dart';
+import 'shell.dart';
 
+/// The user's saved conversions.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static final _tools = <(String, Outfit, Color, Widget)>[
-    (
-      'Currency',
-      Outfit.travel,
-      const Color(0xFFBFE3E0),
-      const CurrencyScreen(),
-    ),
-    (
-      'Precious metals',
-      Outfit.miner,
-      const Color(0xFFFBE3A0),
-      const MetalsScreen(),
-    ),
-    ('Baking', Outfit.chef, const Color(0xFFF9CFC4), const BakingScreen()),
-    (
-      'Weight',
-      Outfit.gym,
-      const Color(0xFFD5DBE1),
-      const UnitScreen(UnitKind.weight),
-    ),
-    (
-      'Distance',
-      Outfit.runner,
-      const Color(0xFFCBD3F0),
-      const UnitScreen(UnitKind.distance),
-    ),
-    (
-      'Volume',
-      Outfit.scientist,
-      const Color(0xFFCDE8C9),
-      const UnitScreen(UnitKind.volume),
-    ),
+  static final _ideas = [
+    const Conversion(Kind.currency, 100, 'USD', 'EUR'),
+    Conversion(Kind.baking, 1, 'cup', 'g', of: ingredients.first.name),
+    const Conversion(Kind.distance, 5, 'km', 'mi'),
   ];
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final shell = ShellScope.of(context);
+    final favorites = app.favorites
+        .where((f) => f.usableWith(app.rates))
+        .toList();
+    Widget card(Conversion c) =>
+        FavoriteCard(c, onOpen: () => shell.open(c.kind, c));
+
     return Scaffold(
+      appBar: AppBar(
+        leading: const ConverterMenu(),
+        title: const Text('Conversion Cat'),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
+            constraints: const BoxConstraints(maxWidth: 560),
             child: CustomScrollView(
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                   sliver: SliverToBoxAdapter(
-                    child: Column(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Row(
-                          children: [
-                            const Expanded(
-                              child: Text(
-                                'Conversion\nCat',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 38,
-                                  height: 1.05,
-                                  letterSpacing: -.5,
+                        const Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 8),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Favorites',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 32,
+                                    height: 1.1,
+                                  ),
                                 ),
-                              ),
+                                RatesStatus(),
+                              ],
                             ),
-                            Cat(Outfit.plain, size: 124, asleep: app.offline),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 8),
-                        const RatesStatus(),
+                        const SizedBox(width: 8),
+                        Cat(Outfit.plain, size: 124, asleep: app.offline),
+                        const SizedBox(width: 8),
                       ],
                     ),
                   ),
                 ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                  sliver: SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 240,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          mainAxisExtent: 172,
+                if (favorites.isEmpty)
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    sliver: SliverList.list(
+                      children: [
+                        const Panel(
+                          child: Text(
+                            'Nothing saved yet. Tap the star on any conversion '
+                            'to keep it here, or start with one of these:',
+                            style: TextStyle(fontSize: 16),
+                          ),
                         ),
-                    itemCount: _tools.length,
-                    itemBuilder: (context, i) => _Tile(_tools[i]),
+                        const SizedBox(height: 12),
+                        for (final c in _ideas) card(c),
+                      ],
+                    ),
+                  )
+                else ...[
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    sliver: SliverReorderableList(
+                      itemCount: favorites.length,
+                      onReorderItem: (from, to) {
+                        final hidden = app.favorites.where(
+                          (f) => !favorites.contains(f),
+                        );
+                        final moved = [...favorites];
+                        moved.insert(to, moved.removeAt(from));
+                        app.favorites = [...moved, ...hidden];
+                      },
+                      itemBuilder: (context, i) =>
+                          ReorderableDelayedDragStartListener(
+                            key: ValueKey(favorites[i].encode()),
+                            index: i,
+                            child: card(favorites[i]),
+                          ),
+                    ),
                   ),
-                ),
+                  if (favorites.length > 1)
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      sliver: SliverToBoxAdapter(
+                        child: Text(
+                          'Hold and drag to change the order.',
+                          style: TextStyle(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile(this.tool);
-  final (String, Outfit, Color, Widget) tool;
-
-  @override
-  Widget build(BuildContext context) {
-    final (name, outfit, color, screen) = tool;
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(24),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(builder: (_) => screen),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(height: 14),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 20,
-                      color: Color(0xFF33221A),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Cat(outfit, size: 112),
-          ],
         ),
       ),
     );

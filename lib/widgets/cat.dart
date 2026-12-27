@@ -5,16 +5,25 @@ enum Outfit { plain, travel, miner, chef, gym, runner, scientist }
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
 /// on top, so final artwork can replace either without touching the screens.
 class Cat extends StatelessWidget {
-  const Cat(this.outfit, {super.key, this.size = 96, this.asleep = false});
+  const Cat(
+    this.outfit, {
+    super.key,
+    this.size = 96,
+    this.asleep = false,
+    this.faceOnly = false,
+  });
   final Outfit outfit;
   final double size;
   final bool asleep;
+
+  /// Zooms in on the head and hat, for icons.
+  final bool faceOnly;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: CustomPaint(
       size: Size.square(size),
-      painter: _CatPainter(outfit, asleep),
+      painter: _CatPainter(outfit, asleep, faceOnly),
     ),
   );
 }
@@ -26,9 +35,9 @@ const _ink = Color(0xFF3A2519);
 const _pink = Color(0xFFF08C8C);
 
 class _CatPainter extends CustomPainter {
-  _CatPainter(this.outfit, this.asleep);
+  _CatPainter(this.outfit, this.asleep, this.faceOnly);
   final Outfit outfit;
-  final bool asleep;
+  final bool asleep, faceOnly;
 
   Paint _f(Color c) => Paint()..color = c;
   Paint _s(Color c, double w) => Paint()
@@ -52,6 +61,13 @@ class _CatPainter extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     c.scale(size.width / 100);
+    if (faceOnly) {
+      c.scale(1.22);
+      c.translate(-9, 6);
+      _head(c);
+      _headOutfit(c);
+      return;
+    }
     if (outfit == Outfit.travel) {
       c.drawRRect(_box(20, 62, 60, 31, 10), _f(const Color(0xFF2F7F86)));
     }
@@ -307,5 +323,6 @@ class _CatPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CatPainter o) => o.outfit != outfit || o.asleep != asleep;
+  bool shouldRepaint(_CatPainter o) =>
+      o.outfit != outfit || o.asleep != asleep || o.faceOnly != faceOnly;
 }

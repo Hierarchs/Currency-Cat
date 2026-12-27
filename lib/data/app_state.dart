@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/conversion.dart';
 import '../logic/rates.dart';
 import 'currencies.dart';
 import 'rates_store.dart';
@@ -75,6 +76,16 @@ class AppState extends ChangeNotifier {
   String currencyChoice(String key, String fallback) {
     final c = choice(key, fallback);
     return currencyNames.containsKey(c) && rates.has(c) ? c : fallback;
+  }
+
+  List<Conversion> get favorites => [
+    for (final s in prefs.getStringList('favorites') ?? const <String>[])
+      ?Conversion.tryDecode(s),
+  ];
+
+  set favorites(List<Conversion> list) {
+    prefs.setStringList('favorites', [for (final c in list) c.encode()]);
+    notifyListeners();
   }
 
   List<RecipeLine> get recipe {

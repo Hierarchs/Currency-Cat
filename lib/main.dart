@@ -8,7 +8,7 @@ import 'package:workmanager/workmanager.dart';
 
 import 'data/app_state.dart';
 import 'data/rates_store.dart';
-import 'screens/home_screen.dart';
+import 'screens/shell.dart';
 import 'theme.dart';
 
 /// Runs in the background on Android, even when the app is closed.
@@ -91,7 +91,7 @@ class _ConversionCatAppState extends State<ConversionCatApp> {
       debugShowCheckedModeBanner: false,
       theme: appTheme(Brightness.light),
       darkTheme: appTheme(Brightness.dark),
-      home: const HomeScreen(),
+      home: const Shell(),
     ),
   );
 }

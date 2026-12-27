@@ -4,6 +4,8 @@ An offline-first converter for iPhone and Android, built with Flutter.
 
 **Built so far:** currency (152 currencies), precious metals, baking, weight,
 distance and volume, with a placeholder cat mascot who dresses for each section.
+The home screen shows saved favorites. A quick bar and a top-left menu lead to
+the converters.
 
 **Planned:** home screen widget, bill splitting, translator, receipt scanning,
 friend groups, final mascot art.
@@ -25,9 +27,11 @@ friend groups, final mascot art.
 
 ## Layout
 
-- `lib/logic`: conversions and number formatting, no UI
+- `lib/logic`: conversions and number formatting, no UI. `conversion.dart` is one
+  complete conversion, which is what a favorite saves
 - `lib/data`: saving, downloading and app settings
-- `lib/screens`, `lib/widgets`: the interface. `cat.dart` holds the mascot, with
+- `lib/screens`, `lib/widgets`: the interface. `shell.dart` holds the quick bar
+  and menu, including which converters go where. `cat.dart` holds the mascot, with
   each outfit as its own layer.
 
 Android release builds are signed with a debug key. Set up a real signing key

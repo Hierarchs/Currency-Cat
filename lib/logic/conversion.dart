@@ -1,0 +1,195 @@
+import 'dart:convert';
+
+import 'baking.dart';
+import 'numbers.dart';
+import 'rates.dart';
+import 'units.dart';
+
+enum Kind { currency, metals, baking, oven, weight, distance, volume }
+
+List<Unit> unitsFor(Kind kind, {String system = 'us'}) => switch (kind) {
+  Kind.weight => weightUnits,
+  Kind.distance => distanceUnits,
+  Kind.volume => system == 'uk' ? ukVolumeUnits : usVolumeUnits,
+  Kind.metals => metalWeightUnits,
+  _ => const [],
+};
+
+const _spoons = {'cup', 'tbsp', 'tsp'};
+
+/// One complete conversion, such as "100 USD to EUR". This is what gets saved
+/// as a favorite, and it can always work out its own current value.
+class Conversion {
+  const Conversion(
+    this.kind,
+    this.amount,
+    this.from,
+    this.to, {
+    this.of = '',
+    this.karat = 24,
+    this.system = 'us',
+  });
+
+  final Kind kind;
+  final double amount;
+
+  /// Unit ids or currency codes.
+  final String from, to;
+
+  /// The metal's code or the ingredient's name.
+  final String of;
+  final int karat;
+
+  /// Which cups and gallons: us, uk or metric.
+  final String system;
+
+  /// Null when the saved data can't be understood, for example because it was
+  /// written by a newer version of the app.
+  static Conversion? tryDecode(String saved) {
+    try {
+      final m = jsonDecode(saved) as Map<String, dynamic>;
+      final c = Conversion(
+        Kind.values.byName(m['kind'] as String),
+        (m['amount'] as num).toDouble(),
+        m['from'] as String,
+        m['to'] as String,
+        of: m['of'] as String,
+        karat: m['karat'] as int,
+        system: m['system'] as String,
+      );
+      return c._known ? c : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  String encode() => jsonEncode({
+    'kind': kind.name,
+    'amount': amount,
+    'from': from,
+    'to': to,
+    'of': of,
+    'karat': karat,
+    'system': system,
+  });
+
+  bool get _known => switch (kind) {
+    Kind.currency => true,
+    Kind.metals =>
+      Metal.values.any((m) => m.code == of) &&
+          goldKarats.contains(karat) &&
+          (_unit(from) == null) != (_unit(to) == null),
+    Kind.baking =>
+      ingredients.any((i) => i.name == of) &&
+          kitchenUnits.containsKey(from) &&
+          kitchenUnits.containsKey(to) &&
+          MeasureSystem.values.any((s) => s.name == system),
+    Kind.oven => {from, to}.containsAll(const ['C', 'F']),
+    _ => _unit(from) != null && _unit(to) != null,
+  };
+
+  /// False if a currency it needs is missing from today's rates.
+  bool usableWith(Rates rates) => switch (kind) {
+    Kind.currency => rates.has(from) && rates.has(to),
+    Kind.metals => rates.has(toMoney ? to : from),
+    _ => true,
+  };
+
+  Unit? _unit(String id) {
+    for (final u in unitsFor(kind, system: system)) {
+      if (u.id == id) return u;
+    }
+    return null;
+  }
+
+  Metal get metal => Metal.values.firstWhere((m) => m.code == of);
+  Ingredient get ingredient => ingredients.firstWhere((i) => i.name == of);
+  double get _purity => metal == Metal.gold ? karat / 24 : 1;
+
+  /// For metals: weight to money, rather than money to weight.
+  bool get toMoney => _unit(from) != null;
+
+  double _result(Rates rates) => switch (kind) {
+    Kind.currency => rates.convert(amount, from, to),
+    Kind.metals =>
+      toMoney
+          ? metalValue(rates, metal, amount, _unit(from)!, _purity, to)
+          : metalWeight(rates, metal, amount, _unit(to)!, _purity, from),
+    Kind.baking => convertIngredient(
+      amount,
+      from,
+      to,
+      ingredient,
+      MeasureSystem.values.byName(system),
+    ),
+    Kind.oven => from == 'F' ? fToC(amount) : cToF(amount),
+    _ => convertUnit(amount, _unit(from)!, _unit(to)!),
+  };
+
+  /// Just the number, as shown on the converter's result card.
+  String value(Rates rates) {
+    final r = _result(rates);
+    return switch (kind) {
+      Kind.currency => formatMoney(r, to),
+      Kind.metals => toMoney ? formatMoney(r, to) : formatNumber(r, digits: 5),
+      Kind.baking =>
+        _spoons.contains(to) ? formatKitchen(r) : formatNumber(r, digits: 4),
+      Kind.oven => '${r.round()}',
+      _ => formatNumber(r),
+    };
+  }
+
+  /// The answer with its unit, such as "93.24 EUR".
+  String answer(Rates rates) => '${value(rates)} ${_symbol(to)}';
+
+  /// The question, such as "1 cup all-purpose (plain) flour".
+  String get question {
+    final start =
+        '${_spoons.contains(from) ? formatKitchen(amount) : formatNumber(amount, digits: 10)} '
+        '${_symbol(from)}';
+    return switch (kind) {
+      Kind.metals => toMoney ? '$start $_metalName' : '$start in $_metalName',
+      Kind.baking =>
+        '$start ${of[0].toLowerCase()}${of.substring(1)}'
+            '${_spoons.contains(from) || _spoons.contains(to) ? _systemNote : ''}',
+      Kind.volume =>
+        '$start${const {'ml', 'l'}.containsAll([from, to]) ? '' : _systemNote}',
+      _ => start,
+    };
+  }
+
+  String get _systemNote => switch (system) {
+    'uk' => ' (UK)',
+    'metric' => ' (metric)',
+    _ => '',
+  };
+
+  String get _metalName =>
+      '${metal == Metal.gold ? '${karat}k ' : ''}${metal.label.toLowerCase()}';
+
+  String _symbol(String id) => switch (kind) {
+    Kind.oven => '°$id',
+    Kind.baking => id,
+    _ => _unit(id)?.symbol ?? id,
+  };
+
+  /// The amount as something [parseAmount] reads back exactly.
+  String get amountText {
+    if (_spoons.contains(from)) {
+      final s = formatKitchen(amount);
+      final back = parseAmount(s);
+      if (back != null && (back - amount).abs() < 1e-9) return s;
+    }
+    if (amount == amount.roundToDouble() && amount < 1e15) {
+      return amount.toStringAsFixed(0);
+    }
+    final s = amount.toString();
+    return s.contains('e') ? amount.toStringAsFixed(12) : s;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is Conversion && other.encode() == encode();
+  @override
+  int get hashCode => encode().hashCode;
+}

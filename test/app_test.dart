@@ -1,5 +1,6 @@
 import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/rates_store.dart';
+import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,13 +8,20 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> launch(WidgetTester t, {double textScale = 1}) async {
+Future<AppState> launch(
+  WidgetTester t, {
+  double textScale = 1,
+  List<Conversion> favorites = const [],
+}) async {
   t.view.physicalSize = const Size(360, 740);
   t.view.devicePixelRatio = 1;
   t.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(t.view.reset);
   addTearDown(t.platformDispatcher.clearAllTestValues);
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    if (favorites.isNotEmpty)
+      'favorites': [for (final f in favorites) f.encode()],
+  });
   final prefs = await SharedPreferences.getInstance();
   final client = MockClient((_) async => throw http.ClientException('offline'));
   final state = await t.runAsync(
@@ -30,13 +38,14 @@ Future<void> launch(WidgetTester t, {double textScale = 1}) async {
     await t.pump();
   }
   await t.pumpAndSettle();
+  return state;
 }
 
+/// Through the dropdown in the top left.
 Future<void> open(WidgetTester t, String name) async {
-  await t.scrollUntilVisible(find.text(name), 100);
-  await t.ensureVisible(find.text(name));
+  await t.tap(find.byTooltip('All converters'));
   await t.pumpAndSettle();
-  await t.tap(find.text(name));
+  await t.tap(find.widgetWithText(PopupMenuItem<Kind>, name));
   await t.pumpAndSettle();
 }
 
@@ -82,6 +91,110 @@ void main() {
     );
     expect(find.text('1 ½ cup'), findsOneWidget);
   });
+
+  const miles = Conversion(Kind.distance, 5, 'km', 'mi');
+  const oven = Conversion(Kind.oven, 350, 'F', 'C');
+
+  testWidgets('star a result, see it on the home screen, undo removing it', (
+    t,
+  ) async {
+    final app = await launch(t);
+    expect(find.textContaining('Nothing saved yet'), findsOneWidget);
+    await open(t, 'Weight');
+    await t.enterText(find.byType(TextField), '10');
+    await t.pump();
+    await t.tap(find.byTooltip('Save to favorites'));
+    await t.pumpAndSettle();
+    expect(app.favorites, [const Conversion(Kind.weight, 10, 'kg', 'lb')]);
+
+    await t.tap(find.text('Home'));
+    await t.pumpAndSettle();
+    expect(find.text('10 kg'), findsOneWidget);
+    expect(find.text('22.0462 lb'), findsOneWidget);
+    expect(find.textContaining('Nothing saved yet'), findsNothing);
+
+    await t.tap(find.byTooltip('Remove from favorites'));
+    await t.pumpAndSettle();
+    expect(app.favorites, isEmpty);
+    await t.tap(find.text('Undo'));
+    await t.pumpAndSettle();
+    expect(app.favorites, hasLength(1));
+  });
+
+  testWidgets('tapping a favorite opens its converter filled in', (t) async {
+    await launch(t, favorites: [miles, oven]);
+    await t.tap(find.text('350 °F'));
+    await t.pumpAndSettle();
+    expect(find.text('177 °C'), findsOneWidget);
+    expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await t.tap(find.text('5 km'));
+    await t.pumpAndSettle();
+    expect(find.text('3.10686'), findsOneWidget);
+  });
+
+  testWidgets('hold and drag reorders favorites', (t) async {
+    final app = await launch(t, favorites: [miles, oven]);
+    final drag = await t.startGesture(t.getCenter(find.text('5 km')));
+    await t.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 12; i++) {
+      await drag.moveBy(const Offset(0, 10));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await drag.up();
+    await t.pumpAndSettle();
+    expect(app.favorites, [oven, miles]);
+  });
+
+  testWidgets('More slides up, closes with back, and opens a converter', (
+    t,
+  ) async {
+    await launch(t);
+    await t.tap(find.text('More'));
+    await t.pumpAndSettle();
+    expect(find.text('Volume'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Volume'), findsNothing);
+
+    await t.tap(find.text('More'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Volume'));
+    await t.pumpAndSettle();
+    expect(find.text('0.264172'), findsOneWidget);
+  });
+
+  testWidgets('switching converters keeps what you typed', (t) async {
+    await launch(t);
+    await t.tap(find.text('Currency'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '42');
+    await t.tap(find.text('Metals'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Currency').last);
+    await t.pumpAndSettle();
+    expect(find.text('42'), findsOneWidget);
+  });
+
+  for (final scale in [1.0, 1.6]) {
+    testWidgets('home fits a small phone at ${scale}x text', (t) async {
+      await launch(
+        t,
+        textScale: scale,
+        favorites: [
+          const Conversion(Kind.currency, 123456789.25, 'USD', 'IDR'),
+          const Conversion(Kind.metals, 1, 'g', 'USD', of: 'XAU', karat: 18),
+          oven,
+          miles,
+        ],
+      );
+      await t.tap(find.text('More'));
+      await t.pumpAndSettle();
+      expect(t.takeException(), null);
+    });
+  }
 
   // Overflowing layouts fail these.
   for (final scale in [1.0, 1.6]) {

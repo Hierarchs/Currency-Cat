@@ -1,31 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
+import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../logic/units.dart';
-import '../widgets/cat.dart';
 import '../widgets/common.dart';
-
-enum UnitKind {
-  weight('Weight', Outfit.gym, 'kg', 'lb'),
-  distance('Distance', Outfit.runner, 'km', 'mi'),
-  volume('Volume', Outfit.scientist, 'l', 'gal');
-
-  const UnitKind(this.title, this.outfit, this.from, this.to);
-  final String title, from, to;
-  final Outfit outfit;
-}
+import '../widgets/kind_style.dart';
 
 /// Weight, distance and volume all work the same way.
 class UnitScreen extends StatefulWidget {
-  const UnitScreen(this.kind, {super.key});
-  final UnitKind kind;
+  const UnitScreen(this.kind, {super.key, this.preset});
+  final Kind kind;
+  final Conversion? preset;
   @override
   State<UnitScreen> createState() => _UnitScreenState();
 }
 
 class _UnitScreenState extends State<UnitScreen> {
-  final _amount = TextEditingController(text: '1');
+  late final _amount = TextEditingController(
+    text: widget.preset?.amountText ?? '1',
+  );
 
   @override
   void dispose() {
@@ -38,10 +32,11 @@ class _UnitScreenState extends State<UnitScreen> {
     final app = AppScope.of(context);
     final kind = widget.kind;
     final uk = app.choice('volume_system', 'us') == 'uk';
-    final units = switch (kind) {
-      UnitKind.weight => weightUnits,
-      UnitKind.distance => distanceUnits,
-      UnitKind.volume => uk ? ukVolumeUnits : usVolumeUnits,
+    final units = unitsFor(kind, system: uk ? 'uk' : 'us');
+    final (fromDefault, toDefault) = switch (kind) {
+      Kind.weight => ('kg', 'lb'),
+      Kind.distance => ('km', 'mi'),
+      _ => ('l', 'gal'),
     };
     Unit saved(String side, String fallback) {
       final id = app.choice('${kind.name}_$side', fallback);
@@ -51,7 +46,7 @@ class _UnitScreenState extends State<UnitScreen> {
       );
     }
 
-    final from = saved('from', kind.from), to = saved('to', kind.to);
+    final from = saved('from', fromDefault), to = saved('to', toDefault);
     void set(String side, Unit u) => app.choose('${kind.name}_$side', u.id);
     void swap() {
       set('from', to);
@@ -75,7 +70,7 @@ class _UnitScreenState extends State<UnitScreen> {
     return ToolPage(
       title: kind.title,
       outfit: kind.outfit,
-      beside: kind == UnitKind.volume
+      beside: kind == Kind.volume
           ? ChoiceRow(
               options: const [('us', 'US sizes'), ('uk', 'UK sizes')],
               selected: uk ? 'uk' : 'us',
@@ -85,6 +80,15 @@ class _UnitScreenState extends State<UnitScreen> {
       children: [
         ConvertCards(
           onSwap: swap,
+          conversion: v == null || v == 0
+              ? null
+              : Conversion(
+                  kind,
+                  v,
+                  from.id,
+                  to.id,
+                  system: kind == Kind.volume && uk ? 'uk' : 'us',
+                ),
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

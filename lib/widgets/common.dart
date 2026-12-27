@@ -3,7 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../data/app_state.dart';
+import '../logic/conversion.dart';
+import '../screens/shell.dart';
 import 'cat.dart';
+import 'favorites.dart';
 
 /// Page frame: title, then the cat sitting on the first card.
 class ToolPage extends StatelessWidget {
@@ -27,7 +30,11 @@ class ToolPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title), bottom: bottom),
+    appBar: AppBar(
+      leading: const ConverterMenu(),
+      title: Text(title),
+      bottom: bottom,
+    ),
     body: PageBody(
       outfit: outfit,
       beside: beside,
@@ -198,8 +205,12 @@ class ConvertCards extends StatelessWidget {
     required this.from,
     required this.to,
     required this.onSwap,
+    required this.conversion,
   });
   final Widget from, to;
+
+  /// What the star saves. Null while there's no amount.
+  final Conversion? conversion;
   final VoidCallback onSwap;
 
   @override
@@ -218,7 +229,16 @@ class ConvertCards extends StatelessWidget {
             icon: const Icon(Icons.swap_vert_rounded),
           ),
         ),
-        Panel(strong: true, child: to),
+        Panel(
+          strong: true,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: to),
+              FavoriteButton(conversion),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -346,7 +366,9 @@ class RatesStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final date = DateFormat('d MMM y').format(app.rates.date);
+    final date = DateFormat(
+      'd\u00A0MMM\u00A0y', // Keeps the date on one line.
+    ).format(app.rates.date);
     return Row(
       children: [
         Expanded(

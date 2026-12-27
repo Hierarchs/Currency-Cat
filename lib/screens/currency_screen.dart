@@ -2,19 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../data/currencies.dart';
+import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
 
 class CurrencyScreen extends StatefulWidget {
-  const CurrencyScreen({super.key});
+  const CurrencyScreen({super.key, this.preset});
+  final Conversion? preset;
   @override
   State<CurrencyScreen> createState() => _CurrencyScreenState();
 }
 
 class _CurrencyScreenState extends State<CurrencyScreen> {
-  final _amount = TextEditingController(text: '100');
+  late final _amount = TextEditingController(
+    text: widget.preset?.amountText ?? '100',
+  );
 
   @override
   void dispose() {
@@ -30,6 +34,9 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     final v = parseAmount(_amount.text);
     String inCode(String c) =>
         v == null ? '–' : formatMoney(app.rates.convert(v, from, c), c);
+    final conversion = v == null || v == 0
+        ? null
+        : Conversion(Kind.currency, v, from, to);
     void swap() {
       app.choose('from', to);
       app.choose('to', from);
@@ -56,6 +63,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       children: [
         ConvertCards(
           onSwap: swap,
+          conversion: conversion,
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
