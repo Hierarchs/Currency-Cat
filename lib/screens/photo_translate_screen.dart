@@ -255,6 +255,7 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
         children: [
           Expanded(
             child: PickButton(
+              shrink: true,
               label: _from.label,
               onTap: () =>
                   pick(_from, (l) => l == _to ? swap() : _choose(l, _to)),
@@ -271,6 +272,7 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
           ),
           Expanded(
             child: PickButton(
+              shrink: true,
               label: _to.label,
               onTap: () =>
                   pick(_to, (l) => l == _from ? swap() : _choose(_from, l)),

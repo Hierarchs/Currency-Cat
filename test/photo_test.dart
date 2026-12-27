@@ -11,7 +11,9 @@ import 'package:conversion_cat/main.dart';
 import 'package:conversion_cat/screens/photo_translate_screen.dart';
 import 'package:conversion_cat/screens/receipt_screen.dart';
 import 'package:conversion_cat/screens/split_screen.dart';
+import 'package:conversion_cat/widgets/common.dart';
 import 'package:conversion_cat/widgets/photo.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -317,6 +319,22 @@ void main() {
       await t.tap(find.text('Download'));
       await settle(t);
       await scrollTo(t, find.text('[en] 宫保鸡丁'));
+    });
+
+    testWidgets('language names are not cut off', (t) async {
+      final engine = FakeEngine({Language.cantonese});
+      await open(t, everyReader('hong_kong_menu'), engine: engine);
+      await goTo(t, 'Translate');
+      await takePhoto(t, translatePhoto);
+      final name = find.descendant(
+        of: find.byType(PickButton),
+        matching: find.text('Cantonese'),
+      );
+      expect(name, findsOneWidget);
+      final text = t.renderObject<RenderParagraph>(
+        find.descendant(of: name, matching: find.byType(RichText)),
+      );
+      expect(text.size.width, text.getMaxIntrinsicWidth(double.infinity));
     });
 
     testWidgets('notices any other language by itself', (t) async {

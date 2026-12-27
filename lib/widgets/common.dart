@@ -437,13 +437,26 @@ class RoundButton extends StatelessWidget {
 
 /// Button showing the current unit or currency, opening a picker.
 class PickButton extends StatelessWidget {
-  const PickButton({super.key, required this.label, required this.onTap});
+  const PickButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.shrink = false,
+  });
   final String label;
+
+  /// Makes a label that doesn't fit smaller, instead of cutting it off.
+  final bool shrink;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final text = Text(
+      label,
+      style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
+      overflow: TextOverflow.ellipsis,
+    );
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Pressable(
@@ -461,14 +474,9 @@ class PickButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: Text(
-                        label,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      child: shrink
+                          ? FittedBox(fit: BoxFit.scaleDown, child: text)
+                          : text,
                     ),
                     const SizedBox(width: 4),
                     const Icon(Icons.expand_more_rounded, size: 22),
