@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Converter with keypad</string>
+    <string name="widget_about">Type an amount and convert it, without opening the app.</string>
+    <string name="widget_empty">Open Conversion Cat once to set up this widget.</string>
+    <string name="widget_answer">%1$s is %2$s</string>
+    <string name="widget_next">Next favorite. Showing %1$d of %2$d</string>
+    <string name="widget_swap">Swap</string>
+    <string name="widget_back">Delete last digit</string>
+    <string name="widget_clear">Clear</string>
+</resources>

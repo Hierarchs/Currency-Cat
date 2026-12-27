@@ -7,7 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'data/app_state.dart';
+import 'data/home_widget.dart';
 import 'data/rates_store.dart';
+import 'logic/conversion.dart';
 import 'screens/shell.dart';
 import 'theme.dart';
 
@@ -21,7 +23,8 @@ void backgroundMain() {
     final current = await store.load();
     if (!store.isDue(current)) return true;
     try {
-      await store.download(current);
+      final rates = await store.download(current);
+      await updateHomeWidget(AppState(prefs, store, rates));
       return true;
     } catch (_) {
       return false; // Android retries later.
@@ -54,13 +57,25 @@ Future<void> main() async {
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
   final state = await AppState.create();
-  runApp(ConversionCatApp(state));
+  runApp(ConversionCatApp(state, widgetTaps: homeWidgetTaps()));
+  state.addListener(() => updateHomeWidget(state));
+  unawaited(updateHomeWidget(state));
+  // Coming back to the app may mean the widget was just added or removed.
+  AppLifecycleListener(onResume: () => offerHomeWidget(state));
+  unawaited(offerHomeWidget(state));
   unawaited(_scheduleDailyUpdate());
 }
 
 class ConversionCatApp extends StatefulWidget {
-  const ConversionCatApp(this.state, {super.key});
+  const ConversionCatApp(
+    this.state, {
+    super.key,
+    this.widgetTaps = const Stream.empty(),
+  });
   final AppState state;
+
+  /// Conversions to open, tapped on the phone's home screen widget.
+  final Stream<Conversion> widgetTaps;
   @override
   State<ConversionCatApp> createState() => _ConversionCatAppState();
 }
@@ -91,7 +106,7 @@ class _ConversionCatAppState extends State<ConversionCatApp> {
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
-      home: const Shell(),
+      home: Shell(widgetTaps: widget.widgetTaps),
     ),
   );
 }

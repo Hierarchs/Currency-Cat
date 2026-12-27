@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +49,11 @@ class ShellScope extends InheritedWidget {
 
 /// Holds the current screen, with the menu and calculator along the top.
 class Shell extends StatefulWidget {
-  const Shell({super.key});
+  const Shell({super.key, required this.widgetTaps});
+
+  /// Conversions to open, tapped on the phone's home screen widget.
+  final Stream<Conversion> widgetTaps;
+
   @override
   State<Shell> createState() => _ShellState();
 }
@@ -69,8 +75,21 @@ class _ShellState extends State<Shell> {
   /// The folder being looked at, or null for the list of folders.
   final _folder = ValueNotifier<int?>(null);
 
+  late final StreamSubscription<Conversion> _taps;
+
+  @override
+  void initState() {
+    super.initState();
+    _taps = widget.widgetTaps.listen((c) {
+      if (mounted && c.usableWith(AppScope.read(context).rates)) {
+        _openConversion(c);
+      }
+    });
+  }
+
   @override
   void dispose() {
+    _taps.cancel();
     _calculator.dispose();
     _folder.dispose();
     super.dispose();
@@ -97,7 +116,7 @@ class _ShellState extends State<Shell> {
   }
 
   void _openConversion(Conversion c) {
-    final app = AppScope.of(context);
+    final app = AppScope.read(context);
     switch (c.kind) {
       case Kind.currency:
         app.choose('from', c.from);

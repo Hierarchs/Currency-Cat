@@ -22,6 +22,16 @@ class AppState extends ChangeNotifier {
   /// True when the last attempt to get new rates failed.
   bool offline = false;
 
+  /// Asks the phone to add the home screen widget. Null when it can't, or when
+  /// there already is one.
+  Future<void> Function()? get addWidget => _addWidget;
+  Future<void> Function()? _addWidget;
+  set addWidget(Future<void> Function()? add) {
+    if ((add == null) == (_addWidget == null)) return;
+    _addWidget = add;
+    notifyListeners();
+  }
+
   static Future<AppState> create({RatesStore? store}) async {
     final prefs = await SharedPreferences.getInstance();
     final s = store ?? RatesStore(prefs);
@@ -225,6 +235,11 @@ class RecipeLine {
 class AppScope extends InheritedNotifier<AppState> {
   const AppScope({super.key, required AppState state, required super.child})
     : super(notifier: state);
+
+  /// Without rebuilding when it changes, for use outside of build.
+  static AppState read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
   static AppState of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
 }

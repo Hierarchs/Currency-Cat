@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
-import '../logic/baking.dart';
 import '../logic/conversion.dart';
+import '../logic/widget_deck.dart';
 import '../widgets/common.dart';
 import '../widgets/favorites.dart';
 import '../widgets/motion.dart';
@@ -11,12 +11,6 @@ import 'shell.dart';
 /// The user's saved conversions, the first one large.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  static final _ideas = [
-    const Conversion(Kind.currency, 100, 'USD', 'EUR'),
-    Conversion(Kind.baking, 1, 'cup', 'g', of: ingredients.first.name),
-    const Conversion(Kind.distance, 5, 'km', 'mi'),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +85,9 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    for (final (i, c) in _ideas.indexed) enter(i, card(i, c)),
+                    for (final (i, c) in starterConversions.indexed)
+                      enter(i, card(i, c)),
+                    const _AddWidget(),
                   ],
                 ),
               )
@@ -128,9 +124,14 @@ class HomeScreen extends StatelessWidget {
               SliverPadding(
                 padding: inset.copyWith(bottom: bottom),
                 sliver: SliverToBoxAdapter(
-                  child: favorites.length > 1
-                      ? const Hint('Hold and drag to change the order.')
-                      : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (favorites.length > 1)
+                        const Hint('Hold and drag to change the order.'),
+                      const _AddWidget(),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -139,4 +140,23 @@ class HomeScreen extends StatelessWidget {
       },
     );
   }
+}
+
+/// Offers the phone's home screen widget, where there is one to add.
+class _AddWidget extends StatelessWidget {
+  const _AddWidget();
+
+  @override
+  Widget build(BuildContext context) =>
+      switch (AppScope.of(context).addWidget) {
+        null => const SizedBox.shrink(),
+        final add => Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: TextButton.icon(
+            onPressed: add,
+            icon: const Icon(Icons.widgets_outlined),
+            label: const Text('Add the widget to your phone'),
+          ),
+        ),
+      };
 }

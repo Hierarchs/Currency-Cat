@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/rates_store.dart';
 import 'package:conversion_cat/logic/conversion.dart';
@@ -15,6 +17,7 @@ Future<AppState> launch(
   WidgetTester t, {
   double textScale = 1,
   List<Conversion> favorites = const [],
+  Stream<Conversion> widgetTaps = const Stream.empty(),
 }) async {
   t.view.physicalSize = const Size(360, 740);
   t.view.devicePixelRatio = 1;
@@ -32,7 +35,7 @@ Future<AppState> launch(
       store: RatesStore(prefs, client: client, now: () => DateTime.utc(2030)),
     ),
   );
-  await t.pumpWidget(ConversionCatApp(state!));
+  await t.pumpWidget(ConversionCatApp(state!, widgetTaps: widgetTaps));
   // Let the launch-time update attempt read its files and fail.
   for (var i = 0; i < 5; i++) {
     await t.runAsync(
@@ -500,6 +503,40 @@ void main() {
     await t.pumpAndSettle();
     final sheet = t.element(find.text('New folder'));
     expect(Theme.of(sheet).brightness, Brightness.light);
+  });
+
+  testWidgets('tapping the phone widget opens that conversion', (t) async {
+    final taps = StreamController<Conversion>();
+    await launch(t, widgetTaps: taps.stream);
+    taps.add(const Conversion(Kind.weight, 42.5, 'lb', 'kg'));
+    await t.pumpAndSettle();
+    expect(find.text('42.5'), findsOneWidget);
+    expect(find.text('19.2777'), findsOneWidget);
+
+    // Again while it's running, from another section.
+    taps.add(const Conversion(Kind.oven, 200, 'C', 'F'));
+    await t.pumpAndSettle();
+    expect(find.text('392 °F'), findsOneWidget);
+
+    // A currency that's no longer in the rates changes nothing.
+    taps.add(const Conversion(Kind.currency, 1, 'USD', 'XXX'));
+    await t.pumpAndSettle();
+    expect(find.text('392 °F'), findsOneWidget);
+  });
+
+  testWidgets('home offers the phone widget until there is one', (t) async {
+    final state = await launch(t);
+    const offer = 'Add the widget to your phone';
+    expect(find.text(offer), findsNothing);
+    var asked = 0;
+    state.addWidget = () async => asked++;
+    await t.pumpAndSettle();
+    await scrollTo(t, find.text(offer));
+    await t.tap(find.text(offer));
+    expect(asked, 1);
+    state.addWidget = null;
+    await t.pumpAndSettle();
+    expect(find.text(offer), findsNothing);
   });
 
   testWidgets('the cat blinks, but not when asked for less motion', (t) async {

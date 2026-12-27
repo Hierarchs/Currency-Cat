@@ -73,6 +73,13 @@ class Conversion {
     'system': system,
   });
 
+  Conversion withAmount(double amount) =>
+      Conversion(kind, amount, from, to, of: of, karat: karat, system: system);
+
+  /// The same amount, the other way round.
+  Conversion get swapped =>
+      Conversion(kind, amount, to, from, of: of, karat: karat, system: system);
+
   bool get _known => switch (kind) {
     Kind.currency => true,
     Kind.metals =>
@@ -139,39 +146,46 @@ class Conversion {
     return switch (kind) {
       Kind.currency => formatMoney(r, to),
       Kind.metals => toMoney ? formatMoney(r, to) : formatNumber(r, digits: 5),
-      Kind.baking =>
-        _spoons.contains(to) ? formatKitchen(r) : formatNumber(r, digits: 4),
+      Kind.baking => toSpoons ? formatKitchen(r) : formatNumber(r, digits: 4),
       Kind.oven => '${r.round()}',
       _ => formatNumber(r),
     };
   }
 
   /// The answer with its unit, such as "93.24 EUR".
-  String answer(Rates rates) => '${value(rates)} ${_symbol(to)}';
+  String answer(Rates rates) => '${value(rates)} $toSymbol';
+
+  bool get toSpoons => _spoons.contains(to);
+  String get fromSymbol => _symbol(from);
+  String get toSymbol => _symbol(to);
+
+  /// The amount without its unit, such as "1 ½".
+  String get amountShown => _spoons.contains(from)
+      ? formatKitchen(amount)
+      : formatNumber(amount, digits: 10);
 
   /// The question, such as "1 cup all-purpose (plain) flour".
   String get question {
-    final start =
-        '${_spoons.contains(from) ? formatKitchen(amount) : formatNumber(amount, digits: 10)} '
-        '${_symbol(from)}';
+    final start = '$amountShown $fromSymbol';
     return switch (kind) {
-      Kind.metals => toMoney ? '$start $_metalName' : '$start in $_metalName',
+      Kind.metals => toMoney ? '$start $metalName' : '$start in $metalName',
       Kind.baking =>
         '$start ${of[0].toLowerCase()}${of.substring(1)}'
-            '${_spoons.contains(from) || _spoons.contains(to) ? _systemNote : ''}',
+            '${_spoons.contains(from) || _spoons.contains(to) ? systemNote : ''}',
       Kind.volume =>
-        '$start${const {'ml', 'l'}.containsAll([from, to]) ? '' : _systemNote}',
+        '$start${const {'ml', 'l'}.containsAll([from, to]) ? '' : systemNote}',
       _ => start,
     };
   }
 
-  String get _systemNote => switch (system) {
+  /// Which cups or gallons, when they aren't the US ones.
+  String get systemNote => switch (system) {
     'uk' => ' (UK)',
     'metric' => ' (metric)',
     _ => '',
   };
 
-  String get _metalName =>
+  String get metalName =>
       '${metal == Metal.gold ? '${karat}k ' : ''}${metal.label.toLowerCase()}';
 
   String _symbol(String id) => switch (kind) {

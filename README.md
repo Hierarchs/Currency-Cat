@@ -9,9 +9,11 @@ section.
 The home screen shows saved favorites. Along the top are a drop-down menu of
 everything and a calculator, whose answer can go straight into the open screen.
 Bill splits can be filed in folders, counting one person's share or all of it.
+On Android there's a home screen widget with number keys, which converts without
+opening the app.
 
-**Planned:** home screen widget, translator, receipt scanning,
-friend groups, final mascot art.
+**Planned:** translator, receipt scanning, friend groups, iPhone widget, final
+mascot art.
 
 ## Run it
 
@@ -27,6 +29,18 @@ friend groups, final mascot art.
 - The app checks when opened. On Android a daily background job checks too.
   iPhone background updates are not set up yet.
 - A failed or broken download never replaces saved rates.
+
+## The Android widget
+
+- It shows one favorite at a time. Android doesn't allow text boxes in widgets,
+  so each key is a button.
+- `lib/logic/widget_deck.dart` works out every favorite in advance, and
+  `lib/data/home_widget.dart` hands them over whenever favorites or rates change.
+- `ConverterWidget.kt` draws it in three sizes, and `WidgetDeck.kt` does the
+  typing and math. Its answers must read the same as the app's, so both sides are
+  tested against `android/app/src/test/resources/widget_cases.json`.
+- Android tests: `flutter build apk` once, then in `android` run
+  `./gradlew :app:testDebugUnitTest`.
 
 ## Layout
 

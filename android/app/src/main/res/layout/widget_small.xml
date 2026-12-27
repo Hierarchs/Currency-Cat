@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_page"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="6dp"
+    android:paddingTop="2dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="2dp">
+
+    <ImageView
+        android:id="@+id/face"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="10dp"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/question"
+            style="@style/WidgetTitle"
+            android:textSize="13dp" />
+
+        <TextView
+            android:id="@+id/answer"
+            style="@style/WidgetNumber"
+            android:layout_height="28dp"
+            android:layout_weight="0"
+            android:autoSizeMaxTextSize="22dp" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/next"
+        style="@style/WidgetKey.Soft"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_weight="0"
+        android:contentDescription="@string/widget_next"
+        android:src="@drawable/ic_widget_next_soft" />
+</LinearLayout>

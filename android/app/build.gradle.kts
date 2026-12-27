@@ -29,6 +29,9 @@ android {
         versionName = flutter.versionName
     }
 
+    // Lets the widget tests use the real layouts.
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -42,6 +45,11 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
 
 flutter {

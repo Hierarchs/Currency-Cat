@@ -32,8 +32,11 @@ class Rates {
 
   bool has(String code) => perUsd.containsKey(code.toLowerCase());
 
+  /// How much one US dollar buys.
+  double of(String code) => perUsd[code.toLowerCase()]!;
+
   double convert(double amount, String from, String to) =>
-      amount * perUsd[to.toLowerCase()]! / perUsd[from.toLowerCase()]!;
+      amount * of(to) / of(from);
 }
 
 enum Metal {
