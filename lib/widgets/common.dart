@@ -148,7 +148,10 @@ class _Hero extends StatelessWidget {
                     from: const Offset(-16, 0),
                     end: .8,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: page.compact ? 18 : 24),
+                      padding: EdgeInsets.only(
+                        top: page.compact ? 14 : 0, // Clear of the tabs.
+                        bottom: page.compact ? 18 : 24,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
