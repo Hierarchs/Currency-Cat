@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/conversion.dart';
 import 'cat.dart';
 
-/// Every screen you can open, in menu order. The first few also get a
-/// shortcut in the quick bar.
+/// Every screen you can open besides home, in menu order.
 enum Tool {
   currency('Currency', Outfit.travel, Color(0xFFBFE3E0)),
   metals('Precious metals', Outfit.miner, Color(0xFFFBE3A0)),
@@ -19,9 +18,6 @@ enum Tool {
   final String title;
   final Outfit outfit;
   final Color color;
-
-  /// Fits under an icon in the quick bar.
-  String get shortTitle => this == metals ? 'Metals' : title;
 }
 
 extension KindTool on Kind {
@@ -36,18 +32,19 @@ extension KindTool on Kind {
   };
 }
 
-/// The cat's face on the tool's color, used as its icon.
-class ToolIcon extends StatelessWidget {
-  const ToolIcon(this.tool, {super.key, this.size = 40});
-  final Tool tool;
+/// The cat's face on a color, used as an icon.
+class FaceIcon extends StatelessWidget {
+  const FaceIcon(this.outfit, this.color, {super.key, this.size = 44});
+  final Outfit outfit;
+  final Color color;
   final double size;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(size * .32),
     child: ColoredBox(
-      color: tool.color,
-      child: Cat(tool.outfit, size: size, faceOnly: true),
+      color: color,
+      child: Cat(outfit, size: size, faceOnly: true),
     ),
   );
 }

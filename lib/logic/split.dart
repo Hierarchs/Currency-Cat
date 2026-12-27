@@ -110,6 +110,11 @@ class BillSplit {
     return [for (final c in cents) _money(c)];
   }
 
+  /// What [person] pays, by place in the list, or everything for [wholeBill].
+  double shareOf(int person) => person == wholeBill ? total : shares[person];
+
+  static const wholeBill = -1;
+
   String format(double v) => '${formatCash(v, currency)} $currency';
 
   /// Plain text to paste into a chat.

@@ -129,6 +129,7 @@ class _IngredientsState extends State<_Ingredients>
             children: [
               AmountField(
                 controller: _amount,
+                isShowing: () => DefaultTabController.of(context).index == 0,
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 8),
@@ -217,6 +218,7 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
               : Conversion(Kind.oven, v, _isF ? 'F' : 'C', _isF ? 'C' : 'F'),
           from: AmountField(
             controller: _temp,
+            isShowing: () => DefaultTabController.of(context).index == 1,
             label: _isF ? 'Fahrenheit (°F)' : 'Celsius (°C)',
             onChanged: (_) => setState(() {}),
           ),

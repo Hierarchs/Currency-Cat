@@ -173,6 +173,28 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Adds a split, or replaces the one with the same id and updates its share
+  /// in any folder it was filed in.
+  void putSplit(BillSplit split) {
+    final list = splits;
+    final at = list.indexWhere((s) => s.id == split.id);
+    if (at < 0) {
+      splits = [split, ...list];
+      return;
+    }
+    final before = list[at];
+    splits = list..[at] = split;
+    folders = [
+      for (final f in folders)
+        f.copyWith(
+          items: [
+            for (final s in f.items)
+              s.afterEdit(before, split, rates).withCurrency(f.currency, rates),
+          ],
+        ),
+    ];
+  }
+
   List<RecipeLine> get recipe {
     final s = prefs.getString('recipe');
     if (s == null) return [];

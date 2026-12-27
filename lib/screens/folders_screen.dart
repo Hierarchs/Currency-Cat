@@ -218,7 +218,9 @@ class _FolderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = folder;
-    final canMove = AppScope.of(context).folders.length > 1;
+    final app = AppScope.of(context);
+    final canMove = app.folders.length > 1;
+    final canAddSplit = app.splits.any((s) => !f.holdsSplit(s.id));
     final local = f.spentLocally;
     final measured = f.measured;
     return PageBody(
@@ -293,11 +295,19 @@ class _FolderPage extends StatelessWidget {
           icon: const Icon(Icons.add_rounded),
           label: const Text('Add spending'),
         ),
+        if (canAddSplit) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => addSplitTo(context, f),
+            icon: const Icon(Icons.receipt_long_outlined),
+            label: const Text('Add a bill split'),
+          ),
+        ],
         const SizedBox(height: 12),
         if (f.items.isEmpty)
           const Text(
             'Nothing here yet. Add spending above, or tap the folder button '
-            'next to any result to save it here.',
+            'next to any result or saved bill to put it here.',
             style: TextStyle(fontSize: 16),
           ),
         for (final s in f.items) ...[
@@ -307,17 +317,17 @@ class _FolderPage extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: _ItemText(
-                    title: s.note.isEmpty ? s.conversion.question : s.note,
+                    title: s.note.isEmpty ? s.question : s.note,
                     detail: [
                       DateFormat('d MMM').format(s.date),
-                      if (s.note.isNotEmpty) s.conversion.question,
+                      if (s.note.isNotEmpty) s.question,
                     ].join(' · '),
                     value: f.valueOf(s),
                   ),
                 ),
               ),
               PopupMenuButton<_ItemAction>(
-                tooltip: 'Options for ${s.conversion.question}',
+                tooltip: 'Options for ${s.note.isEmpty ? s.question : s.note}',
                 onSelected: (a) => _onItem(context, a, s),
                 itemBuilder: (_) => [
                   PopupMenuItem(
@@ -342,7 +352,8 @@ class _FolderPage extends StatelessWidget {
         if (f.hasSpending) ...[
           const SizedBox(height: 12),
           Text(
-            'Each amount keeps the rate from the day you converted it.',
+            'Each amount keeps the exchange rate from the day you converted it '
+            'or added the bill.',
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),

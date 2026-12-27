@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
 import '../logic/numbers.dart';
+import '../screens/shell.dart';
 import 'cat.dart';
 import 'favorites.dart';
 import 'folder_sheet.dart';
@@ -124,31 +125,64 @@ final amountFormatters = [
   LengthLimitingTextInputFormatter(18),
 ];
 
-class AmountField extends StatelessWidget {
+class AmountField extends StatefulWidget {
   const AmountField({
     super.key,
     required this.controller,
     required this.onChanged,
     this.label = 'Amount',
     this.autofocus = false,
+    this.isShowing,
   });
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
   final String label;
   final bool autofocus;
 
+  /// For boxes inside tabs: whether their tab is the open one.
+  final bool Function()? isShowing;
+
+  @override
+  State<AmountField> createState() => AmountFieldState();
+}
+
+class AmountFieldState extends State<AmountField> {
+  Set<AmountFieldState>? _fields;
+
+  /// Whether the user can see this box right now.
+  bool get isShowing =>
+      Visibility.of(context) && (widget.isShowing?.call() ?? true);
+
+  /// Replaces the amount, as if it had been typed.
+  void fill(String text) {
+    widget.controller.text = text;
+    widget.onChanged(text);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _fields = ShellScope.maybeOf(context)?.amountFields?..add(this);
+  }
+
+  @override
+  void dispose() {
+    _fields?.remove(this);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => TextField(
-    controller: controller,
-    autofocus: autofocus,
-    onChanged: onChanged,
+    controller: widget.controller,
+    autofocus: widget.autofocus,
+    onChanged: widget.onChanged,
     style: amountStyle,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     inputFormatters: amountFormatters,
     decoration: InputDecoration(
       hintText: '0',
       semanticCounterText: '',
-      labelText: label,
+      labelText: widget.label,
       floatingLabelBehavior: FloatingLabelBehavior.always,
       labelStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       border: InputBorder.none,

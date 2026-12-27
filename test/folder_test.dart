@@ -4,6 +4,7 @@ import 'package:conversion_cat/logic/baking.dart';
 import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/logic/folder.dart';
 import 'package:conversion_cat/logic/rates.dart';
+import 'package:conversion_cat/logic/split.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Rates day(int d, {double jpy = 150}) => Rates(DateTime.utc(2026, 12, d), {
@@ -121,5 +122,74 @@ void main() {
       f.summary,
       'Japan\nTotal spent: 10.00 USD\n\n1 Dec: Ramen, 1,500 JPY = 10.00 USD',
     );
+  });
+
+  BillSplit dinner({double bill = 9000, String title = 'Sushi'}) => BillSplit(
+    id: 77,
+    title: title,
+    date: DateTime(2026, 12, 2),
+    currency: 'JPY',
+    bill: bill,
+    people: const [SplitPerson('You'), SplitPerson('Alex'), SplitPerson('Sam')],
+  );
+  SavedConversion share(BillSplit s, int person) =>
+      SavedConversion.ofSplit(s, person, 'USD', day(2), id: ++_id);
+
+  test('a share of a bill counts toward the total', () {
+    final f = japan.adding([saved(yen(1500)), share(dinner(), 0)], day(3));
+    expect(f.spent, 10 + 20);
+    expect(f.spentLocally, '4,500 JPY');
+    expect(f.items.first.note, 'Sushi');
+    expect(f.items.first.question, '3,000 JPY, your share');
+    expect(
+      share(dinner(), BillSplit.wholeBill).question,
+      '9,000 JPY, whole bill',
+    );
+  });
+
+  test('the same bill never counts twice in one folder', () {
+    final f = japan.adding([share(dinner(), 0)], day(2)).adding([
+      share(dinner(), BillSplit.wholeBill),
+    ], day(2));
+    expect(f.items, hasLength(1));
+    expect(f.spent, 60);
+  });
+
+  test('a filed share follows edits to its bill, at the original rate', () {
+    final item = share(dinner(), 1);
+    final after = item.afterEdit(
+      dinner(),
+      dinner(bill: 18000, title: 'Big sushi'),
+      day(9, jpy: 1),
+    );
+    expect(after.moneyIn('USD'), 40);
+    expect((after.id, after.note), (item.id, 'Big sushi'));
+    expect(
+      item
+          .copyWith(note: 'Mine')
+          .afterEdit(dinner(), dinner(title: 'X'), day(9))
+          .note,
+      'Mine',
+    );
+    // Taken off the bill: what was filed stays.
+    final two = BillSplit(
+      id: 77,
+      title: 'Sushi',
+      date: DateTime(2026),
+      currency: 'JPY',
+      bill: 1,
+      people: const [SplitPerson('You')],
+    );
+    expect(item.afterEdit(dinner(), two, day(9)), same(item));
+    // Another bill entirely.
+    expect(saved(yen(5)).afterEdit(dinner(), dinner(), day(9)).split, null);
+  });
+
+  test('bill shares survive saving', () {
+    final f = japan.adding([share(dinner(), 1), saved(yen(100))], day(2));
+    final back = Folder.tryDecode(f.encode())!;
+    expect(back.encode(), f.encode());
+    expect(back.holdsSplit(77), true);
+    expect(back.items.first.question, "3,000 JPY, Alex's share");
   });
 }

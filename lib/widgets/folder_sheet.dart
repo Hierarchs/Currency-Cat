@@ -1,10 +1,12 @@
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../data/currencies.dart';
 import '../logic/conversion.dart';
 import '../logic/folder.dart';
+import '../logic/split.dart';
 import '../screens/shell.dart';
 import 'common.dart';
 import 'currency_picker.dart';
@@ -29,35 +31,53 @@ class FolderButton extends StatelessWidget {
 
 /// Asks which folder, saves [items] there, and says so. Returns false if the
 /// user backed out.
-Future<bool> saveToFolder(
+Future<bool> saveToFolder(BuildContext context, List<SavedConversion> items) =>
+    _file(
+      context,
+      _FolderPicker(items: items),
+      (app, folder, note, _) => [
+        // Fresh ids, so the same conversion can be filed more than once.
+        for (final s in items)
+          s.copyWith(id: app.newId(), note: note.isEmpty ? null : note),
+      ],
+    );
+
+/// The same for a bill, asking whose share to count.
+Future<bool> saveSplitToFolder(BuildContext context, BillSplit split) => _file(
+  context,
+  _FolderPicker(split: split),
+  (app, folder, _, person) => [
+    SavedConversion.ofSplit(
+      split,
+      person,
+      folder.currency,
+      app.rates,
+      id: app.newId(),
+    ),
+  ],
+);
+
+typedef _Picked = (Folder folder, String note, int person);
+
+Future<bool> _file(
   BuildContext context,
-  List<SavedConversion> items,
+  _FolderPicker picker,
+  List<SavedConversion> Function(AppState, Folder, String note, int person)
+  items,
 ) async {
   final app = AppScope.of(context);
   final shell = ShellScope.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final picked = await showModalBottomSheet<(Folder, String)>(
+  final picked = await showModalBottomSheet<_Picked>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
-    builder: (_) => _FolderPicker(items),
+    builder: (_) => picker,
   );
   if (picked == null) return false;
-  final (folder, note) = picked;
-  app.putFolder(
-    folder.adding([
-      // Fresh ids, so the same conversion can be filed more than once.
-      for (final s in items)
-        SavedConversion(
-          id: app.newId(),
-          conversion: s.conversion,
-          date: s.date,
-          rates: s.rates,
-          note: note.isEmpty ? s.note : note,
-        ),
-    ], app.rates),
-  );
+  final (folder, note, person) = picked;
+  app.putFolder(folder.adding(items(app, folder, note, person), app.rates));
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -73,9 +93,19 @@ Future<bool> saveToFolder(
   return true;
 }
 
+/// Everyone's share of [split], then the whole bill, to choose from.
+List<(int, String)> shareOptions(BillSplit split) => [
+  for (final (i, p) in split.people.indexed)
+    (i, '${p.name}: ${split.format(split.shareOf(i))}'),
+  (BillSplit.wholeBill, 'Whole bill: ${split.format(split.total)}'),
+];
+
 class _FolderPicker extends StatefulWidget {
-  const _FolderPicker(this.items);
+  const _FolderPicker({this.items = const [], this.split});
   final List<SavedConversion> items;
+
+  /// The bill being filed, instead of [items].
+  final BillSplit? split;
   @override
   State<_FolderPicker> createState() => _FolderPickerState();
 }
@@ -83,13 +113,17 @@ class _FolderPicker extends StatefulWidget {
 class _FolderPickerState extends State<_FolderPicker> {
   final _note = TextEditingController();
 
+  /// Whose share of the bill counts. The first person is the user.
+  int _person = 0;
+
   @override
   void dispose() {
     _note.dispose();
     super.dispose();
   }
 
-  void _choose(Folder f) => Navigator.pop(context, (f, _note.text.trim()));
+  void _choose(Folder f) =>
+      Navigator.pop(context, (f, _note.text.trim(), _person));
 
   /// The money side of what's being saved is the best guess at what the user
   /// wants their total in.
@@ -105,7 +139,7 @@ class _FolderPickerState extends State<_FolderPicker> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final items = widget.items;
+    final items = widget.items, split = widget.split;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ListView(
@@ -115,11 +149,23 @@ class _FolderPickerState extends State<_FolderPicker> {
           const Text('Save to a folder', style: _sheetTitle),
           const SizedBox(height: 4),
           Text(
-            items.length == 1
+            split != null
+                ? '${split.title}, ${split.format(split.total)}'
+                : items.length == 1
                 ? '${items.first.conversion.question} = ${items.first.answer}'
                 : '${items.length} conversions',
             style: const TextStyle(fontSize: 16),
           ),
+          if (split != null) ...[
+            const SizedBox(height: 14),
+            const Text('How much of it counts?', style: _rowTitle),
+            const SizedBox(height: 8),
+            ChoiceRow(
+              options: shareOptions(split),
+              selected: _person,
+              onChanged: (p) => setState(() => _person = p),
+            ),
+          ],
           if (items.length == 1)
             TextField(
               controller: _note,
@@ -136,7 +182,11 @@ class _FolderPickerState extends State<_FolderPicker> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.folder_rounded),
               title: Text(f.name, style: _rowTitle),
-              subtitle: Text(folderSubtitle(f)),
+              subtitle: Text(
+                split != null && f.holdsSplit(split.id)
+                    ? 'Already here. Saving again replaces it.'
+                    : folderSubtitle(f),
+              ),
               onTap: () => _choose(f),
             ),
           ListTile(
@@ -160,7 +210,7 @@ const _rowTitle = TextStyle(fontWeight: FontWeight.w700, fontSize: 17);
 String folderSubtitle(Folder f) {
   final n = f.items.length;
   return [
-    n == 1 ? '1 conversion' : '$n conversions',
+    n == 1 ? '1 item' : '$n items',
     if (f.hasSpending) f.spentText,
   ].join(' · ');
 }
@@ -263,6 +313,39 @@ class _FolderDialogState extends State<_FolderDialog> {
       ],
     );
   }
+}
+
+/// Picks a saved bill split and whose share of it to count in [folder].
+Future<void> addSplitTo(BuildContext context, Folder folder) async {
+  final app = AppScope.of(context);
+  final split = await pickFromList<BillSplit?>(context, 'Which bill?', [
+    for (final s in app.splits)
+      if (!folder.holdsSplit(s.id))
+        (
+          s,
+          '${s.title}, ${s.format(s.total)}, '
+              '${DateFormat('d MMM').format(s.date)}',
+        ),
+  ], null);
+  if (split == null || !context.mounted) return;
+  final person = await pickFromList<int?>(
+    context,
+    'How much of it counts?',
+    shareOptions(split),
+    null,
+  );
+  if (person == null) return;
+  app.putFolder(
+    folder.adding([
+      SavedConversion.ofSplit(
+        split,
+        person,
+        folder.currency,
+        app.rates,
+        id: app.newId(),
+      ),
+    ], app.rates),
+  );
 }
 
 /// Types spending straight into [folder], without visiting the converter.

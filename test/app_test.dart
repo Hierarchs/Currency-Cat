@@ -2,7 +2,9 @@ import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/rates_store.dart';
 import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/logic/folder.dart';
+import 'package:conversion_cat/logic/split.dart';
 import 'package:conversion_cat/main.dart';
+import 'package:conversion_cat/widgets/calculator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -44,7 +46,7 @@ Future<AppState> launch(
 
 /// Through the menu that drops down from the top left.
 Future<void> open(WidgetTester t, String name) async {
-  await t.tap(find.text('Menu'));
+  await t.tap(find.byTooltip('Menu'));
   await t.pumpAndSettle();
   await t.ensureVisible(find.widgetWithText(ListTile, name));
   await t.pumpAndSettle();
@@ -110,8 +112,7 @@ void main() {
     await t.pumpAndSettle();
     expect(app.favorites, [const Conversion(Kind.weight, 10, 'kg', 'lb')]);
 
-    await t.tap(find.text('Home'));
-    await t.pumpAndSettle();
+    await open(t, 'Home');
     expect(find.text('10 kg'), findsOneWidget);
     expect(find.text('22.0462 lb'), findsOneWidget);
     expect(find.textContaining('Nothing saved yet'), findsNothing);
@@ -155,7 +156,7 @@ void main() {
     'the menu drops from the top, closes with back, and opens a converter',
     (t) async {
       await launch(t);
-      await t.tap(find.text('Menu'));
+      await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
       expect(find.text('Volume'), findsOneWidget);
       expect(t.getTopLeft(find.byType(ListTile).first).dy, lessThan(100));
@@ -163,7 +164,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Volume'), findsNothing);
 
-      await t.tap(find.text('Menu'));
+      await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
       await t.tap(find.text('Volume'));
       await t.pumpAndSettle();
@@ -173,14 +174,159 @@ void main() {
 
   testWidgets('switching converters keeps what you typed', (t) async {
     await launch(t);
-    await t.tap(find.text('Currency'));
-    await t.pumpAndSettle();
+    await open(t, 'Currency');
     await t.enterText(find.byType(TextField), '42');
-    await t.tap(find.text('Metals'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Currency').last);
-    await t.pumpAndSettle();
+    await open(t, 'Precious metals');
+    await open(t, 'Currency');
     expect(find.text('42'), findsOneWidget);
+  });
+
+  Future<void> keys(WidgetTester t, String pressed) async {
+    for (final k in pressed.split('')) {
+      await t.tap(
+        find.descendant(
+          of: find.byType(CalculatorPanel),
+          matching: k == '<'
+              ? find.byIcon(Icons.backspace_outlined)
+              : find.text(k),
+        ),
+      );
+      await t.pump();
+    }
+  }
+
+  testWidgets('calculator: work it out, then use it in the open converter', (
+    t,
+  ) async {
+    await launch(t);
+    await open(t, 'Weight');
+    await t.tap(find.text('Calculator'));
+    await t.pumpAndSettle();
+    await keys(t, '12+8');
+    expect(find.text('12 + 8'), findsOneWidget);
+    expect(find.text('= 20'), findsOneWidget);
+    await t.tap(find.text('Use in Weight'));
+    await t.pumpAndSettle();
+    expect(find.byType(CalculatorPanel), findsNothing);
+    expect(find.text('44.0925'), findsOneWidget);
+    // The bar keeps the last sum, and opening it again carries on.
+    await t.tap(find.text('12 + 8 = 20'));
+    await t.pumpAndSettle();
+    await keys(t, '=');
+    await keys(t, '×2=');
+    expect(find.text('40'), findsOneWidget);
+    // A digit after equals starts over.
+    await keys(t, '7');
+    expect(find.text('7'), findsNWidgets(2));
+    await keys(t, '÷0');
+    expect(find.text("That can't be worked out"), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byType(CalculatorPanel), findsNothing);
+    expect(find.text('44.0925'), findsOneWidget);
+  });
+
+  testWidgets('calculator fills the box on the tab that is showing', (t) async {
+    await launch(t);
+    Finder use() => find.textContaining('Use in');
+    await t.tap(find.text('Calculator'));
+    await t.pumpAndSettle();
+    expect(use(), findsNothing); // Nothing to fill in on the home screen.
+    await keys(t, '400');
+    await open(t, 'Weight');
+    await open(t, 'Baking');
+    await t.tap(find.text('Oven'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('400'));
+    await t.pumpAndSettle();
+    await t.tap(use());
+    await t.pumpAndSettle();
+    expect(find.text('204 °C'), findsOneWidget);
+    await t.tap(find.text('Scale recipe'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('400'));
+    await t.pumpAndSettle();
+    expect(use(), findsNothing);
+  });
+
+  for (final scale in [1.0, 1.6]) {
+    testWidgets('calculator fits a small phone at ${scale}x text', (t) async {
+      await launch(t, textScale: scale);
+      await open(t, 'Precious metals');
+      await t.tap(find.text('Calculator'));
+      await t.pumpAndSettle();
+      await keys(t, '123456789×98765+123456789');
+      expect(t.takeException(), null);
+      await t.ensureVisible(find.text('Use in Precious metals'));
+      await t.tap(find.byIcon(Icons.expand_less_rounded));
+      await t.pumpAndSettle();
+      expect(t.takeException(), null);
+    });
+  }
+
+  testWidgets('file a bill split in a folder, and edits follow it', (t) async {
+    final app = await launch(t);
+    app.putFolder(const Folder(id: 5, name: 'Japan', currency: 'USD'));
+    final bill = BillSplit(
+      id: 3,
+      title: 'Sushi',
+      date: DateTime(2026, 12, 2),
+      currency: 'USD',
+      bill: 90,
+      people: const [
+        SplitPerson('You'),
+        SplitPerson('Alex'),
+        SplitPerson('Sam'),
+      ],
+    );
+    app.putSplit(bill);
+    await open(t, 'Bill split');
+    await t.tap(find.text('Saved'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Save Sushi to a folder'));
+    await t.pumpAndSettle();
+    expect(find.text('Whole bill: 90.00 USD'), findsOneWidget);
+    await t.tap(find.text('Japan'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.spent, 30);
+    expect(find.text('In Japan'), findsOneWidget);
+
+    app.putSplit(
+      BillSplit(
+        id: 3,
+        title: 'Sushi',
+        date: bill.date,
+        currency: 'USD',
+        bill: 120,
+        people: bill.people,
+      ),
+    );
+    expect(app.folders.single.spent, 40);
+
+    // From the folder's side, for a second bill.
+    app.putSplit(
+      BillSplit(
+        id: 4,
+        title: 'Taxi',
+        date: bill.date,
+        currency: 'USD',
+        bill: 20,
+        people: bill.people.take(2).toList(),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    expect(find.text('Sushi'), findsOneWidget);
+    await t.tap(find.text('Add a bill split'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Sushi, 120.00'), findsNothing);
+    await t.tap(find.textContaining('Taxi, 20.00 USD'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Whole bill: 20.00 USD'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.spent, 60);
+    expect(find.text('Add a bill split'), findsNothing);
   });
 
   /// Works down the page from the top until [f] exists, then centers it.
@@ -452,7 +598,7 @@ void main() {
           miles,
         ],
       );
-      await t.tap(find.text('Menu'));
+      await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
       expect(t.takeException(), null);
     });

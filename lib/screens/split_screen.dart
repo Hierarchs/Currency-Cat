@@ -9,6 +9,7 @@ import '../logic/split.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
+import '../widgets/folder_sheet.dart';
 
 /// Bills bigger than this are typos, and would overflow the cent sums.
 const _maxBill = 1e12;
@@ -110,9 +111,7 @@ class _SplitScreenState extends State<SplitScreen>
 
   void _save(AppState app, BillSplit split) {
     FocusManager.instance.primaryFocus?.unfocus();
-    final splits = app.splits;
-    final at = splits.indexWhere((s) => s.id == split.id);
-    app.splits = at < 0 ? [split, ...splits] : (splits..[at] = split);
+    app.putSplit(split);
     _clear();
     _tabs.animateTo(1);
   }
@@ -186,6 +185,7 @@ class _SplitScreenState extends State<SplitScreen>
             children: [
               AmountField(
                 controller: _bill,
+                isShowing: () => _tabs.index == 0,
                 label: 'Bill',
                 onChanged: _refresh,
               ),
@@ -468,7 +468,8 @@ class _Saved extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final splits = AppScope.of(context).splits;
+    final app = AppScope.of(context);
+    final splits = app.splits, folders = app.folders;
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return PageBody(
       title: 'Saved splits',
@@ -508,6 +509,12 @@ class _Saved extends StatelessWidget {
                         ],
                       ),
                     ),
+                    IconButton(
+                      tooltip: 'Save ${s.title} to a folder',
+                      color: Theme.of(context).colorScheme.primary,
+                      icon: const Icon(Icons.create_new_folder_outlined),
+                      onPressed: () => saveSplitToFolder(context, s),
+                    ),
                     PopupMenuButton<_Action>(
                       tooltip: 'Options for ${s.title}',
                       onSelected: (a) => _do(context, a, s),
@@ -533,6 +540,18 @@ class _Saved extends StatelessWidget {
                     label: s.people[i].name,
                     value: s.format(share),
                     dense: true,
+                  ),
+                if ([
+                      for (final f in folders)
+                        if (f.holdsSplit(s.id)) f.name,
+                    ]
+                    case final names when names.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      'In ${names.join(', ')}',
+                      style: TextStyle(color: muted),
+                    ),
                   ),
               ],
             ),

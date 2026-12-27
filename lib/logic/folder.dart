@@ -6,7 +6,18 @@ import 'baking.dart';
 import 'conversion.dart';
 import 'numbers.dart';
 import 'rates.dart';
+import 'split.dart';
 import 'units.dart';
+
+/// Which part of which saved bill split an entry stands for.
+class SplitShare {
+  const SplitShare(this.splitId, this.person, this.name);
+  final int splitId;
+
+  /// Their place in the list of people, or [BillSplit.wholeBill].
+  final int person;
+  final String name;
+}
 
 /// A conversion kept with the rates from the moment it was made, so its value
 /// never changes afterwards.
@@ -17,6 +28,7 @@ class SavedConversion {
     required this.date,
     required this.rates,
     this.note = '',
+    this.split,
   });
 
   /// Keeps only the rates this conversion needs, to stay small on disk.
@@ -44,19 +56,70 @@ class SavedConversion {
     }),
   );
 
+  /// Part of a bill as spending in [currency].
+  factory SavedConversion.ofSplit(
+    BillSplit s,
+    int person,
+    String currency,
+    Rates today, {
+    required int id,
+  }) =>
+      SavedConversion.now(
+        Conversion(Kind.currency, s.shareOf(person), s.currency, currency),
+        today,
+        id: id,
+        date: s.date,
+        note: s.title,
+      ).copyWith(
+        split: SplitShare(
+          s.id,
+          person,
+          person == BillSplit.wholeBill ? '' : s.people[person].name,
+        ),
+      );
+
   final int id;
   final Conversion conversion;
   final DateTime date;
   final Rates rates;
   final String note;
 
-  SavedConversion copyWith({Rates? rates, String? note}) => SavedConversion(
-    id: id,
-    conversion: conversion,
+  /// Set when this is a share of a bill rather than a plain conversion.
+  final SplitShare? split;
+
+  SavedConversion copyWith({
+    int? id,
+    Conversion? conversion,
+    Rates? rates,
+    String? note,
+    SplitShare? split,
+  }) => SavedConversion(
+    id: id ?? this.id,
+    conversion: conversion ?? this.conversion,
     date: date,
     rates: rates ?? this.rates,
     note: note ?? this.note,
+    split: split ?? this.split,
   );
+
+  /// Follows a change to the bill it came from, still at its original rate.
+  SavedConversion afterEdit(BillSplit before, BillSplit after, Rates today) {
+    final share = split;
+    if (share == null || share.splitId != after.id) return this;
+    // That person was taken off the bill, so leave what was filed alone.
+    if (share.person >= after.people.length) return this;
+    final fresh = SavedConversion.ofSplit(
+      after,
+      share.person,
+      conversion.to,
+      today,
+      id: id,
+    );
+    return fresh.copyWith(
+      rates: after.currency == before.currency ? rates : null,
+      note: note == before.title ? after.title : note,
+    );
+  }
 
   /// Makes sure it can be valued in [currency], adding today's rate if that
   /// currency wasn't part of the original conversion.
@@ -69,6 +132,19 @@ class SavedConversion {
   }
 
   String get answer => conversion.answer(rates);
+
+  /// What was converted, or whose part of a bill it is.
+  String get question {
+    final share = split;
+    if (share == null) return conversion.question;
+    final code = conversion.from;
+    final paid = '${formatCash(conversion.amount, code)} $code';
+    if (share.person == BillSplit.wholeBill) return '$paid, whole bill';
+    // "You" is what the splitter calls the first person by default.
+    return share.name == 'You'
+        ? '$paid, your share'
+        : "$paid, ${share.name}'s share";
+  }
 
   /// What it's worth in [currency], or null if it isn't about money.
   double? moneyIn(String currency) {
@@ -92,6 +168,8 @@ class SavedConversion {
     'date': date.toIso8601String(),
     'rates': rates.toJson(),
     'note': note,
+    if (split case final s?)
+      'split': {'id': s.splitId, 'person': s.person, 'name': s.name},
   };
 
   /// Null when the saved data can't be understood.
@@ -105,12 +183,20 @@ class SavedConversion {
           e.key: (e.value as num).toDouble(),
       });
       if (c == null || !c.usableWith(rates)) return null;
+      final share = m['split'] as Map<String, dynamic>?;
       return SavedConversion(
         id: m['id'] as int,
         conversion: c,
         date: DateTime.parse(m['date'] as String),
         rates: rates,
         note: m['note'] as String,
+        split: share == null
+            ? null
+            : SplitShare(
+                share['id'] as int,
+                share['person'] as int,
+                share['name'] as String,
+              ),
       );
     } catch (_) {
       return null;
@@ -148,11 +234,19 @@ class Folder {
   );
 
   /// Puts [added] in, newest first, able to be valued in this folder's
-  /// currency.
-  Folder adding(List<SavedConversion> added, Rates today) => copyWith(
-    items: [for (final s in added) s.withCurrency(currency, today), ...items]
-      ..sort((a, b) => b.date.compareTo(a.date)),
-  );
+  /// currency. A bill that's already here is replaced, so it can't count twice.
+  Folder adding(List<SavedConversion> added, Rates today) {
+    final bills = {for (final s in added) ?s.split?.splitId};
+    return copyWith(
+      items: [
+        for (final s in added) s.withCurrency(currency, today),
+        for (final s in items)
+          if (!bills.contains(s.split?.splitId)) s,
+      ]..sort((a, b) => b.date.compareTo(a.date)),
+    );
+  }
+
+  bool holdsSplit(int splitId) => items.any((s) => s.split?.splitId == splitId);
 
   Iterable<SavedConversion> get _money =>
       items.where((s) => s.moneyIn(currency) != null);
@@ -246,7 +340,7 @@ class Folder {
     for (final s in items)
       '${DateFormat('d MMM').format(s.date)}: '
           '${s.note.isEmpty ? '' : '${s.note}, '}'
-          '${s.conversion.question} = ${valueOf(s)}',
+          '${s.question} = ${valueOf(s)}',
   ].join('\n');
 
   String encode() => jsonEncode({
