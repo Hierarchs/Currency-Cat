@@ -13,7 +13,8 @@ enum Tool {
   volume('Volume', Outfit.scientist, Color(0xFFCDE8C9)),
   translate('Translate', Outfit.interpreter, Color(0xFFBFDDF6)),
   split('Bill split', Outfit.waiter, Color(0xFFE6CFEE)),
-  folders('Folders', Outfit.archivist, Color(0xFFE2E6A6));
+  folders('Folders', Outfit.archivist, Color(0xFFE2E6A6)),
+  backup('Backup', Outfit.captain, Color(0xFFEBD8C0));
 
   const Tool(this.title, this.outfit, this.color);
   final String title;

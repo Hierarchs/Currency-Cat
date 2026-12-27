@@ -3,11 +3,14 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/backup.dart';
 import '../logic/conversion.dart';
 import '../logic/folder.dart';
 import '../logic/rates.dart';
+import '../logic/recipe.dart';
 import '../logic/split.dart';
 import 'currencies.dart';
+import 'files.dart';
 import 'photos.dart';
 import 'rates_store.dart';
 import 'translator.dart';
@@ -20,13 +23,16 @@ class AppState extends ChangeNotifier {
     this.rates, {
     TranslationEngine? engine,
     PhotoEngine? photos,
+    FileEngine? files,
   }) : translator = Translator(engine ?? GoogleEngine()),
-       photos = photos ?? PhoneEngine();
+       photos = photos ?? PhoneEngine(),
+       files = files ?? const PhoneFiles();
 
   final SharedPreferences prefs;
   final RatesStore store;
   final Translator translator;
   final PhotoEngine photos;
+  final FileEngine files;
   Rates rates;
   bool updating = false;
 
@@ -47,10 +53,23 @@ class AppState extends ChangeNotifier {
     RatesStore? store,
     TranslationEngine? engine,
     PhotoEngine? photos,
+    FileEngine? files,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     final s = store ?? RatesStore(prefs);
-    return AppState(prefs, s, await s.load(), engine: engine, photos: photos);
+    final app = AppState(
+      prefs,
+      s,
+      await s.load(),
+      engine: engine,
+      photos: photos,
+      files: files,
+    );
+    if (app.beforeRestore case final old?
+        when DateTime.now().difference(old.date) > _keepOld) {
+      await prefs.remove('before_restore');
+    }
+    return app;
   }
 
   /// Called on launch and whenever the app comes back to the front.
@@ -230,28 +249,75 @@ class AppState extends ChangeNotifier {
   List<RecipeLine> get recipe {
     final s = prefs.getString('recipe');
     if (s == null) return [];
-    return [for (final m in jsonDecode(s) as List) RecipeLine.fromJson(m)];
+    return [for (final m in jsonDecode(s) as List) ?RecipeLine.tryFromJson(m)];
   }
 
   set recipe(List<RecipeLine> lines) {
     prefs.setString('recipe', jsonEncode([for (final l in lines) l.toJson()]));
     notifyListeners();
   }
-}
 
-class RecipeLine {
-  const RecipeLine(this.name, this.amount, this.unit);
-  RecipeLine.fromJson(Map<String, dynamic> m)
-    : name = m['name'],
-      amount = (m['amount'] as num).toDouble(),
-      unit = m['unit'];
-  final String name, unit;
-  final double amount;
-  Map<String, Object> toJson() => {
-    'name': name,
-    'amount': amount,
-    'unit': unit,
-  };
+  /// Everything worth keeping, as it is now.
+  Backup backUp() => Backup(
+    date: DateTime.now(),
+    favorites: favorites,
+    folders: folders,
+    splits: splits,
+    recents: recents,
+    recipe: recipe,
+    pinned: prefs.getStringList('pinned'),
+    choices: {
+      for (final key in prefs.getKeys())
+        if (key.startsWith('choice_'))
+          key.substring('choice_'.length): ?prefs.getString(key),
+    },
+  );
+
+  /// When a backup was last saved to a file, or null for never.
+  DateTime? get lastBackup =>
+      DateTime.tryParse(prefs.getString('last_backup') ?? '');
+
+  set lastBackup(DateTime? date) {
+    prefs.setString('last_backup', date!.toIso8601String());
+    notifyListeners();
+  }
+
+  /// What was here before the last restore, in case that was a mistake.
+  Backup? get beforeRestore {
+    final s = prefs.getString('before_restore');
+    if (s == null) return null;
+    try {
+      return Backup.decode(s);
+    } on BackupException {
+      return null;
+    }
+  }
+
+  static const _keepOld = Duration(days: 30);
+
+  /// Makes the app hold exactly what's in [backup]. What was there is kept in
+  /// [beforeRestore].
+  Future<void> restore(Backup backup) async {
+    // First, so that nothing is lost if the phone dies halfway.
+    await prefs.setString('before_restore', backUp().encode());
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith('choice_')) await prefs.remove(key);
+    }
+    for (final e in backup.choices.entries) {
+      await prefs.setString('choice_${e.key}', e.value);
+    }
+    switch (backup.pinned) {
+      case null:
+        await prefs.remove('pinned');
+      case final pinned:
+        await prefs.setStringList('pinned', pinned);
+    }
+    favorites = backup.favorites;
+    folders = backup.folders;
+    splits = backup.splits;
+    recents = backup.recents;
+    recipe = backup.recipe;
+  }
 }
 
 class AppScope extends InheritedNotifier<AppState> {

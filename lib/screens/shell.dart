@@ -12,6 +12,7 @@ import '../widgets/common.dart';
 import '../widgets/motion.dart';
 import '../widgets/photo.dart';
 import '../widgets/tool.dart';
+import 'backup_screen.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
 import 'folders_screen.dart';
@@ -27,7 +28,9 @@ class ShellScope extends InheritedWidget {
   const ShellScope({
     super.key,
     required this.open,
+    required this.openTool,
     required this.openFolder,
+    required this.startOver,
     required this.amountFields,
     required super.child,
   });
@@ -35,8 +38,14 @@ class ShellScope extends InheritedWidget {
   /// Opens the right converter, filled in.
   final ValueChanged<Conversion> open;
 
+  final ValueChanged<Tool> openTool;
+
   /// Opens a folder by id.
   final ValueChanged<int> openFolder;
+
+  /// Forgets what was typed on every other screen, after everything saved has
+  /// changed.
+  final VoidCallback startOver;
 
   /// Every amount box in the app, so the calculator can fill in the one that's
   /// showing. The boxes add and remove themselves.
@@ -136,6 +145,12 @@ class _ShellState extends State<Shell> {
     setState(() => _drop = _drop == drop ? _Drop.none : drop);
   }
 
+  void _startOver() {
+    if (!mounted) return;
+    _folder.value = null;
+    setState(() => _visited.removeWhere((tool, _) => tool != _current));
+  }
+
   void _openFolder(int id) {
     _open(Tool.folders);
     _folder.value = id;
@@ -177,6 +192,7 @@ class _ShellState extends State<Shell> {
           Tool.translate => const TranslateScreen(),
           Tool.split => SplitScreen(key: _split),
           Tool.folders => FoldersScreen(openId: _folder),
+          Tool.backup => const BackupScreen(),
         },
       );
     }
@@ -208,7 +224,9 @@ class _ShellState extends State<Shell> {
       },
       child: ShellScope(
         open: _openConversion,
+        openTool: _open,
         openFolder: _openFolder,
+        startOver: _startOver,
         amountFields: _amountFields,
         child: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(

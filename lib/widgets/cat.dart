@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'motion.dart';
@@ -13,6 +15,7 @@ enum Outfit {
   waiter,
   archivist,
   interpreter,
+  captain,
 }
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
@@ -182,6 +185,25 @@ class _CatPainter extends CustomPainter {
 
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.captain:
+        // Holding a life ring.
+        const middle = Offset(50, 85);
+        c.drawCircle(middle, 11, _s(Colors.white, 7.5));
+        for (var i = 0; i < 4; i++) {
+          c.drawArc(
+            Rect.fromCircle(center: middle, radius: 11),
+            i * pi / 2 + pi / 4 - .38,
+            .76,
+            false,
+            _s(const Color(0xFFE0483E), 7.5)..strokeCap = StrokeCap.butt,
+          );
+        }
+        for (final r in [7.2, 14.8]) {
+          c.drawCircle(middle, r, _s(const Color(0xFFCFC3B6), .8));
+        }
+        for (final x in [35.0, 65.0]) {
+          c.drawOval(_oval(x, 85, 9, 7), _f(_cream));
+        }
       case Outfit.interpreter:
         // A speech bubble, coming from the mouth.
         final bubble = Path.combine(
@@ -300,6 +322,31 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.captain:
+        // A white cap with a gold badge.
+        c.drawPath(
+          Path()
+            ..moveTo(31, 21)
+            ..cubicTo(16, 12, 26, 3, 50, 3)
+            ..cubicTo(74, 3, 84, 12, 69, 21)
+            ..close(),
+          _f(Colors.white),
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(30, 27)
+            ..quadraticBezierTo(50, 40, 70, 27)
+            ..quadraticBezierTo(50, 22, 30, 27)
+            ..close(),
+          _f(const Color(0xFF1C2333)),
+        );
+        c.drawRRect(_box(30, 18, 40, 9.5, 2.5), _f(const Color(0xFF2B3768)));
+        c.drawCircle(const Offset(50, 17), 5, _f(const Color(0xFFF7C32E)));
+        c.drawCircle(
+          const Offset(50, 17),
+          2.6,
+          _s(const Color(0xFFC98F0E), 1.3),
+        );
       case Outfit.interpreter:
         // A headset with a microphone.
         c.drawPath(

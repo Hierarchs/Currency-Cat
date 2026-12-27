@@ -14,8 +14,9 @@ opening the app. A translator covers English, Spanish, Chinese, French, German,
 Korean and Japanese, and works offline once a language is downloaded. It also
 translates photos of signs and menus, writing the translation over the words.
 The bill splitter can read a photo of a receipt, and split it by who had what.
+Everything can be saved to a backup file and restored on another phone.
 
-**Planned:** backup and restore, friend groups, iPhone widget, final mascot art.
+**Planned:** friend groups, iPhone widget, final mascot art.
 
 ## Run it
 
@@ -77,6 +78,18 @@ The bill splitter can read a photo of a receipt, and split it by who had what.
 - On iPhone the reader only knows Latin letters so far, and
   `LatinOCRResources.bundle` still has to be added to the Xcode project, as the
   [plugin](https://pub.dev/packages/google_mlkit_text_recognition) explains.
+
+## Backups
+
+- `lib/logic/backup.dart` is the file: plain JSON, not encrypted. Restoring
+  either adds to what's there or replaces it, and what was there is kept for 30
+  days. Rates and downloaded languages are left out.
+- Old files have to keep opening, so only ever add to the format. Raise its
+  number when older versions of the app couldn't read it any more.
+- The phone's own file screens do the saving and opening, so there's no
+  permission to ask for.
+- Android also backs up apps by itself, when that's on in the phone's settings.
+  `res/xml/backup.xml` limits it to the app's own saved data, a few kilobytes.
 
 ## Layout
 

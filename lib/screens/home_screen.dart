@@ -6,6 +6,7 @@ import '../logic/widget_deck.dart';
 import '../widgets/common.dart';
 import '../widgets/favorites.dart';
 import '../widgets/motion.dart';
+import '../widgets/tool.dart';
 import 'shell.dart';
 
 /// The user's saved conversions, the first one large.
@@ -88,6 +89,11 @@ class HomeScreen extends StatelessWidget {
                     for (final (i, c) in starterConversions.indexed)
                       enter(i, card(i, c)),
                     const _AddWidget(),
+                    TextButton.icon(
+                      onPressed: () => shell.openTool(Tool.backup),
+                      icon: const Icon(Icons.settings_backup_restore_rounded),
+                      label: const Text('New phone? Restore a backup'),
+                    ),
                   ],
                 ),
               )

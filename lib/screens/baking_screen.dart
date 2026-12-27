@@ -4,6 +4,7 @@ import '../data/app_state.dart';
 import '../logic/baking.dart';
 import '../logic/conversion.dart';
 import '../logic/numbers.dart';
+import '../logic/recipe.dart';
 import '../widgets/common.dart';
 import '../widgets/tool.dart';
 
