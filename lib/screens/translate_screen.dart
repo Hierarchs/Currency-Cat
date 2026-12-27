@@ -294,7 +294,7 @@ class _GetLanguages extends StatelessWidget {
     final (title, detail) = switch (languages) {
       _ when busy => (
         'Downloading ${_names(languages)}',
-        "It's $size. You can use the rest of the app while you wait.",
+        "It's $size. If you're offline, it waits until you're connected.",
       ),
       _ when failed.isNotEmpty => (
         "Couldn't download ${_names(failed)}",
