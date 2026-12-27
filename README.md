@@ -77,8 +77,9 @@ Everything can be saved to a backup file and restored on another phone.
   them is on the list. `tool/ordinary_words.dart` makes it from
   [jieba](https://github.com/fxsjy/jieba)'s dictionary (MIT). Run it again after
   changing `cantonese.txt`.
-- On 120 sentences from [Tatoeba](https://tatoeba.org) that weren't used to make
-  the lists, this doubled the score of Google alone (BLEU 23 instead of 11).
+- On 120 sentences from [Tatoeba](https://tatoeba.org), measured before any of
+  them were used to improve the lists, this doubled the score of Google alone
+  (BLEU 23 instead of 11).
   Short everyday sentences come out well, and slang and long ones often don't.
   佢 always becomes "he", because Cantonese doesn't say.
 - A photo counts as Cantonese when it has a word that Mandarin doesn't use.

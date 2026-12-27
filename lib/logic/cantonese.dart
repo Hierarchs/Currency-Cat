@@ -63,6 +63,13 @@ class Cantonese {
   static final _grammar = <(RegExp, String Function(Match))>[
     // After a number 點 is the time, as in 三點去. By itself 點去 is how to go.
     (RegExp('(?<=[0-9０-９一二兩两三四五六七八九十])[點点](?![鐘钟])'), (_) => '點鐘'),
+    // Google turns 麻煩, the usual word for 唔該, into trouble.
+    (RegExp('唔[該该](?=(?!借|[晒哂曬嗮]|[你您])$_han)'), (_) => '請'),
+    // By itself it is thanks, or a way to start talking to someone.
+    (RegExp('唔[該该](?=[！!。.]|\$)'), (_) => '多謝'),
+    (RegExp('唔[該该](?=[，,])'), (_) => '你好'),
+    // Its 可不可以 comes out as can you not.
+    (RegExp('可唔可以([^$_stops]*?)[呀啊]?(?=[？?])'), (m) => '可以${m[1]}嗎'),
     // Both are tables, and 台 is also a stage or a station.
     (RegExp('檯'), (_) => '枱'),
     // 個老師 on its own means that teacher, and 啲人 those people.
