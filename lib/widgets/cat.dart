@@ -1,6 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-enum Outfit { plain, travel, miner, chef, gym, runner, scientist, waiter }
+enum Outfit {
+  plain,
+  travel,
+  miner,
+  chef,
+  gym,
+  runner,
+  scientist,
+  waiter,
+  archivist,
+}
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
 /// on top, so final artwork can replace either without touching the screens.
@@ -145,6 +155,15 @@ class _CatPainter extends CustomPainter {
 
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.archivist:
+        // Hugging a folder with papers sticking out.
+        c.drawPath(_poly([35, 73, 63, 71, 64, 82, 36, 84]), _f(Colors.white));
+        c.drawRRect(_box(31, 75, 15, 8, 2.5), _f(const Color(0xFFD9A441)));
+        c.drawRRect(_box(31, 78, 38, 18, 3), _f(const Color(0xFFF2C25B)));
+        c.drawRRect(_box(42, 84, 16, 5, 1.5), _f(Colors.white));
+        for (final x in [32.0, 68.0]) {
+          c.drawOval(_oval(x, 87, 9, 7), _f(_cream));
+        }
       case Outfit.waiter:
         // Shirt front, bow tie, and the bill in one paw.
         c.drawPath(_poly([39, 72, 61, 72, 57, 96, 43, 96]), _f(Colors.white));
@@ -257,6 +276,19 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.archivist:
+        final frame = _s(const Color(0xFF7A2E3A), 2.8);
+        for (final x in [35.0, 65.0]) {
+          c.drawCircle(
+            Offset(x, 48),
+            10.5,
+            _f(Colors.white.withValues(alpha: .28)),
+          );
+          c.drawCircle(Offset(x, 48), 10.5, frame);
+        }
+        c.drawLine(const Offset(45.5, 47), const Offset(54.5, 47), frame);
+        c.drawLine(const Offset(24.5, 46), const Offset(16.5, 43), frame);
+        c.drawLine(const Offset(75.5, 46), const Offset(83.5, 43), frame);
       case Outfit.waiter:
         // A curled moustache, so the outfit still reads in small icons.
         for (final m in [1.0, -1.0]) {

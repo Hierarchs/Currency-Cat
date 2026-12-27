@@ -6,6 +6,7 @@ import '../logic/conversion.dart';
 import '../widgets/tool.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
+import 'folders_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
 import 'split_screen.dart';
@@ -16,10 +17,18 @@ const _inBar = 3;
 
 /// Lets any screen switch to another one.
 class ShellScope extends InheritedWidget {
-  const ShellScope({super.key, required this.open, required super.child});
+  const ShellScope({
+    super.key,
+    required this.open,
+    required this.openFolder,
+    required super.child,
+  });
 
   /// Opens the right converter, filled in.
   final ValueChanged<Conversion> open;
+
+  /// Opens a folder by id.
+  final ValueChanged<int> openFolder;
 
   static ShellScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShellScope>()!;
@@ -44,9 +53,34 @@ class _ShellState extends State<Shell> {
   final _visited = <Tool, Widget>{};
   int _opened = 0;
 
+  /// The folder being looked at, or null for the list of folders.
+  final _folder = ValueNotifier<int?>(null);
+
+  @override
+  void dispose() {
+    _folder.dispose();
+    super.dispose();
+  }
+
+  void _openFolder(int id) {
+    _open(Tool.folders);
+    _folder.value = id;
+  }
+
+  void _back() {
+    if (_menu) {
+      setState(() => _menu = false);
+    } else if (_current == Tool.folders && _folder.value != null) {
+      _folder.value = null;
+    } else {
+      _show(() => _current = null);
+    }
+  }
+
   void _openConversion(Conversion c) => _open(c.kind.tool, c);
 
   void _open(Tool tool, [Conversion? preset]) {
+    _folder.value = null;
     if (preset != null) {
       final kind = preset.kind;
       final app = AppScope.of(context);
@@ -82,6 +116,7 @@ class _ShellState extends State<Shell> {
             Tool.distance => UnitScreen(Kind.distance, preset: preset),
             Tool.volume => UnitScreen(Kind.volume, preset: preset),
             Tool.split => const SplitScreen(),
+            Tool.folders => FoldersScreen(openId: _folder),
           },
         );
       }
@@ -109,11 +144,11 @@ class _ShellState extends State<Shell> {
     return PopScope(
       canPop: _current == null && !_menu,
       onPopInvokedWithResult: (popped, _) {
-        if (popped) return;
-        _menu ? setState(() => _menu = false) : _show(() => _current = null);
+        if (!popped) _back();
       },
       child: ShellScope(
         open: _openConversion,
+        openFolder: _openFolder,
         child: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
             statusBarColor: Colors.transparent,

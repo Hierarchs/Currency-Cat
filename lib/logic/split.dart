@@ -46,13 +46,7 @@ class BillSplit {
   final SplitMode mode;
   final List<SplitPerson> people;
 
-  double get _scale {
-    var s = 1.0;
-    for (var i = 0; i < currencyDecimals(currency); i++) {
-      s *= 10;
-    }
-    return s;
-  }
+  double get _scale => cashScale(currency);
 
   int _cents(double v) => (v * _scale).round();
   double _money(int cents) => cents / _scale;

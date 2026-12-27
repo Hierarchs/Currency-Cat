@@ -81,6 +81,9 @@ int currencyDecimals(String code) => _noCents.contains(code)
     ? 3
     : 2;
 
+/// How many of the smallest coin make one unit: 100 for dollars, 1 for yen.
+double cashScale(String code) => _pow10(currencyDecimals(code));
+
 /// An amount you could hand over, always with the currency's full decimals.
 String formatCash(double v, String code) => NumberFormat.decimalPatternDigits(
   locale: 'en_US',

@@ -102,6 +102,13 @@ class Conversion {
     return null;
   }
 
+  /// For weight, distance and volume only.
+  Unit get fromUnit => _unit(from)!;
+  Unit get toUnit => _unit(to)!;
+
+  /// The amount in grams, metres or millilitres, for adding up.
+  double get baseAmount => amount * fromUnit.toBase;
+
   Metal get metal => Metal.values.firstWhere((m) => m.code == of);
   Ingredient get ingredient => ingredients.firstWhere((i) => i.name == of);
   double get _purity => metal == Metal.gold ? karat / 24 : 1;
@@ -109,7 +116,7 @@ class Conversion {
   /// For metals: weight to money, rather than money to weight.
   bool get toMoney => _unit(from) != null;
 
-  double _result(Rates rates) => switch (kind) {
+  double result(Rates rates) => switch (kind) {
     Kind.currency => rates.convert(amount, from, to),
     Kind.metals =>
       toMoney
@@ -128,7 +135,7 @@ class Conversion {
 
   /// Just the number, as shown on the converter's result card.
   String value(Rates rates) {
-    final r = _result(rates);
+    final r = result(rates);
     return switch (kind) {
       Kind.currency => formatMoney(r, to),
       Kind.metals => toMoney ? formatMoney(r, to) : formatNumber(r, digits: 5),

@@ -3,7 +3,9 @@
 An offline-first converter for iPhone and Android, built with Flutter.
 
 **Built so far:** currency (152 currencies), precious metals, baking, weight,
-distance and volume, plus a bill splitter with saved history, with a placeholder cat mascot who dresses for each section.
+distance and volume, a bill splitter with saved history, and folders that keep
+conversions together and add them up. A placeholder cat mascot dresses for each
+section.
 The home screen shows saved favorites. A quick bar along the top leads
 to the converters, with a drop-down menu of all of them at its left end.
 
@@ -29,7 +31,8 @@ friend groups, final mascot art.
 
 - `lib/logic`: conversions and number formatting, no UI. `conversion.dart` is one
   complete conversion, which is what a favorite saves. `split.dart` does the bill
-  math in whole cents so shares always add up
+  math in whole cents so shares always add up. `folder.dart` keeps conversions
+  with the rates from the day they were made
 - `lib/data`: saving, downloading and app settings
 - `lib/screens`, `lib/widgets`: the interface. `shell.dart` holds the quick bar
   and menu, and `tool.dart` lists every tool. `cat.dart` holds the mascot, with

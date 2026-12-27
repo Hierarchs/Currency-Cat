@@ -1,6 +1,7 @@
 import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/rates_store.dart';
 import 'package:conversion_cat/logic/conversion.dart';
+import 'package:conversion_cat/logic/folder.dart';
 import 'package:conversion_cat/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -208,6 +209,139 @@ void main() {
     }
     await Scrollable.ensureVisible(t.element(f), alignment: .5);
     await t.pumpAndSettle();
+  }
+
+  testWidgets('save a result to a new folder, then add spending there', (
+    t,
+  ) async {
+    final app = await launch(t);
+    await open(t, 'Currency');
+    await t.enterText(find.byType(TextField), '40');
+    await t.pump();
+    await t.tap(find.byTooltip('Save to a folder'));
+    await t.pumpAndSettle();
+    await t.enterText(
+      find.widgetWithText(TextField, 'What was it? (optional)'),
+      'Museum',
+    );
+    await t.tap(find.text('New folder'));
+    await t.pumpAndSettle();
+    await t.enterText(find.widgetWithText(TextField, 'Name'), 'Paris');
+    await t.pump();
+    await t.tap(find.text('Create'));
+    await t.pumpAndSettle();
+    expect(find.text('Saved to Paris'), findsOneWidget);
+    final f = app.folders.single;
+    expect(
+      (f.name, f.currency, f.items.single.note),
+      ('Paris', 'EUR', 'Museum'),
+    );
+
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    expect(find.text('Total spent'), findsOneWidget);
+    expect(find.text('Museum'), findsOneWidget);
+    final before = app.folders.single.spent;
+
+    await t.tap(find.text('Add spending'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('USD · US Dollar'), findsOneWidget);
+    await t.enterText(find.widgetWithText(TextField, 'Amount'), '40');
+    await t.pump();
+    await t.ensureVisible(find.text('Add'));
+    await t.tap(find.text('Add'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.items, hasLength(2));
+    expect(app.folders.single.spent, closeTo(before * 2, .011));
+
+    // Back closes the folder first, then goes home.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Total spent'), findsNothing);
+    expect(find.text('Paris'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Favorites'), findsOneWidget);
+  });
+
+  testWidgets('recent conversions can be ticked and filed together', (t) async {
+    final app = await launch(t);
+    app.putFolder(const Folder(id: 5, name: 'Hike', currency: 'USD'));
+    await open(t, 'Distance');
+    expect(app.recents, isEmpty);
+    for (final typed in ['5', '52', '7']) {
+      await t.enterText(find.byType(TextField), typed);
+      await t.pump();
+      await t.pump(const Duration(seconds: 2));
+    }
+    // 5 was only the start of 52, so it isn't kept.
+    expect(app.recents.map((s) => s.conversion.amount), [7, 52]);
+
+    await open(t, 'Folders');
+    await t.tap(find.text('Recent'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Select all'));
+    await t.pump();
+    await t.tap(find.text('Save 2 to a folder'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Hike'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.items, hasLength(2));
+    expect(app.folders.single.measured.single.$2, contains('(59 km)'));
+
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Options for 7 km'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Delete'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.items, hasLength(1));
+    await t.tap(find.text('Undo'));
+    await t.pumpAndSettle();
+    expect(app.folders.single.items, hasLength(2));
+  });
+
+  for (final scale in [1.0, 1.6]) {
+    testWidgets('folders fit a small phone at ${scale}x text', (t) async {
+      final app = await launch(t, textScale: scale);
+      SavedConversion s(Conversion c, [String note = '']) =>
+          app.snapshot(c, note: note);
+      app.recents = [
+        s(const Conversion(Kind.currency, 123456789, 'IDR', 'USD')),
+        s(const Conversion(Kind.volume, 12, 'floz', 'ml')),
+      ];
+      app.putFolder(
+        const Folder(
+          id: 9,
+          name: 'A very long name for a folder, really',
+          currency: 'JPY',
+        ).adding([
+          s(
+            const Conversion(Kind.currency, 9999999.99, 'USD', 'JPY'),
+            'A long note about what this spending was all about',
+          ),
+          s(const Conversion(Kind.baking, 2, 'cup', 'g', of: 'Water')),
+          ...app.recents,
+        ], app.rates),
+      );
+      await open(t, 'Folders');
+      await t.tap(find.text('Recent'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Select all'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Save 2 to a folder'));
+      await t.pumpAndSettle();
+      await t.tapAt(const Offset(10, 10));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Folders').last);
+      await t.pumpAndSettle();
+      await t.tap(find.textContaining('A very long name').last);
+      await t.pumpAndSettle();
+      await scrollTo(t, find.text('Add spending'));
+      await t.tap(find.text('Add spending'));
+      await t.pumpAndSettle();
+      expect(t.takeException(), null);
+    });
   }
 
   testWidgets('split a bill, save it, edit it, delete it, undo', (t) async {

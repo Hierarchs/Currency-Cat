@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
+import '../logic/numbers.dart';
 import 'cat.dart';
 import 'favorites.dart';
+import 'folder_sheet.dart';
 
 /// Page frame: title and controls, with the cat sitting on the first card.
 class PageBody extends StatelessWidget {
@@ -67,9 +71,15 @@ class PageBody extends StatelessWidget {
 }
 
 class Panel extends StatelessWidget {
-  const Panel({super.key, required this.child, this.strong = false});
+  const Panel({
+    super.key,
+    required this.child,
+    this.strong = false,
+    this.onTap,
+  });
   final Widget child;
   final bool strong;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +91,10 @@ class Panel extends StatelessWidget {
         side: strong ? BorderSide.none : BorderSide(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Padding(padding: const EdgeInsets.all(16), child: child),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(padding: const EdgeInsets.all(16), child: child),
+      ),
     );
   }
 }
@@ -99,6 +112,12 @@ const amountStyle = TextStyle(
   fontFeatures: [FontFeature.tabularFigures()],
 );
 
+/// The amount typed so far, or null if it's empty, zero or not a number.
+double? parseTypedAmount(TextEditingController c) {
+  final v = parseAmount(c.text);
+  return v == 0 ? null : v;
+}
+
 /// Digits, separators and the fractions [parseAmount] understands.
 final amountFormatters = [
   FilteringTextInputFormatter.allow(RegExp(r'[\d.,/ ¼½¾⅓⅔⅛⅜⅝⅞]')),
@@ -111,14 +130,17 @@ class AmountField extends StatelessWidget {
     required this.controller,
     required this.onChanged,
     this.label = 'Amount',
+    this.autofocus = false,
   });
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
   final String label;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) => TextField(
     controller: controller,
+    autofocus: autofocus,
     onChanged: onChanged,
     style: amountStyle,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -184,8 +206,8 @@ class PickButton extends StatelessWidget {
   );
 }
 
-/// From card, swap button, to card.
-class ConvertCards extends StatelessWidget {
+/// From card, swap button, to card. Also remembers what was converted.
+class ConvertCards extends StatefulWidget {
   const ConvertCards({
     super.key,
     required this.from,
@@ -195,9 +217,34 @@ class ConvertCards extends StatelessWidget {
   });
   final Widget from, to;
 
-  /// What the star saves. Null while there's no amount.
+  /// What the star and folder buttons save. Null while there's no amount.
   final Conversion? conversion;
   final VoidCallback onSwap;
+
+  @override
+  State<ConvertCards> createState() => _ConvertCardsState();
+}
+
+class _ConvertCardsState extends State<ConvertCards> {
+  Timer? _settle;
+
+  @override
+  void didUpdateWidget(ConvertCards old) {
+    super.didUpdateWidget(old);
+    final c = widget.conversion;
+    if (c == old.conversion) return;
+    // Wait for a pause, so half-typed amounts don't count.
+    _settle?.cancel();
+    if (c == null) return;
+    final app = AppScope.of(context);
+    _settle = Timer(const Duration(milliseconds: 1500), () => app.remember(c));
+  }
+
+  @override
+  void dispose() {
+    _settle?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,11 +252,11 @@ class ConvertCards extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Panel(child: from),
+        Panel(child: widget.from),
         Center(
           child: IconButton(
             tooltip: 'Swap',
-            onPressed: onSwap,
+            onPressed: widget.onSwap,
             color: cs.primary,
             iconSize: 28,
             icon: const Icon(Icons.swap_vert_rounded),
@@ -220,8 +267,13 @@ class ConvertCards extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: to),
-              FavoriteButton(conversion),
+              Expanded(child: widget.to),
+              Column(
+                children: [
+                  FavoriteButton(widget.conversion),
+                  FolderButton(widget.conversion),
+                ],
+              ),
             ],
           ),
         ),
@@ -328,9 +380,13 @@ class ValueRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Flexible(child: Text(label, style: const TextStyle(fontSize: 16))),
+          Flexible(
+            flex: 2,
+            child: Text(label, style: const TextStyle(fontSize: 16)),
+          ),
           const SizedBox(width: 12),
           Flexible(
+            flex: 3,
             child: Text(
               value,
               textAlign: TextAlign.end,

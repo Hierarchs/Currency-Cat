@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/conversion.dart';
+import '../logic/folder.dart';
 import '../logic/rates.dart';
 import '../logic/split.dart';
 import 'currencies.dart';
@@ -87,6 +88,78 @@ class AppState extends ChangeNotifier {
   set favorites(List<Conversion> list) {
     prefs.setStringList('favorites', [for (final c in list) c.encode()]);
     notifyListeners();
+  }
+
+  /// Most recently used first.
+  List<Folder> get folders => [
+    for (final s in prefs.getStringList('folders') ?? const <String>[])
+      ?Folder.tryDecode(s),
+  ];
+
+  set folders(List<Folder> list) {
+    prefs.setStringList('folders', [for (final f in list) f.encode()]);
+    notifyListeners();
+  }
+
+  /// Replaces the folder with the same id and moves it to the front, or adds
+  /// it if it's new.
+  void putFolder(Folder folder) =>
+      folders = [folder, ...folders.where((f) => f.id != folder.id)];
+
+  int _lastId = 0;
+
+  /// Unique even for things made in the same instant.
+  int newId() {
+    final now = DateTime.now().microsecondsSinceEpoch;
+    return _lastId = now > _lastId ? now : _lastId + 1;
+  }
+
+  SavedConversion snapshot(Conversion c, {String note = ''}) =>
+      SavedConversion.now(
+        c,
+        rates,
+        id: newId(),
+        date: DateTime.now(),
+        note: note,
+      );
+
+  /// What the user has been converting lately, newest first.
+  List<SavedConversion> get recents {
+    final s = prefs.getString('recents');
+    if (s == null) return [];
+    return [
+      for (final m in jsonDecode(s) as List) ?SavedConversion.tryFromJson(m),
+    ];
+  }
+
+  set recents(List<SavedConversion> list) {
+    prefs.setString(
+      'recents',
+      jsonEncode([for (final s in list.take(_maxRecents)) s.toJson()]),
+    );
+    notifyListeners();
+  }
+
+  static const _maxRecents = 100;
+
+  /// Remembers a conversion the user has settled on. If they pause and then
+  /// carry on typing, the later amount replaces the earlier one.
+  void remember(Conversion c) {
+    final list = recents;
+    if (list.isNotEmpty) {
+      final last = list.first, l = last.conversion;
+      if (l == c) return;
+      final stillTyping =
+          DateTime.now().difference(last.date) < const Duration(seconds: 10) &&
+          l.kind == c.kind &&
+          l.from == c.from &&
+          l.to == c.to &&
+          l.of == c.of &&
+          (c.amountText.startsWith(l.amountText) ||
+              l.amountText.startsWith(c.amountText));
+      if (stillTyping) list.removeAt(0);
+    }
+    recents = [snapshot(c), ...list];
   }
 
   /// Saved bill splits, newest first.
