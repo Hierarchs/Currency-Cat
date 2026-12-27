@@ -1,0 +1,311 @@
+import 'package:material_ui/material_ui.dart';
+
+enum Outfit { plain, travel, miner, chef, gym, runner, scientist }
+
+/// Placeholder mascot. The base cat is drawn once and each outfit is a layer
+/// on top, so final artwork can replace either without touching the screens.
+class Cat extends StatelessWidget {
+  const Cat(this.outfit, {super.key, this.size = 96, this.asleep = false});
+  final Outfit outfit;
+  final double size;
+  final bool asleep;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: _CatPainter(outfit, asleep),
+    ),
+  );
+}
+
+const _fur = Color(0xFFF59A45);
+const _stripe = Color(0xFFD06F1F);
+const _cream = Color(0xFFFFE9CF);
+const _ink = Color(0xFF3A2519);
+const _pink = Color(0xFFF08C8C);
+
+class _CatPainter extends CustomPainter {
+  _CatPainter(this.outfit, this.asleep);
+  final Outfit outfit;
+  final bool asleep;
+
+  Paint _f(Color c) => Paint()..color = c;
+  Paint _s(Color c, double w) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+  Rect _oval(double cx, double cy, double w, double h) =>
+      Rect.fromCenter(center: Offset(cx, cy), width: w, height: h);
+  RRect _box(double l, double t, double w, double h, double r) =>
+      RRect.fromRectAndRadius(Rect.fromLTWH(l, t, w, h), Radius.circular(r));
+  Path _poly(List<double> p) {
+    final path = Path()..moveTo(p[0], p[1]);
+    for (var i = 2; i < p.length; i += 2) {
+      path.lineTo(p[i], p[i + 1]);
+    }
+    return path..close();
+  }
+
+  @override
+  void paint(Canvas c, Size size) {
+    c.scale(size.width / 100);
+    if (outfit == Outfit.travel) {
+      c.drawRRect(_box(20, 62, 60, 31, 10), _f(const Color(0xFF2F7F86)));
+    }
+    _body(c);
+    _bodyOutfit(c);
+    _head(c);
+    _headOutfit(c);
+  }
+
+  void _body(Canvas c) {
+    c.drawPath(
+      Path()
+        ..moveTo(70, 92)
+        ..cubicTo(98, 96, 98, 70, 88, 66),
+      _s(_fur, 8),
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(91, 71)
+        ..lineTo(88, 66),
+      _s(_stripe, 8),
+    );
+    c.drawOval(_oval(50, 80, 50, 38), _f(_fur));
+    c.drawOval(_oval(50, 83, 27, 28), _f(_cream));
+    for (final x in [38.0, 62.0]) {
+      c.drawOval(_oval(x, 96, 16, 8), _f(_cream));
+    }
+  }
+
+  void _head(Canvas c) {
+    for (final m in [1.0, -1.0]) {
+      c.save();
+      c.translate(50, 0);
+      c.scale(m, 1);
+      c.drawPath(_poly([-31, 40, -29, 15, -9, 27]), _s(_fur, 4));
+      c.drawPath(_poly([-31, 40, -29, 15, -9, 27]), _f(_fur));
+      c.drawPath(_poly([-26, 32, -25.5, 21, -16, 27]), _f(_pink));
+      c.restore();
+    }
+    c.drawOval(_oval(50, 47, 70, 52), _f(_fur));
+    for (final (x, y) in [(42.0, 30.0), (50.0, 32.0), (58.0, 30.0)]) {
+      c.drawLine(Offset(x, y - 5), Offset(x, y + 1), _s(_stripe, 3.4));
+    }
+    for (final (a, b) in [(18.0, 24.0), (82.0, 76.0)]) {
+      c.drawLine(Offset(a, 45), Offset(b, 46), _s(_stripe, 3));
+      c.drawLine(
+        Offset(a + (a < 50 ? 1 : -1), 53),
+        Offset(b, 52.5),
+        _s(_stripe, 3),
+      );
+    }
+    c.drawOval(_oval(50, 59, 27, 19), _f(_cream));
+    for (final x in [35.0, 65.0]) {
+      if (asleep) {
+        c.drawArc(_oval(x, 47, 10, 7), 0.2, 2.75, false, _s(_ink, 2.4));
+      } else {
+        c.drawOval(_oval(x, 48, 9, 11), _f(_ink));
+        c.drawCircle(Offset(x + 1.6, 45.6), 1.9, _f(Colors.white));
+      }
+      c.drawOval(
+        _oval(x < 50 ? 28 : 72, 58, 9, 5),
+        _f(_pink.withValues(alpha: .55)),
+      );
+    }
+    c.drawPath(_poly([47, 53.5, 53, 53.5, 50, 56.5]), _s(_pink, 1.6));
+    c.drawPath(_poly([47, 53.5, 53, 53.5, 50, 56.5]), _f(_pink));
+    c.drawPath(
+      Path()
+        ..moveTo(43.5, 59.5)
+        ..quadraticBezierTo(47, 63.5, 50, 59)
+        ..quadraticBezierTo(53, 63.5, 56.5, 59.5),
+      _s(_ink, 1.9),
+    );
+  }
+
+  void _bodyOutfit(Canvas c) {
+    switch (outfit) {
+      case Outfit.plain:
+        break;
+      case Outfit.travel:
+        for (final x in [33.0, 67.0]) {
+          c.drawLine(
+            Offset(x, 68),
+            Offset(x, 90),
+            _s(const Color(0xFF1F5E64), 5),
+          );
+        }
+      case Outfit.miner:
+        c.drawPath(
+          _poly([38, 84, 45, 76, 57, 77, 63, 85, 57, 93, 43, 92]),
+          _f(const Color(0xFFF7C32E)),
+        );
+        c.drawPath(
+          _poly([45, 76, 57, 77, 52, 84]),
+          _f(const Color(0xFFFFE27A)),
+        );
+      case Outfit.chef:
+        c.drawRRect(_box(35, 74, 30, 22, 5), _f(Colors.white));
+        c.drawRRect(_box(42, 83, 16, 8, 2.5), _s(const Color(0xFFD9CFC4), 1.5));
+      case Outfit.gym:
+        c.drawLine(
+          const Offset(26, 86),
+          const Offset(74, 86),
+          _s(const Color(0xFF6A7178), 4),
+        );
+        for (final x in [18.0, 74.0]) {
+          c.drawRRect(_box(x, 76, 8, 20, 3), _f(const Color(0xFF353C44)));
+        }
+      case Outfit.runner:
+        c.drawRRect(_box(33, 72, 34, 16, 4), _f(Colors.white));
+        final tp = TextPainter(
+          text: const TextSpan(
+            text: '09',
+            style: TextStyle(
+              fontFamily: 'Nunito',
+              fontSize: 13,
+              height: 1,
+              fontWeight: FontWeight.w900,
+              color: Color(0xFF3B4A8C),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(c, Offset(50 - tp.width / 2, 74));
+        for (final x in [29.0, 54.0]) {
+          c.drawRRect(_box(x, 90, 18, 9, 4), _f(const Color(0xFFE0483E)));
+          c.drawRRect(_box(x, 96, 18, 3, 1.5), _f(Colors.white));
+        }
+      case Outfit.scientist:
+        c.drawPath(_poly([27, 72, 42, 69, 46, 97, 28, 95]), _f(Colors.white));
+        c.drawPath(_poly([73, 72, 58, 69, 54, 97, 72, 95]), _f(Colors.white));
+        c.drawPath(
+          _poly([78, 70, 86, 70, 86, 77, 93, 93, 71, 93, 78, 77]),
+          _f(const Color(0xFFD8F1F5)),
+        );
+        c.drawPath(
+          _poly([75.5, 83, 88.5, 83, 93, 93, 71, 93]),
+          _f(const Color(0xFF3FB6A8)),
+        );
+        c.drawPath(
+          _poly([78, 70, 86, 70, 86, 77, 93, 93, 71, 93, 78, 77]),
+          _s(const Color(0xFF5E8C94), 1.6),
+        );
+    }
+    if (outfit == Outfit.plain) {
+      c.drawArc(
+        _oval(50, 66, 36, 16),
+        0.3,
+        2.55,
+        false,
+        _s(const Color(0xFF2F7F86), 4),
+      );
+      c.drawCircle(const Offset(50, 78), 5.5, _f(const Color(0xFFF7C32E)));
+      c.drawCircle(const Offset(50, 78), 3.3, _s(const Color(0xFFC98F0E), 1.2));
+    }
+  }
+
+  void _headOutfit(Canvas c) {
+    switch (outfit) {
+      case Outfit.plain:
+        break;
+      case Outfit.travel:
+        c.drawOval(_oval(50, 26, 66, 13), _f(const Color(0xFFE8C889)));
+        c.drawPath(
+          Path()
+            ..moveTo(32, 25)
+            ..cubicTo(32, 2, 68, 2, 68, 25)
+            ..close(),
+          _f(const Color(0xFFF2D9A4)),
+        );
+        c.drawRect(
+          const Rect.fromLTWH(32, 19.5, 36, 5.5),
+          _f(const Color(0xFFD9503F)),
+        );
+      case Outfit.miner:
+        c.drawPath(
+          Path()
+            ..moveTo(27, 29)
+            ..cubicTo(27, 3, 73, 3, 73, 29)
+            ..close(),
+          _f(const Color(0xFFF2B01E)),
+        );
+        c.drawRRect(_box(22, 26, 56, 6, 3), _f(const Color(0xFFC98706)));
+        c.drawCircle(const Offset(50, 18), 7, _f(const Color(0xFF4B5258)));
+        c.drawCircle(const Offset(50, 18), 4.8, _f(const Color(0xFFFFF6C4)));
+      case Outfit.chef:
+        for (final (x, y, r) in [
+          (38.0, 13.0, 9.0),
+          (50.0, 10.0, 10.0),
+          (62.0, 13.0, 9.0),
+        ]) {
+          c.drawCircle(Offset(x, y), r + .8, _f(const Color(0xFFD9CFC4)));
+        }
+        for (final (x, y, r) in [
+          (38.0, 13.0, 9.0),
+          (50.0, 10.0, 10.0),
+          (62.0, 13.0, 9.0),
+        ]) {
+          c.drawCircle(Offset(x, y), r, _f(Colors.white));
+        }
+        c.drawRRect(_box(34, 16, 32, 14, 3), _f(Colors.white));
+        c.drawLine(
+          const Offset(36, 25),
+          const Offset(64, 25),
+          _s(const Color(0xFFD9CFC4), 1.5),
+        );
+      case Outfit.gym:
+        c.drawPath(
+          Path()
+            ..moveTo(20, 36)
+            ..quadraticBezierTo(50, 25, 80, 36),
+          _s(const Color(0xFFE0483E), 7),
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(21, 36)
+            ..quadraticBezierTo(50, 25, 79, 36),
+          _s(Colors.white, 1.6),
+        );
+      case Outfit.runner:
+        c.drawPath(
+          Path()
+            ..moveTo(28, 29)
+            ..cubicTo(30, 7, 66, 5, 71, 28)
+            ..close(),
+          _f(const Color(0xFF3B4A8C)),
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(52, 25)
+            ..quadraticBezierTo(80, 20, 90, 31)
+            ..quadraticBezierTo(74, 31, 52, 30.5)
+            ..close(),
+          _f(const Color(0xFF2B3768)),
+        );
+      case Outfit.scientist:
+        c.drawPath(
+          Path()
+            ..moveTo(19, 38)
+            ..quadraticBezierTo(50, 22, 81, 38),
+          _s(const Color(0xFF353C44), 4),
+        );
+        for (final x in [38.0, 62.0]) {
+          c.drawCircle(Offset(x, 29), 9, _f(const Color(0xFFBFE8EE)));
+          c.drawCircle(Offset(x, 29), 9, _s(const Color(0xFF353C44), 3));
+          c.drawLine(
+            Offset(x - 3, 28),
+            Offset(x + 1, 24.5),
+            _s(Colors.white, 2),
+          );
+        }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CatPainter o) => o.outfit != outfit || o.asleep != asleep;
+}

@@ -1,1 +1,34 @@
-# Currency-Cat
+# Conversion Cat
+
+An offline-first converter for iPhone and Android, built with Flutter.
+
+**Built so far:** currency (152 currencies), precious metals, baking, weight,
+distance and volume, with a placeholder cat mascot who dresses for each section.
+
+**Planned:** home screen widget, bill splitting, translator, receipt scanning,
+friend groups, final mascot art.
+
+## Run it
+
+    flutter pub get
+    flutter run
+    flutter test
+
+## How rates work
+
+- `assets/rates.json` ships with the app, so it works offline from first launch.
+- New rates come from [currency-api](https://github.com/fawazahmed0/exchange-api)
+  (free, no key), with a second host as a fallback. No personal data is sent.
+- The app checks when opened. On Android a daily background job checks too.
+  iPhone background updates are not set up yet.
+- A failed or broken download never replaces saved rates.
+
+## Layout
+
+- `lib/logic`: conversions and number formatting, no UI
+- `lib/data`: saving, downloading and app settings
+- `lib/screens`, `lib/widgets`: the interface. `cat.dart` holds the mascot, with
+  each outfit as its own layer.
+
+Android release builds are signed with a debug key. Set up a real signing key
+before publishing to the Play Store.

@@ -1,0 +1,112 @@
+import 'dart:convert';
+
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../logic/rates.dart';
+import 'currencies.dart';
+import 'rates_store.dart';
+
+/// Everything the screens share: current rates and the user's saved choices.
+class AppState extends ChangeNotifier {
+  AppState(this.prefs, this.store, this.rates);
+
+  final SharedPreferences prefs;
+  final RatesStore store;
+  Rates rates;
+  bool updating = false;
+
+  /// True when the last attempt to get new rates failed.
+  bool offline = false;
+
+  static Future<AppState> create({RatesStore? store}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final s = store ?? RatesStore(prefs);
+    return AppState(prefs, s, await s.load());
+  }
+
+  /// Called on launch and whenever the app comes back to the front.
+  Future<void> refreshIfDue() async {
+    // The background job may have saved newer rates.
+    await prefs.reload();
+    rates = await store.load();
+    notifyListeners();
+    if (store.isDue(rates)) await refresh();
+  }
+
+  Future<void> refresh() async {
+    if (updating) return;
+    updating = true;
+    notifyListeners();
+    try {
+      rates = await store.download(rates);
+      offline = false;
+    } catch (_) {
+      offline = true;
+    }
+    updating = false;
+    notifyListeners();
+  }
+
+  List<String> get currencies =>
+      currencyNames.keys.where(rates.has).toList(growable: false);
+
+  List<String> get pinned =>
+      (prefs.getStringList('pinned') ?? const ['USD', 'EUR', 'GBP', 'JPY'])
+          .where((c) => currencyNames.containsKey(c) && rates.has(c))
+          .toList();
+
+  void togglePin(String code) {
+    final p = pinned;
+    p.contains(code) ? p.remove(code) : p.add(code);
+    prefs.setStringList('pinned', p);
+    notifyListeners();
+  }
+
+  /// Remembers a choice, such as the last currency used.
+  String choice(String key, String fallback) =>
+      prefs.getString('choice_$key') ?? fallback;
+
+  void choose(String key, String value) {
+    prefs.setString('choice_$key', value);
+    notifyListeners();
+  }
+
+  String currencyChoice(String key, String fallback) {
+    final c = choice(key, fallback);
+    return currencyNames.containsKey(c) && rates.has(c) ? c : fallback;
+  }
+
+  List<RecipeLine> get recipe {
+    final s = prefs.getString('recipe');
+    if (s == null) return [];
+    return [for (final m in jsonDecode(s) as List) RecipeLine.fromJson(m)];
+  }
+
+  set recipe(List<RecipeLine> lines) {
+    prefs.setString('recipe', jsonEncode([for (final l in lines) l.toJson()]));
+    notifyListeners();
+  }
+}
+
+class RecipeLine {
+  const RecipeLine(this.name, this.amount, this.unit);
+  RecipeLine.fromJson(Map<String, dynamic> m)
+    : name = m['name'],
+      amount = (m['amount'] as num).toDouble(),
+      unit = m['unit'];
+  final String name, unit;
+  final double amount;
+  Map<String, Object> toJson() => {
+    'name': name,
+    'amount': amount,
+    'unit': unit,
+  };
+}
+
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
