@@ -69,8 +69,8 @@ class _MetalsScreenState extends State<MetalsScreen> {
       },
     );
 
-    return ToolPage(
-      title: 'Precious metals',
+    return PageBody(
+      title: 'Metals',
       outfit: Outfit.miner,
       asleep: app.offline,
       beside: Column(

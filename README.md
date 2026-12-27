@@ -4,8 +4,8 @@ An offline-first converter for iPhone and Android, built with Flutter.
 
 **Built so far:** currency (152 currencies), precious metals, baking, weight,
 distance and volume, with a placeholder cat mascot who dresses for each section.
-The home screen shows saved favorites. A quick bar and a top-left menu lead to
-the converters.
+The home screen shows saved favorites. A quick bar along the top leads
+to the converters, with a drop-down menu of all of them at its left end.
 
 **Planned:** home screen widget, bill splitting, translator, receipt scanning,
 friend groups, final mascot art.

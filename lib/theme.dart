@@ -27,17 +27,6 @@ ThemeData appTheme(Brightness b) {
     colorScheme: cs,
     fontFamily: 'Nunito',
     scaffoldBackgroundColor: cs.surface,
-    appBarTheme: AppBarTheme(
-      backgroundColor: cs.surface,
-      scrolledUnderElevation: 0,
-      centerTitle: false,
-      titleTextStyle: TextStyle(
-        fontFamily: 'Nunito',
-        fontWeight: FontWeight.w900,
-        fontSize: 24,
-        color: cs.onSurface,
-      ),
-    ),
     dividerTheme: DividerThemeData(color: cs.outlineVariant, space: 1),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: cs.surface),
   );

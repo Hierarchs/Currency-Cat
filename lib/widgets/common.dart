@@ -4,55 +4,23 @@ import 'package:intl/intl.dart';
 
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
-import '../screens/shell.dart';
 import 'cat.dart';
 import 'favorites.dart';
 
-/// Page frame: title, then the cat sitting on the first card.
-class ToolPage extends StatelessWidget {
-  const ToolPage({
+/// Page frame: title and controls, with the cat sitting on the first card.
+class PageBody extends StatelessWidget {
+  const PageBody({
     super.key,
     required this.title,
     required this.outfit,
     required this.children,
     this.beside,
-    this.bottom,
     this.asleep = false,
   });
   final String title;
   final Outfit outfit;
-  final List<Widget> children;
 
-  /// Sits to the left of the cat.
-  final Widget? beside;
-  final PreferredSizeWidget? bottom;
-  final bool asleep;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      leading: const ConverterMenu(),
-      title: Text(title),
-      bottom: bottom,
-    ),
-    body: PageBody(
-      outfit: outfit,
-      beside: beside,
-      asleep: asleep,
-      children: children,
-    ),
-  );
-}
-
-class PageBody extends StatelessWidget {
-  const PageBody({
-    super.key,
-    required this.outfit,
-    required this.children,
-    this.beside,
-    this.asleep = false,
-  });
-  final Outfit outfit;
+  /// Sits under the title, to the left of the cat.
   final Widget? beside;
   final bool asleep;
   final List<Widget> children;
@@ -64,7 +32,7 @@ class PageBody extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 560),
         child: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -72,7 +40,16 @@ class PageBody extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: beside ?? const SizedBox(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: pageTitleStyle),
+                        if (beside != null) ...[
+                          const SizedBox(height: 6),
+                          beside!,
+                        ],
+                      ],
+                    ),
                   ),
                 ),
                 Padding(
@@ -108,6 +85,12 @@ class Panel extends StatelessWidget {
     );
   }
 }
+
+const pageTitleStyle = TextStyle(
+  fontWeight: FontWeight.w900,
+  fontSize: 30,
+  height: 1.1,
+);
 
 const amountStyle = TextStyle(
   fontWeight: FontWeight.w900,

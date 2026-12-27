@@ -41,11 +41,11 @@ Future<AppState> launch(
   return state;
 }
 
-/// Through the dropdown in the top left.
+/// Through the menu that drops down from the top left.
 Future<void> open(WidgetTester t, String name) async {
-  await t.tap(find.byTooltip('All converters'));
+  await t.tap(find.text('Menu'));
   await t.pumpAndSettle();
-  await t.tap(find.widgetWithText(PopupMenuItem<Kind>, name));
+  await t.tap(find.widgetWithText(ListTile, name));
   await t.pumpAndSettle();
 }
 
@@ -148,23 +148,25 @@ void main() {
     expect(app.favorites, [oven, miles]);
   });
 
-  testWidgets('More slides up, closes with back, and opens a converter', (
-    t,
-  ) async {
-    await launch(t);
-    await t.tap(find.text('More'));
-    await t.pumpAndSettle();
-    expect(find.text('Volume'), findsOneWidget);
-    await t.binding.handlePopRoute();
-    await t.pumpAndSettle();
-    expect(find.text('Volume'), findsNothing);
+  testWidgets(
+    'the menu drops from the top, closes with back, and opens a converter',
+    (t) async {
+      await launch(t);
+      await t.tap(find.text('Menu'));
+      await t.pumpAndSettle();
+      expect(find.text('Volume'), findsOneWidget);
+      expect(t.getTopLeft(find.byType(ListTile).first).dy, lessThan(100));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('Volume'), findsNothing);
 
-    await t.tap(find.text('More'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Volume'));
-    await t.pumpAndSettle();
-    expect(find.text('0.264172'), findsOneWidget);
-  });
+      await t.tap(find.text('Menu'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Volume'));
+      await t.pumpAndSettle();
+      expect(find.text('0.264172'), findsOneWidget);
+    },
+  );
 
   testWidgets('switching converters keeps what you typed', (t) async {
     await launch(t);
@@ -190,7 +192,7 @@ void main() {
           miles,
         ],
       );
-      await t.tap(find.text('More'));
+      await t.tap(find.text('Menu'));
       await t.pumpAndSettle();
       expect(t.takeException(), null);
     });

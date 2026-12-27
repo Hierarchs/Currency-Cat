@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
@@ -19,7 +20,7 @@ const converters = [
   Kind.volume,
 ];
 
-/// How many of those sit directly in the quick bar. The rest are under "More".
+/// How many of those also get a shortcut in the quick bar.
 const _inBar = 3;
 
 /// Lets any screen switch to another one.
@@ -36,7 +37,7 @@ class ShellScope extends InheritedWidget {
   bool updateShouldNotify(ShellScope oldWidget) => false;
 }
 
-/// Holds the current screen, with the quick bar along the bottom.
+/// Holds the current screen, with the quick bar along the top.
 class Shell extends StatefulWidget {
   const Shell({super.key});
   @override
@@ -46,7 +47,7 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   /// Null is the home screen.
   Kind? _current;
-  bool _more = false;
+  bool _menu = false;
 
   /// Screens stay alive once visited, so typed amounts aren't lost.
   final _visited = <Kind, Widget>{};
@@ -97,7 +98,7 @@ class _ShellState extends State<Shell> {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     setState(() {
       change();
-      _more = false;
+      _menu = false;
     });
   }
 
@@ -105,105 +106,136 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final pages = _visited.keys.toList();
+    final icons = cs.brightness == Brightness.light
+        ? Brightness.dark
+        : Brightness.light;
     final still = MediaQuery.disableAnimationsOf(context);
     return PopScope(
-      canPop: _current == null && !_more,
+      canPop: _current == null && !_menu,
       onPopInvokedWithResult: (popped, _) {
         if (popped) return;
-        _more ? setState(() => _more = false) : _show(() => _current = null);
+        _menu ? setState(() => _menu = false) : _show(() => _current = null);
       },
       child: ShellScope(
         open: _open,
-        child: Scaffold(
-          body: Stack(
-            children: [
-              ExcludeSemantics(
-                excluding: _more,
-                child: IndexedStack(
-                  index: _current == null ? 0 : pages.indexOf(_current!) + 1,
-                  sizing: StackFit.expand,
-                  children: [const HomeScreen(), ..._visited.values],
-                ),
-              ),
-              if (_more)
-                Positioned.fill(
-                  child: ModalBarrier(
-                    color: Colors.black54,
-                    semanticsLabel: 'Close menu',
-                    onDismiss: () => setState(() => _more = false),
-                  ),
-                ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: ClipRect(
-                  child: AnimatedSwitcher(
-                    duration: Duration(milliseconds: still ? 0 : 200),
-                    switchInCurve: Curves.easeOutCubic,
-                    switchOutCurve: Curves.easeInCubic,
-                    transitionBuilder: (child, a) => SlideTransition(
-                      position: a.drive(
-                        Tween(begin: const Offset(0, 1), end: Offset.zero),
-                      ),
-                      child: child,
-                    ),
-                    child: _more
-                        ? _MorePanel(current: _current, onPick: _open)
-                        : const SizedBox(width: double.infinity),
-                  ),
-                ),
-              ),
-            ],
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarBrightness: cs.brightness,
+            statusBarIconBrightness: icons,
+            systemNavigationBarColor: cs.surface,
+            systemNavigationBarIconBrightness: icons,
           ),
-          bottomNavigationBar: Material(
-            color: cs.surfaceContainer,
-            shape: Border(top: BorderSide(color: cs.outlineVariant)),
-            child: SafeArea(
-              top: false,
-              child: Center(
-                heightFactor: 1,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(6, 6, 6, 4),
-                    child: Row(
+          child: Scaffold(
+            body: Column(
+              children: [
+                _bar(cs),
+                Expanded(
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: Stack(
                       children: [
-                        _BarItem(
-                          label: 'Home',
-                          selected: _current == null && !_more,
-                          onTap: () => _show(() => _current = null),
-                          child: const Icon(Icons.home_rounded, size: 34),
-                        ),
-                        for (final k in converters.take(_inBar))
-                          _BarItem(
-                            label: k.shortTitle,
-                            selected: _current == k && !_more,
-                            onTap: () => _open(k),
-                            child: KindIcon(k),
+                        ExcludeSemantics(
+                          excluding: _menu,
+                          child: IndexedStack(
+                            index: _current == null
+                                ? 0
+                                : pages.indexOf(_current!) + 1,
+                            sizing: StackFit.expand,
+                            children: [const HomeScreen(), ..._visited.values],
                           ),
-                        _BarItem(
-                          label: 'More',
-                          selected:
-                              _more ||
-                              converters.skip(_inBar).contains(_current),
-                          onTap: () {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            setState(() => _more = !_more);
-                          },
-                          child: const Icon(Icons.more_horiz_rounded, size: 34),
+                        ),
+                        if (_menu)
+                          Positioned.fill(
+                            child: ModalBarrier(
+                              color: Colors.black54,
+                              semanticsLabel: 'Close menu',
+                              onDismiss: () => setState(() => _menu = false),
+                            ),
+                          ),
+                        Positioned.fill(
+                          child: ClipRect(
+                            child: AnimatedSwitcher(
+                              duration: Duration(milliseconds: still ? 0 : 200),
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              layoutBuilder: (child, old) => Stack(
+                                alignment: Alignment.topCenter,
+                                children: [...old, ?child],
+                              ),
+                              transitionBuilder: (child, a) => SlideTransition(
+                                position: a.drive(
+                                  Tween(
+                                    begin: const Offset(0, -1),
+                                    end: Offset.zero,
+                                  ),
+                                ),
+                                child: child,
+                              ),
+                              child: _menu
+                                  ? _MenuPanel(current: _current, onPick: _open)
+                                  : null,
+                            ),
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget _bar(ColorScheme cs) => Material(
+    color: cs.surfaceContainer,
+    shape: Border(bottom: BorderSide(color: cs.outlineVariant)),
+    child: SafeArea(
+      bottom: false,
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
+            child: Row(
+              children: [
+                _BarItem(
+                  label: 'Menu',
+                  selected: _menu || converters.skip(_inBar).contains(_current),
+                  onTap: () {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    setState(() => _menu = !_menu);
+                  },
+                  child: Icon(
+                    _menu ? Icons.close_rounded : Icons.menu_rounded,
+                    size: 34,
+                  ),
+                ),
+                _BarItem(
+                  label: 'Home',
+                  selected: _current == null && !_menu,
+                  onTap: () => _show(() => _current = null),
+                  child: const Icon(Icons.home_rounded, size: 34),
+                ),
+                for (final k in converters.take(_inBar))
+                  _BarItem(
+                    label: k.shortTitle,
+                    selected: _current == k && !_menu,
+                    onTap: () => _open(k),
+                    child: KindIcon(k),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _BarItem extends StatelessWidget {
@@ -269,26 +301,25 @@ class _BarItem extends StatelessWidget {
   }
 }
 
-/// Slides up from the quick bar with everything that doesn't fit in it.
-class _MorePanel extends StatelessWidget {
-  const _MorePanel({required this.current, required this.onPick});
+/// Drops down from the quick bar and lists every converter.
+class _MenuPanel extends StatelessWidget {
+  const _MenuPanel({required this.current, required this.onPick});
   final Kind? current;
   final ValueChanged<Kind> onPick;
 
   @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Material(
-      color: cs.surfaceContainer,
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.surfaceContainer,
+    child: SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final (i, k) in converters.skip(_inBar).indexed) ...[
+          for (final (i, k) in converters.indexed) ...[
             if (i > 0) const Divider(),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 20,
-                vertical: 8,
+                vertical: 6,
               ),
               leading: KindIcon(k, size: 44),
               title: Text(
@@ -304,43 +335,6 @@ class _MorePanel extends StatelessWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-/// The dropdown in the top left corner, listing every converter.
-class ConverterMenu extends StatelessWidget {
-  const ConverterMenu({super.key});
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<Kind>(
-    tooltip: 'All converters',
-    icon: const Icon(Icons.menu_rounded),
-    position: PopupMenuPosition.under,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-    color: Theme.of(context).colorScheme.surfaceContainer,
-    onSelected: ShellScope.of(context).open,
-    itemBuilder: (_) => [
-      for (final k in converters)
-        PopupMenuItem(
-          value: k,
-          height: 60,
-          child: Row(
-            children: [
-              KindIcon(k, size: 44),
-              const SizedBox(width: 14),
-              Flexible(
-                child: Text(
-                  k.title,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-    ],
+    ),
   );
 }

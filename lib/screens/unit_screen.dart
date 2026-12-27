@@ -67,7 +67,7 @@ class _UnitScreenState extends State<UnitScreen> {
       },
     );
 
-    return ToolPage(
+    return PageBody(
       title: kind.title,
       outfit: kind.outfit,
       beside: kind == Kind.volume

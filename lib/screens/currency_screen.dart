@@ -52,7 +52,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     );
 
     final others = app.pinned.where((c) => c != from && c != to).toList();
-    return ToolPage(
+    return PageBody(
       title: 'Currency',
       outfit: Outfit.travel,
       asleep: app.offline,

@@ -6,7 +6,6 @@ import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
-import 'shell.dart';
 
 class BakingScreen extends StatelessWidget {
   const BakingScreen({super.key, this.preset});
@@ -16,25 +15,25 @@ class BakingScreen extends StatelessWidget {
   Widget build(BuildContext context) => DefaultTabController(
     length: 3,
     initialIndex: preset?.kind == Kind.oven ? 1 : 0,
-    child: Scaffold(
-      appBar: AppBar(
-        leading: const ConverterMenu(),
-        title: const Text('Baking'),
-        bottom: const TabBar(
+    child: Column(
+      children: [
+        const TabBar(
           tabs: [
             Tab(text: 'Ingredients'),
             Tab(text: 'Oven'),
             Tab(text: 'Scale recipe'),
           ],
         ),
-      ),
-      body: TabBarView(
-        children: [
-          _Ingredients(preset?.kind == Kind.baking ? preset : null),
-          _Oven(preset?.kind == Kind.oven ? preset : null),
-          const _Scale(),
-        ],
-      ),
+        Expanded(
+          child: TabBarView(
+            children: [
+              _Ingredients(preset?.kind == Kind.baking ? preset : null),
+              _Oven(preset?.kind == Kind.oven ? preset : null),
+              const _Scale(),
+            ],
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -102,6 +101,7 @@ class _IngredientsState extends State<_Ingredients>
           );
 
     return PageBody(
+      title: 'Baking',
       outfit: Outfit.chef,
       beside: ChoiceRow(
         options: [for (final s in MeasureSystem.values) (s, s.label)],
@@ -204,6 +204,7 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
     final gas = c == null ? null : nearestGasMark(c);
     final other = v == null ? null : (_isF ? fToC(v) : cToF(v));
     return PageBody(
+      title: 'Baking',
       outfit: Outfit.chef,
       children: [
         ConvertCards(
@@ -310,6 +311,7 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
     final app = AppScope.of(context);
     final lines = app.recipe;
     return PageBody(
+      title: 'Baking',
       outfit: Outfit.chef,
       beside: ChoiceRow(
         options: const [
