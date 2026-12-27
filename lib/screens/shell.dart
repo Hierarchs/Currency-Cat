@@ -10,12 +10,14 @@ import '../widgets/calculator.dart';
 import '../widgets/cat.dart';
 import '../widgets/common.dart';
 import '../widgets/motion.dart';
+import '../widgets/photo.dart';
 import '../widgets/tool.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
 import 'folders_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
+import 'photo_translate_screen.dart';
 import 'split_screen.dart';
 import 'translate_screen.dart';
 import 'unit_screen.dart';
@@ -76,6 +78,8 @@ class _ShellState extends State<Shell> {
   /// The folder being looked at, or null for the list of folders.
   final _folder = ValueNotifier<int?>(null);
 
+  final _split = GlobalKey<SplitScreenState>();
+
   late final StreamSubscription<Conversion> _taps;
 
   @override
@@ -86,6 +90,27 @@ class _ShellState extends State<Shell> {
         _openConversion(c);
       }
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _findLostPhoto());
+  }
+
+  /// Phones low on memory close the app while the camera is open. This picks
+  /// up where it was.
+  Future<void> _findLostPhoto() async {
+    final app = AppScope.read(context);
+    final use = PhotoUse.values.asNameMap()[app.photoUse];
+    if (use == null) return;
+    app.photoUse = null;
+    final path = await app.photos.lost();
+    if (path == null || !mounted) return;
+    switch (use) {
+      case PhotoUse.translate:
+        _open(Tool.translate);
+        await PhotoTranslateScreen.open(context, path);
+      case PhotoUse.receipt:
+        _open(Tool.split);
+        await WidgetsBinding.instance.endOfFrame;
+        await _split.currentState?.scanned(path);
+    }
   }
 
   @override
@@ -150,7 +175,7 @@ class _ShellState extends State<Shell> {
           Tool.distance => UnitScreen(Kind.distance, preset: preset),
           Tool.volume => UnitScreen(Kind.volume, preset: preset),
           Tool.translate => const TranslateScreen(),
-          Tool.split => const SplitScreen(),
+          Tool.split => SplitScreen(key: _split),
           Tool.folders => FoldersScreen(openId: _folder),
         },
       );

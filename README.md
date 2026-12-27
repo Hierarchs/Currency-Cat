@@ -11,9 +11,11 @@ everything and a calculator, whose answer can go straight into the open screen.
 Bill splits can be filed in folders, counting one person's share or all of it.
 On Android there's a home screen widget with number keys, which converts without
 opening the app. A translator covers English, Spanish, Chinese, French, German,
-Korean and Japanese, and works offline once a language is downloaded.
+Korean and Japanese, and works offline once a language is downloaded. It also
+translates photos of signs and menus, writing the translation over the words.
+The bill splitter can read a photo of a receipt, and split it by who had what.
 
-**Planned:** receipt scanning, friend groups, iPhone widget, final mascot art.
+**Planned:** backup and restore, friend groups, iPhone widget, final mascot art.
 
 ## Run it
 
@@ -58,6 +60,23 @@ Korean and Japanese, and works offline once a language is downloaded.
 - The words stay on the phone, but ML Kit sends Google
   [technical details](https://developers.google.com/ml-kit/android-data-disclosure).
   The store's data safety form has to say so.
+
+## Reading photos
+
+- Google's [text recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2)
+  runs on the phone. Its models come with the app, so it always works offline.
+  They add about 14 MB on Android.
+- The phone's own camera and picture apps do the picking, so the app needs no
+  camera or storage permission. If Android closes the app while the camera is
+  open, `Shell` picks the photo up again.
+- `lib/logic/photo_text.dart` splits a photo into sentences to translate.
+- `lib/logic/receipt.dart` works out rows, items, tax, tip and total, mostly by
+  finding the numbers that add up. The user checks them before they're used.
+- Both are tested with what Google's reader found in made-up pictures. See
+  `test/photos`.
+- On iPhone the reader only knows Latin letters so far, and
+  `LatinOCRResources.bundle` still has to be added to the Xcode project, as the
+  [plugin](https://pub.dev/packages/google_mlkit_text_recognition) explains.
 
 ## Layout
 

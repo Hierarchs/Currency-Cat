@@ -8,17 +8,25 @@ import '../logic/folder.dart';
 import '../logic/rates.dart';
 import '../logic/split.dart';
 import 'currencies.dart';
+import 'photos.dart';
 import 'rates_store.dart';
 import 'translator.dart';
 
 /// Everything the screens share: current rates and the user's saved choices.
 class AppState extends ChangeNotifier {
-  AppState(this.prefs, this.store, this.rates, {TranslationEngine? engine})
-    : translator = Translator(engine ?? GoogleEngine());
+  AppState(
+    this.prefs,
+    this.store,
+    this.rates, {
+    TranslationEngine? engine,
+    PhotoEngine? photos,
+  }) : translator = Translator(engine ?? GoogleEngine()),
+       photos = photos ?? PhoneEngine();
 
   final SharedPreferences prefs;
   final RatesStore store;
   final Translator translator;
+  final PhotoEngine photos;
   Rates rates;
   bool updating = false;
 
@@ -38,10 +46,11 @@ class AppState extends ChangeNotifier {
   static Future<AppState> create({
     RatesStore? store,
     TranslationEngine? engine,
+    PhotoEngine? photos,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     final s = store ?? RatesStore(prefs);
-    return AppState(prefs, s, await s.load(), engine: engine);
+    return AppState(prefs, s, await s.load(), engine: engine, photos: photos);
   }
 
   /// Called on launch and whenever the app comes back to the front.
@@ -90,6 +99,13 @@ class AppState extends ChangeNotifier {
     prefs.setString('choice_$key', value);
     notifyListeners();
   }
+
+  /// What the photo being taken is for. Outlives the app being closed while
+  /// the camera is open.
+  String? get photoUse => prefs.getString('photo_use');
+  set photoUse(String? use) => use == null
+      ? prefs.remove('photo_use')
+      : prefs.setString('photo_use', use);
 
   String currencyChoice(String key, String fallback) {
     final c = choice(key, fallback);

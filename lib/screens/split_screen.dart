@@ -11,17 +11,19 @@ import '../widgets/common.dart';
 import '../widgets/currency_picker.dart';
 import '../widgets/folder_sheet.dart';
 import '../widgets/motion.dart';
+import '../widgets/people_card.dart';
+import '../widgets/photo.dart';
 import '../widgets/share_arc.dart';
 import '../widgets/tool.dart';
+import 'receipt_screen.dart';
 
 /// Bills bigger than this are typos, and would overflow the cent sums.
 const _maxBill = 1e12;
-const _minPeople = 2, _maxPeople = 30;
 
 class SplitScreen extends StatefulWidget {
   const SplitScreen({super.key});
   @override
-  State<SplitScreen> createState() => _SplitScreenState();
+  State<SplitScreen> createState() => SplitScreenState();
 }
 
 class _PersonFields {
@@ -33,7 +35,7 @@ class _PersonFields {
   }
 }
 
-class _SplitScreenState extends State<SplitScreen>
+class SplitScreenState extends State<SplitScreen>
     with SingleTickerProviderStateMixin {
   late final _tabs = TabController(length: 2, vsync: this);
   final _bill = TextEditingController();
@@ -65,13 +67,11 @@ class _SplitScreenState extends State<SplitScreen>
   void _refresh([Object? _]) => setState(() {});
 
   void _setCount(int n) => setState(() {
-    _count = n.clamp(_minPeople, _maxPeople);
+    _count = n.clamp(minPeople, maxPeople);
     while (_people.length < _count) {
       _people.add(_PersonFields());
     }
   });
-
-  static String _defaultName(int i) => i == 0 ? 'You' : 'Person ${i + 1}';
 
   static double _read(TextEditingController c) => parseAmount(c.text) ?? 0;
 
@@ -80,7 +80,9 @@ class _SplitScreenState extends State<SplitScreen>
     final people = [
       for (final (i, p) in _people.take(_count).indexed)
         SplitPerson(
-          p.name.text.trim().isEmpty ? _defaultName(i) : p.name.text.trim(),
+          p.name.text.trim().isEmpty
+              ? defaultPersonName(i)
+              : p.name.text.trim(),
           _mode == SplitMode.equal ? 0 : _read(p.value).clamp(0, _maxBill),
         ),
     ];
@@ -119,22 +121,43 @@ class _SplitScreenState extends State<SplitScreen>
     _tabs.animateTo(1);
   }
 
-  void _edit(AppState app, BillSplit s) {
+  /// Puts a whole bill on screen.
+  void _fill(AppState app, BillSplit s) {
     String text(double v) => v == 0 ? '' : plainNumber(v);
     app.choose('split_currency', s.currency);
     _setCount(s.people.length);
     setState(() {
-      _editing = s;
       _mode = s.mode;
       _bill.text = text(s.bill);
       _tax.text = text(s.taxPercent);
       _tip.text = text(s.tipPercent);
       _title.text = s.title;
       for (final (i, p) in s.people.indexed) {
-        _people[i].name.text = p.name == _defaultName(i) ? '' : p.name;
+        _people[i].name.text = p.name == defaultPersonName(i) ? '' : p.name;
         _people[i].value.text = text(p.value);
       }
     });
+  }
+
+  void _edit(AppState app, BillSplit s) {
+    _fill(app, s);
+    _editing = s;
+    _tabs.animateTo(0);
+  }
+
+  Future<void> _scan(BuildContext context) async {
+    final path = await choosePhoto(context, PhotoUse.receipt);
+    if (path == null || !context.mounted) return;
+    await scanned(path);
+  }
+
+  /// Reads the receipt in a photo, and fills in the bill from it.
+  Future<void> scanned(String path) async {
+    final app = AppScope.read(context);
+    final names = _current('USD').people.map((p) => p.name).toList();
+    final bill = await ReceiptScreen.open(context, path, names);
+    if (bill == null || !mounted) return;
+    _fill(app, bill);
     _tabs.animateTo(0);
   }
 
@@ -190,13 +213,29 @@ class _SplitScreenState extends State<SplitScreen>
                 label: 'Bill',
                 onChanged: _refresh,
               ),
-              PickButton(
-                label:
-                    '${currencyFlag(currency)}  $currency · ${currencyNames[currency]}',
-                onTap: () async {
-                  final c = await pickCurrency(context, currency);
-                  if (c != null) app.choose('split_currency', c);
-                },
+              Row(
+                children: [
+                  Flexible(
+                    child: PickButton(
+                      label:
+                          '${currencyFlag(currency)}  $currency · '
+                          '${currencyNames[currency]}',
+                      onTap: () async {
+                        final c = await pickCurrency(context, currency);
+                        if (c != null) app.choose('split_currency', c);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: RoundButton(
+                      tooltip: 'Scan a receipt',
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      onPressed: () => _scan(context),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -204,41 +243,7 @@ class _SplitScreenState extends State<SplitScreen>
         const SizedBox(height: 8),
         _Result(split, shares),
         const SizedBox(height: 8),
-        Panel(
-          padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
-          child: Row(
-            children: [
-              const Expanded(child: Text('People', style: cardTitleStyle)),
-              RoundButton(
-                tooltip: 'Remove a person',
-                onPressed: _count > _minPeople
-                    ? () => _setCount(_count - 1)
-                    : null,
-                icon: const Icon(Icons.remove_rounded),
-              ),
-              SizedBox(
-                width: 52,
-                child: Center(
-                  child: RollingText(
-                    '$_count',
-                    semanticsLabel: '$_count people',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 24,
-                    ),
-                  ),
-                ),
-              ),
-              RoundButton(
-                tooltip: 'Add a person',
-                onPressed: _count < _maxPeople
-                    ? () => _setCount(_count + 1)
-                    : null,
-                icon: const Icon(Icons.add_rounded),
-              ),
-            ],
-          ),
-        ),
+        PeopleCard(count: _count, onChanged: _setCount),
         const SectionTitle('Tip and tax'),
         ChoiceRow<double>(
           options: const [(0, 'No tip'), (10, '10%'), (15, '15%'), (20, '20%')],
@@ -299,7 +304,7 @@ class _SplitScreenState extends State<SplitScreen>
                           ],
                           decoration: InputDecoration(
                             labelText: 'Name',
-                            hintText: _defaultName(i),
+                            hintText: defaultPersonName(i),
                             floatingLabelBehavior: FloatingLabelBehavior.always,
                           ),
                         ),

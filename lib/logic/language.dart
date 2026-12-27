@@ -1,5 +1,8 @@
 import 'dart:ui';
 
+/// Kinds of writing the photo reader can be asked for. Each also reads Latin.
+enum Script { latin, chinese, japanese, korean }
+
 /// The languages the translator knows, in the order they're listed.
 enum Language {
   english('en', 'English', 'English', 0),
@@ -24,6 +27,13 @@ enum Language {
   Locale get locale => this == chinese
       ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans')
       : Locale(code);
+
+  Script get script => switch (this) {
+    chinese => Script.chinese,
+    japanese => Script.japanese,
+    korean => Script.korean,
+    _ => Script.latin,
+  };
 
   static Language fromCode(String code) =>
       values.firstWhere((l) => l.code == code, orElse: () => english);

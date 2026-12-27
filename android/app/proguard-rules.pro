@@ -3,3 +3,6 @@
 -keep class * implements com.google.firebase.components.ComponentRegistrar {
     void <init>();
 }
+
+# The photo plugin can also read Devanagari, which the app leaves out.
+-dontwarn com.google.mlkit.vision.text.devanagari.**

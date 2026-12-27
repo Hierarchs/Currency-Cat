@@ -8,7 +8,10 @@ import '../data/translator.dart';
 import '../logic/language.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/languages.dart';
+import '../widgets/photo.dart';
 import '../widgets/tool.dart';
+import 'photo_translate_screen.dart';
 
 /// Translates as you type, on the phone itself.
 class TranslateScreen extends StatefulWidget {
@@ -51,12 +54,7 @@ class _TranslateScreenState extends State<TranslateScreen> {
   Language get _from => Language.fromCode(_app.choice('translate_from', 'en'));
   Language get _to => Language.fromCode(_app.choice('translate_to', 'es'));
 
-  /// What has to be on the phone before this pair can be translated. Google
-  /// goes through English to get from one language to another.
-  List<Language> get _needed => [
-    for (final l in {_from, _to, Language.english})
-      if (_translator.pack(l) != Pack.ready) l,
-  ];
+  List<Language> get _needed => _translator.needed(_from, _to);
 
   void _packsChanged() {
     setState(() {});
@@ -105,10 +103,14 @@ class _TranslateScreenState extends State<TranslateScreen> {
   }
 
   Future<void> _pick(Language current, void Function(Language) onPick) async {
-    final l = await pickFromList(context, 'Language', [
-      for (final l in Language.values) (l, l.label),
-    ], current);
+    final l = await pickLanguage(context, current);
     if (l != null && l != current) onPick(l);
+  }
+
+  Future<void> _photo(BuildContext context) async {
+    final path = await choosePhoto(context, PhotoUse.translate);
+    if (path == null || !context.mounted) return;
+    await PhotoTranslateScreen.open(context, path);
   }
 
   Future<void> _copy() async {
@@ -177,6 +179,15 @@ class _TranslateScreenState extends State<TranslateScreen> {
                       ),
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: RoundButton(
+                      tooltip: 'Translate a photo with Google',
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      onPressed: () => _photo(context),
+                    ),
+                  ),
                   if (!empty) ...[
                     const SizedBox(width: 8),
                     Padding(
@@ -204,7 +215,7 @@ class _TranslateScreenState extends State<TranslateScreen> {
                 alignment: Alignment.topLeft,
                 child: needed.isEmpty
                     ? _answer(to)
-                    : _GetLanguages(_translator, needed),
+                    : GetLanguages(_translator, needed),
               ),
               PickButton(
                 label: to.label,
@@ -252,81 +263,11 @@ class _TranslateScreenState extends State<TranslateScreen> {
               : Text(_result, style: _style(_result, to)),
         ),
         const SizedBox(height: 10),
-        // Google's own artwork, required beside its translations.
-        Image.asset(
-          'assets/google/translate.png',
-          height: 16,
-          semanticLabel: 'Powered by Google Translate',
-        ),
+        const GoogleBadge(),
         const SizedBox(height: 8),
       ],
     ),
   );
-}
-
-String _names(List<Language> l) => switch (l) {
-  [final one] => one.label,
-  [final a, final b] => '${a.label} and ${b.label}',
-  _ =>
-    '${l.take(l.length - 1).map((l) => l.label).join(', ')} and '
-        '${l.last.label}',
-};
-
-/// Stands in for the answer until the languages it needs are on the phone.
-class _GetLanguages extends StatelessWidget {
-  const _GetLanguages(this.translator, this.languages);
-  final Translator translator;
-  final List<Language> languages;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    List<Language> which(Pack p) =>
-        languages.where((l) => translator.pack(l) == p).toList();
-    if (which(Pack.checking).isNotEmpty) {
-      return const SizedBox(height: 72, width: double.infinity);
-    }
-    final failed = which(Pack.failed);
-    final toGet = [...failed, ...which(Pack.missing)];
-    final busy = toGet.isEmpty;
-    final total = languages.fold(0, (sum, l) => sum + l.megabytes);
-    final size = 'about $total MB';
-    final (title, detail) = switch (languages) {
-      _ when busy => (
-        'Downloading ${_names(languages)}',
-        "It's $size. If you're offline, it waits until you're connected.",
-      ),
-      _ when failed.isNotEmpty => (
-        "Couldn't download ${_names(failed)}",
-        'Check your internet connection, then try again.',
-      ),
-      _ => (
-        'Download ${_names(languages)}',
-        "It's $size, once. After that you can translate offline.",
-      ),
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: cardTitleStyle),
-        const SizedBox(height: 4),
-        Text(detail, style: TextStyle(height: 1.4, color: cs.onSurfaceVariant)),
-        const SizedBox(height: 14),
-        if (busy)
-          const ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(4)),
-            child: LinearProgressIndicator(minHeight: 6, color: peach),
-          )
-        else
-          FilledButton.icon(
-            onPressed: () => toGet.forEach(translator.download),
-            icon: const Icon(Icons.download_rounded),
-            label: Text(failed.isEmpty ? 'Download' : 'Try again'),
-          ),
-        const SizedBox(height: 10),
-      ],
-    );
-  }
 }
 
 /// One language, with a button to download or delete it.

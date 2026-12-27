@@ -68,6 +68,13 @@ class Translator extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// What still has to be downloaded for this pair. Google goes through
+  /// English to get from one language to another.
+  List<Language> needed(Language from, Language to) => [
+    for (final l in {from, to, Language.english})
+      if (pack(l) != Pack.ready) l,
+  ];
+
   /// Looks at what's on the phone. Downloads in progress carry on.
   Future<void> check() => Future.wait([
     for (final l in Language.values)
