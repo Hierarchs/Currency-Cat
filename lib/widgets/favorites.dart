@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
 import 'cat.dart';
-import 'kind_style.dart';
+import 'tool.dart';
 
 /// Saves or removes a conversion. Removing can be undone.
 class FavoriteButton extends StatelessWidget {
@@ -65,7 +65,7 @@ class FavoriteCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: conversion.kind.color,
+        color: conversion.kind.tool.color,
         borderRadius: BorderRadius.circular(20),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -107,7 +107,7 @@ class FavoriteCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Cat(conversion.kind.outfit, size: 76),
+                  Cat(conversion.kind.tool.outfit, size: 76),
                   const SizedBox(width: 48),
                 ],
               ),

@@ -45,6 +45,8 @@ Future<AppState> launch(
 Future<void> open(WidgetTester t, String name) async {
   await t.tap(find.text('Menu'));
   await t.pumpAndSettle();
+  await t.ensureVisible(find.widgetWithText(ListTile, name));
+  await t.pumpAndSettle();
   await t.tap(find.widgetWithText(ListTile, name));
   await t.pumpAndSettle();
 }
@@ -179,6 +181,130 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('42'), findsOneWidget);
   });
+
+  /// Works down the page from the top until [f] exists, then centers it.
+  Future<void> scrollTo(WidgetTester t, Finder f) async {
+    bool found() {
+      try {
+        return f.evaluate().isNotEmpty;
+      } on StateError {
+        return false; // .first and .last throw when there is nothing yet.
+      }
+    }
+
+    final page = t
+        .state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(ListView).hitTestable(),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        )
+        .position;
+    for (var y = 0.0; !found() && y < 3000; y += 150) {
+      page.jumpTo(y.clamp(0, page.maxScrollExtent));
+      await t.pump();
+    }
+    await Scrollable.ensureVisible(t.element(f), alignment: .5);
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('split a bill, save it, edit it, delete it, undo', (t) async {
+    final app = await launch(t);
+    await open(t, 'Bill split');
+    await t.enterText(find.widgetWithText(TextField, 'Bill'), '100');
+    await t.tap(find.byTooltip('Add a person'));
+    await t.pump();
+    expect(find.text('Each pays about'), findsOneWidget);
+    expect(find.text('33.33 USD'), findsOneWidget);
+
+    await scrollTo(t, find.text('20%'));
+    await t.tap(find.text('20%'));
+    await t.pump();
+    await scrollTo(t, find.widgetWithText(TextField, 'Name').at(1));
+    await t.enterText(find.widgetWithText(TextField, 'Name').at(1), 'Alex');
+    await scrollTo(t, find.text('Save split'));
+    await t.enterText(
+      find.widgetWithText(TextField, 'What was it for?'),
+      'Dinner',
+    );
+    await t.pump();
+    await scrollTo(t, find.text('Save split'));
+    await t.tap(find.text('Save split'));
+    await t.pumpAndSettle();
+
+    expect(find.text('Dinner'), findsOneWidget);
+    expect(find.text('120.00 USD'), findsOneWidget);
+    expect(find.text('Alex'), findsOneWidget);
+    expect(find.text('40.00 USD'), findsNWidgets(3));
+    final first = app.splits.single;
+
+    await t.tap(find.byTooltip('Options for Dinner'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Edit'));
+    await t.pumpAndSettle();
+    expect(find.text('Edit split'), findsOneWidget);
+    await t.enterText(find.widgetWithText(TextField, 'Bill'), '200');
+    await t.pump();
+    await scrollTo(t, find.text('Save changes'));
+    await t.tap(find.text('Save changes'));
+    await t.pumpAndSettle();
+    expect(app.splits.single.id, first.id);
+    expect(app.splits.single.date, first.date);
+    expect(app.splits.single.total, 240);
+
+    await t.tap(find.byTooltip('Options for Dinner'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Delete'));
+    await t.pumpAndSettle();
+    expect(app.splits, isEmpty);
+    await t.tap(find.text('Undo'));
+    await t.pumpAndSettle();
+    expect(app.splits, hasLength(1));
+  });
+
+  testWidgets("can't save until every bit of the bill is assigned", (t) async {
+    final app = await launch(t);
+    await open(t, 'Bill split');
+    await t.enterText(find.widgetWithText(TextField, 'Bill'), '50');
+    await scrollTo(t, find.text('By amount'));
+    await t.tap(find.text('By amount'));
+    await t.pumpAndSettle();
+    await scrollTo(t, find.widgetWithText(TextField, 'Had').first);
+    await t.enterText(find.widgetWithText(TextField, 'Had').first, '20');
+    await t.pump();
+    await scrollTo(t, find.text('Save split'));
+    await t.tap(find.text('Save split'));
+    await t.pumpAndSettle();
+    expect(app.splits, isEmpty);
+
+    await t.enterText(find.widgetWithText(TextField, 'Had').last, '30');
+    await t.pump();
+    await scrollTo(t, find.text('Save split'));
+    await t.tap(find.text('Save split'));
+    await t.pumpAndSettle();
+    expect(app.splits.single.shares, [20, 30]);
+  });
+
+  for (final scale in [1.0, 1.6]) {
+    testWidgets('bill split fits a small phone at ${scale}x text', (t) async {
+      await launch(t, textScale: scale);
+      await open(t, 'Bill split');
+      await t.enterText(find.widgetWithText(TextField, 'Bill'), '123456789.99');
+      await t.pump();
+      for (final mode in ['By amount', 'By percent', 'Equally']) {
+        await scrollTo(t, find.text(mode));
+        await t.tap(find.text(mode));
+        await t.pumpAndSettle();
+        await scrollTo(t, find.text('Save split'));
+      }
+      await t.tap(find.text('Save split'));
+      await t.pumpAndSettle();
+      expect(find.text('Saved splits'), findsOneWidget);
+      expect(t.takeException(), null);
+    });
+  }
 
   for (final scale in [1.0, 1.6]) {
     testWidgets('home fits a small phone at ${scale}x text', (t) async {

@@ -25,8 +25,7 @@ class HomeScreen extends StatelessWidget {
     final favorites = app.favorites
         .where((f) => f.usableWith(app.rates))
         .toList();
-    Widget card(Conversion c) =>
-        FavoriteCard(c, onOpen: () => shell.open(c.kind, c));
+    Widget card(Conversion c) => FavoriteCard(c, onOpen: () => shell.open(c));
 
     return SafeArea(
       child: Center(

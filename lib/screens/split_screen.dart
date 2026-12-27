@@ -1,0 +1,545 @@
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/app_state.dart';
+import '../data/currencies.dart';
+import '../logic/numbers.dart';
+import '../logic/split.dart';
+import '../widgets/cat.dart';
+import '../widgets/common.dart';
+import '../widgets/currency_picker.dart';
+
+/// Bills bigger than this are typos, and would overflow the cent sums.
+const _maxBill = 1e12;
+const _minPeople = 2, _maxPeople = 30;
+
+class SplitScreen extends StatefulWidget {
+  const SplitScreen({super.key});
+  @override
+  State<SplitScreen> createState() => _SplitScreenState();
+}
+
+class _PersonFields {
+  final name = TextEditingController();
+  final value = TextEditingController();
+  void dispose() {
+    name.dispose();
+    value.dispose();
+  }
+}
+
+class _SplitScreenState extends State<SplitScreen>
+    with SingleTickerProviderStateMixin {
+  late final _tabs = TabController(length: 2, vsync: this);
+  final _bill = TextEditingController();
+  final _tip = TextEditingController();
+  final _tax = TextEditingController();
+  final _title = TextEditingController();
+
+  /// Can hold more than [_count] people, so names come back if someone is
+  /// removed by accident.
+  final _people = [_PersonFields(), _PersonFields()];
+  int _count = 2;
+  SplitMode _mode = SplitMode.equal;
+
+  /// The saved split being changed, if any.
+  BillSplit? _editing;
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    for (final c in [_bill, _tip, _tax, _title]) {
+      c.dispose();
+    }
+    for (final p in _people) {
+      p.dispose();
+    }
+    super.dispose();
+  }
+
+  void _refresh([Object? _]) => setState(() {});
+
+  void _setCount(int n) => setState(() {
+    _count = n.clamp(_minPeople, _maxPeople);
+    while (_people.length < _count) {
+      _people.add(_PersonFields());
+    }
+  });
+
+  static String _defaultName(int i) => i == 0 ? 'You' : 'Person ${i + 1}';
+
+  static double _read(TextEditingController c) => parseAmount(c.text) ?? 0;
+
+  /// What's on screen right now, complete or not.
+  BillSplit _current(String currency) {
+    final people = [
+      for (final (i, p) in _people.take(_count).indexed)
+        SplitPerson(
+          p.name.text.trim().isEmpty ? _defaultName(i) : p.name.text.trim(),
+          _mode == SplitMode.equal ? 0 : _read(p.value).clamp(0, _maxBill),
+        ),
+    ];
+    // With no bill typed in, add up what everyone had.
+    final bill = _mode == SplitMode.amounts && _bill.text.trim().isEmpty
+        ? people.fold(0.0, (sum, p) => sum + p.value)
+        : _read(_bill);
+    final title = _title.text.trim();
+    return BillSplit(
+      id: _editing?.id ?? DateTime.now().microsecondsSinceEpoch,
+      title: title.isEmpty ? 'Bill' : title,
+      date: _editing?.date ?? DateTime.now(),
+      currency: currency,
+      bill: bill > _maxBill ? 0 : bill,
+      taxPercent: _read(_tax).clamp(0, 1000),
+      tipPercent: _read(_tip).clamp(0, 1000),
+      mode: _mode,
+      people: people,
+    );
+  }
+
+  /// Gets ready for the next bill, keeping the people and tip.
+  void _clear() => setState(() {
+    _editing = null;
+    _bill.clear();
+    _title.clear();
+    for (final p in _people) {
+      p.value.clear();
+    }
+  });
+
+  void _save(AppState app, BillSplit split) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final splits = app.splits;
+    final at = splits.indexWhere((s) => s.id == split.id);
+    app.splits = at < 0 ? [split, ...splits] : (splits..[at] = split);
+    _clear();
+    _tabs.animateTo(1);
+  }
+
+  void _edit(AppState app, BillSplit s) {
+    String text(double v) => v == 0 ? '' : plainNumber(v);
+    app.choose('split_currency', s.currency);
+    _setCount(s.people.length);
+    setState(() {
+      _editing = s;
+      _mode = s.mode;
+      _bill.text = text(s.bill);
+      _tax.text = text(s.taxPercent);
+      _tip.text = text(s.tipPercent);
+      _title.text = s.title;
+      for (final (i, p) in s.people.indexed) {
+        _people[i].name.text = p.name == _defaultName(i) ? '' : p.name;
+        _people[i].value.text = text(p.value);
+      }
+    });
+    _tabs.animateTo(0);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      TabBar(
+        controller: _tabs,
+        tabs: const [
+          Tab(text: 'New split'),
+          Tab(text: 'Saved'),
+        ],
+      ),
+      Expanded(
+        child: TabBarView(
+          controller: _tabs,
+          children: [
+            _form(context),
+            _Saved(onEdit: _edit),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  Widget _form(BuildContext context) {
+    final app = AppScope.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final currency = app.currencyChoice(
+      'split_currency',
+      app.currencyChoice('from', 'USD'),
+    );
+    final split = _current(currency);
+    final shares = split.shares;
+    final tip = _read(_tip);
+
+    return PageBody(
+      title: _editing == null ? 'Bill split' : 'Edit split',
+      outfit: Outfit.waiter,
+      beside: _editing == null
+          ? null
+          : TextButton(
+              onPressed: _clear,
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              child: const Text('Cancel editing'),
+            ),
+      children: [
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AmountField(
+                controller: _bill,
+                label: 'Bill',
+                onChanged: _refresh,
+              ),
+              PickButton(
+                label:
+                    '${currencyFlag(currency)}  $currency · ${currencyNames[currency]}',
+                onTap: () async {
+                  final c = await pickCurrency(context, currency);
+                  if (c != null) app.choose('split_currency', c);
+                },
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'People',
+                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
+              ),
+            ),
+            IconButton.filledTonal(
+              tooltip: 'Remove a person',
+              onPressed: _count > _minPeople
+                  ? () => _setCount(_count - 1)
+                  : null,
+              icon: const Icon(Icons.remove_rounded),
+            ),
+            SizedBox(
+              width: 56,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '$_count',
+                  semanticsLabel: '$_count people',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 24,
+                  ),
+                ),
+              ),
+            ),
+            IconButton.filledTonal(
+              tooltip: 'Add a person',
+              onPressed: _count < _maxPeople
+                  ? () => _setCount(_count + 1)
+                  : null,
+              icon: const Icon(Icons.add_rounded),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        _Result(split, shares),
+        const SectionTitle('Tip and tax'),
+        ChoiceRow<double>(
+          options: const [(0, 'No tip'), (10, '10%'), (15, '15%'), (20, '20%')],
+          selected: tip,
+          onChanged: (t) =>
+              setState(() => _tip.text = t == 0 ? '' : plainNumber(t)),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(child: _SmallField(_tip, 'Tip %', onChanged: _refresh)),
+            const SizedBox(width: 16),
+            Expanded(child: _SmallField(_tax, 'Tax %', onChanged: _refresh)),
+          ],
+        ),
+        const SectionTitle('Who pays what'),
+        ChoiceRow(
+          options: [for (final m in SplitMode.values) (m, m.label)],
+          selected: _mode,
+          onChanged: (m) => setState(() {
+            _mode = m;
+            // Amounts make no sense as percents, or the other way round.
+            for (final p in _people) {
+              p.value.clear();
+            }
+          }),
+        ),
+        if (_mode == SplitMode.amounts)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'Enter what each person had. Tip and tax are shared to match. '
+              'Leave the bill empty and it adds up for you.',
+              style: TextStyle(color: cs.onSurfaceVariant),
+            ),
+          ),
+        for (final (i, p) in _people.take(_count).indexed) ...[
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                flex: 4,
+                child: TextField(
+                  controller: p.name,
+                  onChanged: _refresh,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [LengthLimitingTextInputFormatter(40)],
+                  decoration: InputDecoration(
+                    labelText: 'Name',
+                    hintText: _defaultName(i),
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                  ),
+                ),
+              ),
+              if (_mode != SplitMode.equal) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 3,
+                  child: _SmallField(
+                    p.value,
+                    _mode == SplitMode.percent ? 'Percent' : 'Had',
+                    onChanged: _refresh,
+                  ),
+                ),
+              ],
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 3,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      formatCash(shares[i], currency),
+                      semanticsLabel:
+                          '${split.people[i].name} pays ${split.format(shares[i])}',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+        const SectionTitle('Save it'),
+        TextField(
+          controller: _title,
+          textCapitalization: TextCapitalization.sentences,
+          inputFormatters: [LengthLimitingTextInputFormatter(60)],
+          decoration: const InputDecoration(
+            labelText: 'What was it for?',
+            hintText: 'Dinner',
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton(
+          // Reads the fields again, since the title doesn't trigger a rebuild.
+          onPressed: split.isComplete
+              ? () => _save(app, _current(currency))
+              : null,
+          child: Text(_editing == null ? 'Save split' : 'Save changes'),
+        ),
+      ],
+    );
+  }
+}
+
+/// The answer, or what's still missing.
+class _Result extends StatelessWidget {
+  const _Result(this.split, this.shares);
+  final BillSplit split;
+  final List<double> shares;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final equal = split.mode == SplitMode.equal;
+    final uneven = shares.first != shares.last;
+    final left = split.unassigned;
+    final amount = split.mode == SplitMode.percent
+        ? '${formatNumber(left.abs())}%'
+        : split.format(left.abs());
+    return Panel(
+      strong: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            equal ? (uneven ? 'Each pays about' : 'Each pays') : 'Total',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          ResultText(split.format(equal ? shares.last : split.total)),
+          if (split.tax > 0 || split.tip > 0 || equal) ...[
+            const SizedBox(height: 4),
+            Text(
+              [
+                if (equal) 'Total ${split.format(split.total)}',
+                if (split.tip > 0)
+                  'tip ${formatCash(split.tip, split.currency)}',
+                if (split.tax > 0)
+                  'tax ${formatCash(split.tax, split.currency)}',
+              ].join(' · '),
+              style: const TextStyle(fontSize: 16),
+            ),
+          ],
+          if (equal && uneven)
+            const Text(
+              "It doesn't divide evenly, so the exact shares are below.",
+            ),
+          if (left != 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                left > 0 ? '$amount still to assign' : '$amount too much',
+                style: TextStyle(
+                  color: cs.error,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SmallField extends StatelessWidget {
+  const _SmallField(this.controller, this.label, {required this.onChanged});
+  final TextEditingController controller;
+  final String label;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => TextField(
+    controller: controller,
+    onChanged: onChanged,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    inputFormatters: amountFormatters,
+    decoration: InputDecoration(
+      labelText: label,
+      hintText: '0',
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+    ),
+  );
+}
+
+enum _Action { edit, copy, delete }
+
+/// Everything saved so far, newest first.
+class _Saved extends StatelessWidget {
+  const _Saved({required this.onEdit});
+  final void Function(AppState app, BillSplit split) onEdit;
+
+  void _do(BuildContext context, _Action action, BillSplit split) {
+    final app = AppScope.of(context);
+    void say(String text, [SnackBarAction? undo]) =>
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text(text), action: undo, persist: false),
+          );
+    switch (action) {
+      case _Action.edit:
+        onEdit(app, split);
+      case _Action.copy:
+        Clipboard.setData(ClipboardData(text: split.summary));
+        say('Copied. Paste it into a chat to share it.');
+      case _Action.delete:
+        final before = app.splits;
+        app.splits = before.where((s) => s.id != split.id).toList();
+        say(
+          'Deleted "${split.title}"',
+          SnackBarAction(label: 'Undo', onPressed: () => app.splits = before),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final splits = AppScope.of(context).splits;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return PageBody(
+      title: 'Saved splits',
+      outfit: Outfit.waiter,
+      children: [
+        if (splits.isEmpty)
+          const Panel(
+            child: Text(
+              'Nothing saved yet. Fill in a bill, then tap Save split to keep '
+              'it here.',
+              style: TextStyle(fontSize: 16),
+            ),
+          ),
+        for (final s in splits) ...[
+          Panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.title,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          Text(
+                            DateFormat('d MMM y').format(s.date),
+                            style: TextStyle(color: muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    PopupMenuButton<_Action>(
+                      tooltip: 'Options for ${s.title}',
+                      onSelected: (a) => _do(context, a, s),
+                      itemBuilder: (_) => const [
+                        PopupMenuItem(value: _Action.edit, child: Text('Edit')),
+                        PopupMenuItem(
+                          value: _Action.copy,
+                          child: Text('Copy to share'),
+                        ),
+                        PopupMenuItem(
+                          value: _Action.delete,
+                          child: Text('Delete'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                ValueRow(label: 'Total', value: s.format(s.total)),
+                const Divider(),
+                const SizedBox(height: 6),
+                for (final (i, share) in s.shares.indexed)
+                  ValueRow(
+                    label: s.people[i].name,
+                    value: s.format(share),
+                    dense: true,
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+      ],
+    );
+  }
+}

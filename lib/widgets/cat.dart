@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-enum Outfit { plain, travel, miner, chef, gym, runner, scientist }
+enum Outfit { plain, travel, miner, chef, gym, runner, scientist, waiter }
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
 /// on top, so final artwork can replace either without touching the screens.
@@ -145,6 +145,36 @@ class _CatPainter extends CustomPainter {
 
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.waiter:
+        // Shirt front, bow tie, and the bill in one paw.
+        c.drawPath(_poly([39, 72, 61, 72, 57, 96, 43, 96]), _f(Colors.white));
+        for (final y in [84.0, 90.0]) {
+          c.drawCircle(Offset(50, y), 1.3, _f(_ink));
+        }
+        c.drawPath(_poly([50, 76, 39, 70, 39, 82]), _f(_ink));
+        c.drawPath(_poly([50, 76, 61, 70, 61, 82]), _f(_ink));
+        c.drawCircle(const Offset(50, 76), 2.6, _f(const Color(0xFF6B4A38)));
+        c.drawPath(
+          _poly([
+            70, 72, 88, 70, 90, 92, 87, 90.5, 84, 93, //
+            81, 91.2, 78, 94, 75, 92, 72, 94.5,
+          ]),
+          _f(Colors.white),
+        );
+        c.drawPath(
+          _poly([
+            70, 72, 88, 70, 90, 92, 87, 90.5, 84, 93, //
+            81, 91.2, 78, 94, 75, 92, 72, 94.5,
+          ]),
+          _s(const Color(0xFFCFC3B6), 1.2),
+        );
+        for (final y in [76.0, 80.0, 84.0]) {
+          c.drawLine(
+            Offset(73.5, y + .4),
+            Offset(y == 84 ? 80 : 85.5, y - .8),
+            _s(const Color(0xFF9A8B7D), 1.5),
+          );
+        }
       case Outfit.plain:
         break;
       case Outfit.travel:
@@ -227,6 +257,24 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.waiter:
+        // A curled moustache, so the outfit still reads in small icons.
+        for (final m in [1.0, -1.0]) {
+          c.save();
+          c.translate(50, 0);
+          c.scale(m, 1);
+          c.drawPath(
+            Path()
+              ..moveTo(0, 57)
+              ..cubicTo(5, 54.5, 12, 58, 14, 61)
+              ..cubicTo(17, 62, 19.5, 59.5, 18.5, 56.5)
+              ..cubicTo(24, 60.5, 19, 67, 13, 65.5)
+              ..cubicTo(8, 65, 3, 62.5, 0, 60.5)
+              ..close(),
+            _f(_ink),
+          );
+          c.restore();
+        }
       case Outfit.plain:
         break;
       case Outfit.travel:

@@ -74,6 +74,26 @@ String formatMoney(double v, String code) {
   return NumberFormat(whole ? '#,##0' : '#,##0.00', 'en_US').format(v);
 }
 
+/// Decimal places people actually use when paying in a currency.
+int currencyDecimals(String code) => _noCents.contains(code)
+    ? 0
+    : const {'BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'}.contains(code)
+    ? 3
+    : 2;
+
+/// An amount you could hand over, always with the currency's full decimals.
+String formatCash(double v, String code) => NumberFormat.decimalPatternDigits(
+  locale: 'en_US',
+  decimalDigits: currencyDecimals(code),
+).format(v);
+
+/// A number as someone would type it, which [parseAmount] reads back exactly.
+String plainNumber(double v) {
+  if (v == v.roundToDouble() && v.abs() < 1e15) return v.toStringAsFixed(0);
+  final s = v.toString();
+  return s.contains('e') ? v.toStringAsFixed(12) : s;
+}
+
 /// Kitchen-friendly fraction ("1 ½") when [v] is close to one, else decimal.
 String formatKitchen(double v) {
   final fr = <double, String>{

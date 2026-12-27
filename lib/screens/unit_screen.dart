@@ -5,7 +5,7 @@ import '../logic/conversion.dart';
 import '../logic/numbers.dart';
 import '../logic/units.dart';
 import '../widgets/common.dart';
-import '../widgets/kind_style.dart';
+import '../widgets/tool.dart';
 
 /// Weight, distance and volume all work the same way.
 class UnitScreen extends StatefulWidget {
@@ -59,7 +59,7 @@ class _UnitScreenState extends State<UnitScreen> {
     Widget pick(String side, Unit unit, Unit other) => PickButton(
       label: unit.name,
       onTap: () async {
-        final u = await pickFromList(context, kind.title, [
+        final u = await pickFromList(context, kind.tool.title, [
           for (final u in units) (u, '${u.name} (${u.symbol})'),
         ], unit);
         if (u == null) return;
@@ -68,8 +68,8 @@ class _UnitScreenState extends State<UnitScreen> {
     );
 
     return PageBody(
-      title: kind.title,
-      outfit: kind.outfit,
+      title: kind.tool.title,
+      outfit: kind.tool.outfit,
       beside: kind == Kind.volume
           ? ChoiceRow(
               options: const [('us', 'US sizes'), ('uk', 'UK sizes')],

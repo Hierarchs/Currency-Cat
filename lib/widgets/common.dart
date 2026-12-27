@@ -99,6 +99,12 @@ const amountStyle = TextStyle(
   fontFeatures: [FontFeature.tabularFigures()],
 );
 
+/// Digits, separators and the fractions [parseAmount] understands.
+final amountFormatters = [
+  FilteringTextInputFormatter.allow(RegExp(r'[\d.,/ ¼½¾⅓⅔⅛⅜⅝⅞]')),
+  LengthLimitingTextInputFormatter(18),
+];
+
 class AmountField extends StatelessWidget {
   const AmountField({
     super.key,
@@ -116,10 +122,7 @@ class AmountField extends StatelessWidget {
     onChanged: onChanged,
     style: amountStyle,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    inputFormatters: [
-      FilteringTextInputFormatter.allow(RegExp(r'[\d.,/ ¼½¾⅓⅔⅛⅜⅝⅞]')),
-      LengthLimitingTextInputFormatter(18),
-    ],
+    inputFormatters: amountFormatters,
     decoration: InputDecoration(
       hintText: '0',
       semanticCounterText: '',
@@ -311,15 +314,17 @@ class ValueRow extends StatelessWidget {
     required this.label,
     required this.value,
     this.onTap,
+    this.dense = false,
   });
   final String label, value;
   final VoidCallback? onTap;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
     child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
+      padding: EdgeInsets.symmetric(vertical: dense ? 5 : 13),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

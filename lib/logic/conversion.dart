@@ -180,11 +180,7 @@ class Conversion {
       final back = parseAmount(s);
       if (back != null && (back - amount).abs() < 1e-9) return s;
     }
-    if (amount == amount.roundToDouble() && amount < 1e15) {
-      return amount.toStringAsFixed(0);
-    }
-    final s = amount.toString();
-    return s.contains('e') ? amount.toStringAsFixed(12) : s;
+    return plainNumber(amount);
   }
 
   @override

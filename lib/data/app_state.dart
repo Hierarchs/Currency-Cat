@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/conversion.dart';
 import '../logic/rates.dart';
+import '../logic/split.dart';
 import 'currencies.dart';
 import 'rates_store.dart';
 
@@ -85,6 +86,17 @@ class AppState extends ChangeNotifier {
 
   set favorites(List<Conversion> list) {
     prefs.setStringList('favorites', [for (final c in list) c.encode()]);
+    notifyListeners();
+  }
+
+  /// Saved bill splits, newest first.
+  List<BillSplit> get splits => [
+    for (final s in prefs.getStringList('splits') ?? const <String>[])
+      ?BillSplit.tryDecode(s),
+  ];
+
+  set splits(List<BillSplit> list) {
+    prefs.setStringList('splits', [for (final s in list) s.encode()]);
     notifyListeners();
   }
 

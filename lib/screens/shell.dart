@@ -3,32 +3,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
 import '../logic/conversion.dart';
-import '../widgets/kind_style.dart';
+import '../widgets/tool.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
+import 'split_screen.dart';
 import 'unit_screen.dart';
 
-/// Converters in menu order. The oven lives inside Baking.
-const converters = [
-  Kind.currency,
-  Kind.metals,
-  Kind.baking,
-  Kind.weight,
-  Kind.distance,
-  Kind.volume,
-];
-
-/// How many of those also get a shortcut in the quick bar.
+/// How many tools get a shortcut in the quick bar.
 const _inBar = 3;
 
 /// Lets any screen switch to another one.
 class ShellScope extends InheritedWidget {
   const ShellScope({super.key, required this.open, required super.child});
 
-  /// Opens a converter, filled in with [preset] if given.
-  final void Function(Kind kind, [Conversion? preset]) open;
+  /// Opens the right converter, filled in.
+  final ValueChanged<Conversion> open;
 
   static ShellScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShellScope>()!;
@@ -46,18 +37,20 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   /// Null is the home screen.
-  Kind? _current;
+  Tool? _current;
   bool _menu = false;
 
   /// Screens stay alive once visited, so typed amounts aren't lost.
-  final _visited = <Kind, Widget>{};
+  final _visited = <Tool, Widget>{};
   int _opened = 0;
 
-  void _open(Kind kind, [Conversion? preset]) {
-    final page = kind == Kind.oven ? Kind.baking : kind;
+  void _openConversion(Conversion c) => _open(c.kind.tool, c);
+
+  void _open(Tool tool, [Conversion? preset]) {
     if (preset != null) {
+      final kind = preset.kind;
       final app = AppScope.of(context);
-      switch (preset.kind) {
+      switch (kind) {
         case Kind.currency:
           app.choose('from', preset.from);
           app.choose('to', preset.to);
@@ -77,19 +70,22 @@ class _ShellState extends State<Shell> {
       }
     }
     _show(() {
-      if (preset != null || !_visited.containsKey(page)) {
+      if (preset != null || !_visited.containsKey(tool)) {
         // A new key makes the screen start fresh with the preset.
-        _visited[page] = KeyedSubtree(
+        _visited[tool] = KeyedSubtree(
           key: ValueKey(++_opened),
-          child: switch (page) {
-            Kind.currency => CurrencyScreen(preset: preset),
-            Kind.metals => MetalsScreen(preset: preset),
-            Kind.baking || Kind.oven => BakingScreen(preset: preset),
-            _ => UnitScreen(page, preset: preset),
+          child: switch (tool) {
+            Tool.currency => CurrencyScreen(preset: preset),
+            Tool.metals => MetalsScreen(preset: preset),
+            Tool.baking => BakingScreen(preset: preset),
+            Tool.weight => UnitScreen(Kind.weight, preset: preset),
+            Tool.distance => UnitScreen(Kind.distance, preset: preset),
+            Tool.volume => UnitScreen(Kind.volume, preset: preset),
+            Tool.split => const SplitScreen(),
           },
         );
       }
-      _current = page;
+      _current = tool;
     });
   }
 
@@ -117,7 +113,7 @@ class _ShellState extends State<Shell> {
         _menu ? setState(() => _menu = false) : _show(() => _current = null);
       },
       child: ShellScope(
-        open: _open,
+        open: _openConversion,
         child: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
             statusBarColor: Colors.transparent,
@@ -206,7 +202,8 @@ class _ShellState extends State<Shell> {
               children: [
                 _BarItem(
                   label: 'Menu',
-                  selected: _menu || converters.skip(_inBar).contains(_current),
+                  selected:
+                      _menu || Tool.values.skip(_inBar).contains(_current),
                   onTap: () {
                     FocusManager.instance.primaryFocus?.unfocus();
                     setState(() => _menu = !_menu);
@@ -222,12 +219,12 @@ class _ShellState extends State<Shell> {
                   onTap: () => _show(() => _current = null),
                   child: const Icon(Icons.home_rounded, size: 34),
                 ),
-                for (final k in converters.take(_inBar))
+                for (final k in Tool.values.take(_inBar))
                   _BarItem(
                     label: k.shortTitle,
                     selected: _current == k && !_menu,
                     onTap: () => _open(k),
-                    child: KindIcon(k),
+                    child: ToolIcon(k),
                   ),
               ],
             ),
@@ -301,11 +298,11 @@ class _BarItem extends StatelessWidget {
   }
 }
 
-/// Drops down from the quick bar and lists every converter.
+/// Drops down from the quick bar and lists every tool.
 class _MenuPanel extends StatelessWidget {
   const _MenuPanel({required this.current, required this.onPick});
-  final Kind? current;
-  final ValueChanged<Kind> onPick;
+  final Tool? current;
+  final ValueChanged<Tool> onPick;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -314,14 +311,14 @@ class _MenuPanel extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final (i, k) in converters.indexed) ...[
+          for (final (i, k) in Tool.values.indexed) ...[
             if (i > 0) const Divider(),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 20,
                 vertical: 6,
               ),
-              leading: KindIcon(k, size: 44),
+              leading: ToolIcon(k, size: 44),
               title: Text(
                 k.title,
                 style: const TextStyle(
