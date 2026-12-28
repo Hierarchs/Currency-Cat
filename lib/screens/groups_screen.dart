@@ -544,34 +544,40 @@ class _GroupPageState extends State<_GroupPage> {
   Widget _debt(Debt d) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
     // The button goes underneath when the text is large.
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              d.from.id == _group.me
-                  ? 'You pay ${d.to.name}'
-                  : '${d.from.name} pays '
-                        '${d.to.id == _group.me ? 'you' : d.to.name}',
-              style: TextStyle(
-                fontSize: 16,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                d.from.id == _group.me
+                    ? 'You pay ${d.to.name}'
+                    : '${d.from.name} pays '
+                          '${d.to.id == _group.me ? 'you' : d.to.name}',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            Text(
-              _group.money(d.cents),
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-        TextButton(
-          onPressed: () => _settle(d),
-          child: const Text('Mark as paid'),
-        ),
-      ],
+              Text(
+                _group.money(d.cents),
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          TextButton(
+            onPressed: () => _settle(d),
+            child: const Text('Mark as paid'),
+          ),
+        ],
+      ),
     ),
   );
 }

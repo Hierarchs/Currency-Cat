@@ -788,33 +788,32 @@ class _SpendSheetState extends State<_SpendSheet> {
           )
         else
           for (final p in _people) ...[
-            Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    nameIn(_group, p),
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 2,
-                  child: TextField(
-                    controller: _had[p.id],
-                    onChanged: _refresh,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    inputFormatters: amountFormatters,
-                    decoration: InputDecoration(
-                      labelText: nameIn(_group, p),
-                      hintText: '0',
-                      floatingLabelBehavior: FloatingLabelBehavior.never,
+            // Read out as one: the name, then the amount.
+            MergeSemantics(
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      nameIn(_group, p),
+                      style: const TextStyle(fontSize: 16),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: TextField(
+                      controller: _had[p.id],
+                      onChanged: _refresh,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      inputFormatters: amountFormatters,
+                      decoration: const InputDecoration(hintText: '0'),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 8),
           ],

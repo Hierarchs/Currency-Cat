@@ -163,6 +163,12 @@ Future<void> tapOn(WidgetTester t, Finder what, {Finder? within}) async {
 
 Finder field(String label) => find.widgetWithText(TextField, label);
 
+/// The box for how much of it was for [name].
+Finder amountOf(String name) => find.descendant(
+  of: find.ancestor(of: find.text(name), matching: find.byType(MergeSemantics)),
+  matching: find.byType(TextField),
+);
+
 /// Someone else's phone, in the same group.
 Future<void> _elsewhere(
   FakeServer server,
@@ -221,6 +227,13 @@ void main() {
       scrollable: _page,
     );
     expect(find.text('Noor pays Kai'), findsOneWidget);
+    // The row fills its card, so the button is on the right.
+    final row = find.ancestor(
+      of: find.text('You pay Kai'),
+      matching: find.byType(Wrap),
+    );
+    final screen = t.getSize(find.byType(MaterialApp)).width;
+    expect(t.getSize(row).width, greaterThan(screen - 90));
     await tapOn(t, find.text('Mark as paid').last);
     expect(find.text('Noor pays Kai'), findsNothing);
     expect(find.text('Marked as paid'), findsOneWidget);
@@ -263,10 +276,10 @@ void main() {
     await tapOn(t, find.text('Trip'));
     await tapOn(t, find.text('Add spending'));
     await tapOn(t, find.text('By amount'), within: _sheet);
-    await t.scrollUntilVisible(field('Kai'), 100, scrollable: _sheet);
+    await t.scrollUntilVisible(amountOf('Kai'), 100, scrollable: _sheet);
     await t.pumpAndSettle();
-    await t.enterText(field('You'), '12.50');
-    await t.enterText(field('Kai'), '7.25');
+    await t.enterText(amountOf('You'), '12.50');
+    await t.enterText(amountOf('Kai'), '7.25');
     await t.pumpAndSettle();
     expect(find.text('Adds up to 19.75 USD.'), findsOneWidget);
     await t.scrollUntilVisible(find.text('Amount'), -100, scrollable: _sheet);
@@ -277,7 +290,7 @@ void main() {
       t.widget<FilledButton>(find.widgetWithText(FilledButton, 'Add')).enabled,
       isFalse,
     );
-    await t.enterText(field('Kai'), '7.50');
+    await t.enterText(amountOf('Kai'), '7.50');
     await t.pumpAndSettle();
     await tapOn(t, find.widgetWithText(FilledButton, 'Add'), within: _sheet);
     final s = app.groups.all.single.live.single;
