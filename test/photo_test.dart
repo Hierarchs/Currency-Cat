@@ -209,7 +209,9 @@ void main() {
       await takePhoto(t, translatePhoto);
       expect(find.text('Mandarin'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
-      await scrollTo(t, find.text('[en] 宫保鸡丁'));
+      // From the app's own list of dishes, not from Google.
+      await scrollTo(t, find.text('Kung Pao chicken with peanuts'));
+      expect(engine.asked, isNot(contains('宫保鸡丁')));
     });
 
     testWidgets('reads a Hong Kong menu as Cantonese', (t) async {
@@ -218,9 +220,11 @@ void main() {
       await goTo(t, 'Translate');
       await takePhoto(t, translatePhoto);
       expect(find.text('Cantonese'), findsOneWidget);
-      await scrollTo(t, find.text('[en] 冰柠檬茶'));
-      // The reader mixes up 叉 and 又.
-      expect(engine.asked, contains('叉烧饭'));
+      await scrollTo(t, find.text('Iced lemon tea'));
+      // The reader takes 叉燒飯 for 又燒飯.
+      await scrollTo(t, find.text('Barbecue pork rice'));
+      // Only the name of the place is left for Google.
+      expect(engine.asked, ['冰室茶餐厅']);
     });
 
     testWidgets('reads the Chinese on a sign with more English', (t) async {
@@ -318,7 +322,7 @@ void main() {
       expect(t.getBottomLeft(find.text('Download')).dy, lessThan(740));
       await t.tap(find.text('Download'));
       await settle(t);
-      await scrollTo(t, find.text('[en] 宫保鸡丁'));
+      await scrollTo(t, find.text('Kung Pao chicken with peanuts'));
     });
 
     testWidgets('language names are not cut off', (t) async {
