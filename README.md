@@ -114,7 +114,8 @@ Everything can be saved to a backup file and restored on another phone.
 - Every expense can have comments. The app sends no notifications, so each phone
   keeps track of which ones its owner has read and marks the rest as new.
 - If two people change the same thing without internet, the one sent last stays.
-  Nothing is ever really deleted online, only marked, so it can be undone.
+  Deleted spending is only marked online, so it can be undone. A deleted comment
+  loses its words.
 - There are no accounts. Whoever knows a group's 9-character code can see and
   change it. Codes can't be listed, and there are ten trillion of them.
 

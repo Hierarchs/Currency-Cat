@@ -344,10 +344,11 @@ void main() {
       final c = talk.comments['c1']!;
       final without = talk.withComment(c.copyWith(isDeleted: true));
       expect(texts(without), ['From the airport?', 'Yes']);
-      expect(
-        Group.tryDecode(without.encode())!.comments['c1']!.isDeleted,
-        true,
-      );
+      final saved = Group.tryDecode(without.encode())!;
+      expect(saved.comments['c1']!.isDeleted, true);
+      // The words are gone, on the phone and online.
+      expect(without.encode(), isNot(contains('This was the taxi')));
+      expect('${without.part('comments/c1')}', isNot(contains('taxi')));
       expect(texts(without.withComment(c)), texts(talk));
     });
 

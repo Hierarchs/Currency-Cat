@@ -190,7 +190,7 @@ void main() {
     });
 
     test('comments reach the other phone, and so does deleting one', () async {
-      final ((a, _), (b, lineB), _) = await pair();
+      final ((a, _), (b, lineB), code) = await pair();
       GroupComment say(String id, GroupPerson by, String text) => GroupComment(
         id: id,
         spend: 's22222222222',
@@ -234,6 +234,9 @@ void main() {
       await b.sync(9);
       final s = b.find(9)!.spends['s22222222222']!;
       expect(b.find(9)!.commentsOn(s).single.text, 'Me too');
+      final online = await FirebaseGroups(link, client: client).get(code);
+      expect(jsonEncode(online), contains('Me too'));
+      expect(jsonEncode(online), isNot(contains('quoted')));
       a.put(a.find(1)!.withComment(first));
       await a.sync(1);
       await b.sync(9);

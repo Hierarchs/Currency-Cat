@@ -239,7 +239,8 @@ class GroupComment {
   final String id, spend, by, text;
   final DateTime date;
 
-  /// Kept, so that other phones hear about it and it can be undone.
+  /// That it was here stays, so that other phones hear about it. The words
+  /// don't.
   final bool isDeleted;
 
   GroupComment copyWith({bool? isDeleted}) => GroupComment(
@@ -254,7 +255,7 @@ class GroupComment {
   Map<String, Object> toJson() => {
     'spend': spend,
     'by': by,
-    'text': text,
+    'text': isDeleted ? '-' : text,
     'date': date.toUtc().millisecondsSinceEpoch,
     if (isDeleted) 'deleted': true,
   };
