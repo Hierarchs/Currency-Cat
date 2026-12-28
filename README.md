@@ -86,6 +86,20 @@ Everything can be saved to a backup file and restored on another phone.
 - Google's reader doesn't know 冇, "there isn't any", and takes it for 有, "there
   is". `lib/logic/mou.dart` looks at the picture to tell them apart.
 
+### Chinese menus
+
+- Google's small model is bad at dishes: 叉烧饭, barbecue pork rice, becomes
+  "Forklift". So `lib/logic/dishes.dart` reads menu lines before Google does.
+- `assets/chinese/dishes.txt` has the names. `[dishes]`, `[drinks]` and
+  `[headings]` are whole names. The other sections are the parts most dishes are
+  put together from: how it's cooked, what's in it, and what it comes with.
+- A line only counts as a dish when every character of it is on the list, so
+  signs and sentences are left to Google.
+- In a sentence, the names on the list go to Google in English, and it leaves
+  them as they are. Other languages are translated from the English name.
+- To fix or add a dish, add a line in simplified characters. The tests check that
+  the list stays tidy.
+
 ## Reading photos
 
 - Google's [text recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2)

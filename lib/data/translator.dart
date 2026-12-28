@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
 import '../logic/cantonese.dart';
+import '../logic/dishes.dart';
 import '../logic/language.dart';
 
 /// What does the translating, so tests can stand in for it. Only asked about
@@ -59,16 +60,15 @@ class GoogleEngine implements TranslationEngine {
 /// Whether a language is on the phone.
 enum Pack { checking, missing, downloading, failed, ready }
 
-Future<Cantonese> _loadCantonese() async {
-  Future<String> read(String name) async => utf8.decode(
-    Uint8List.sublistView(await rootBundle.load('assets/chinese/$name.txt')),
-  );
-  return Cantonese(
-    await read('characters'),
-    await read('cantonese'),
-    await read('ordinary'),
-  );
-}
+Future<String> _read(String name) async => utf8.decode(
+  Uint8List.sublistView(await rootBundle.load('assets/chinese/$name.txt')),
+);
+
+Future<Cantonese> _loadCantonese() async => Cantonese(
+  await _read('characters'),
+  await _read('cantonese'),
+  await _read('ordinary'),
+);
 
 /// Keeps track of the languages on the phone, and translates between them.
 class Translator extends ChangeNotifier {
@@ -80,6 +80,7 @@ class Translator extends ChangeNotifier {
 
   /// Only loaded for Chinese.
   late final Future<Cantonese> _cantonese = _loadCantonese();
+  late final Future<Dishes> _dishes = _read('dishes').then(Dishes.new);
 
   void _set(Language l, Pack p) {
     if (_packs[l] == p) return;
@@ -148,14 +149,27 @@ class Translator extends ChangeNotifier {
   }
 
   Future<String> _translateLine(String line, Language from, Language to) async {
+    var names = const <String>[];
     if (from.pack == Language.mandarin) {
       final cantonese = await _cantonese;
+      if (usesGoogle(from, to)) {
+        final dish = (await _dishes).read(cantonese.toSimplified(line));
+        if (dish != null) {
+          return to == Language.english
+              ? dish
+              : _engine.translate(dish, Language.english, to);
+        }
+      }
       line = from == Language.cantonese
           ? cantonese.toMandarin(line)
           : cantonese.toSimplified(line);
+      if (usesGoogle(from, to)) {
+        (line, names) = (await _dishes).forGoogle(line);
+      }
     }
     if (usesGoogle(from, to)) {
       line = await _engine.translate(line, from.pack, to.pack);
+      if (to == Language.english) line = Dishes.tidy(line, names);
     }
     return to == Language.cantonese
         ? (await _cantonese).toCantonese(line)
