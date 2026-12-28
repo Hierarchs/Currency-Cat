@@ -77,6 +77,15 @@ Group flat({String name = 'Flat', int id = 41}) => Group(
       by: 'pK',
     ),
   },
+  comments: {
+    'c1': GroupComment(
+      id: 'c1',
+      spend: 's1',
+      by: 'pK',
+      text: 'For\nDecember 🏠',
+      date: DateTime(2026, 12, 2),
+    ),
+  },
   code: 'KX7P3MQRT',
   wasOnline: true,
 );
@@ -153,6 +162,7 @@ void main() {
       expect(b.folders.single.spent, full().folders.single.spent);
       expect(b.splits.single.shares, bill(21, 9000).shares);
       expect(b.groups.single.myBalance, -45000);
+      expect(b.groups.single.unread, 1);
     });
 
     test('says it is for Conversion Cat, and what format it is', () {

@@ -344,7 +344,8 @@ class _JoinSheetState extends State<_JoinSheet> {
         g.people[_who]?.copyWith(hasPhone: true) ??
         GroupPerson(GroupPerson.newId(), name, hasPhone: true);
     _app.choose('my_name', me.name);
-    _app.groups.put(g.copyWith(me: me.id).withPerson(me));
+    // What was said before they came isn't news.
+    _app.groups.put(g.copyWith(me: me.id).afterReading().withPerson(me));
     Navigator.pop(context, g.id);
   }
 
@@ -525,9 +526,9 @@ class _InviteSheet extends StatelessWidget {
           ],
           const Hint(
             'Anyone with the code can see and change the group, so only give '
-            'it to people you trust. Names, amounts and what they were for '
-            'are kept online, in a Google database. Receipt photos stay on '
-            'your phone.',
+            'it to people you trust. Names, amounts, what they were for and '
+            'comments are kept online, in a Google database. Receipt photos '
+            'stay on your phone.',
           ),
         ],
       ),

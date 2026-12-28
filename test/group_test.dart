@@ -300,6 +300,114 @@ void main() {
     });
   });
 
+  group('comments', () {
+    GroupComment say(String id, GroupPerson by, String text, {int hour = 9}) =>
+        GroupComment(
+          id: id,
+          spend: 's1',
+          by: by.id,
+          text: text,
+          date: DateTime(2026, 12, 2, hour),
+        );
+    final taxi = spend('s1', maya, {maya: 500, kai: 500});
+    final talk = trip(code: 'KX7P3MQRT')
+        .withSpend(taxi)
+        .withSpend(spend('s2', maya, {kai: 100}))
+        .withComment(say('c2', kai, 'From the airport?', hour: 10))
+        .withComment(say('c1', maya, 'This was the taxi'))
+        .withComment(say('c3', noor, 'Yes', hour: 11));
+    List<String> texts(Group g) => [for (final c in g.commentsOn(taxi)) c.text];
+
+    test('come oldest first, and only with what they are about', () {
+      expect(texts(talk), ['This was the taxi', 'From the airport?', 'Yes']);
+      expect(talk.commentsOn(talk.spends['s2']!), isEmpty);
+      expect(talk.unsent, containsAll(['comments/c1', 'comments/c3']));
+      expect(talk.total, 1100, reason: 'they change nothing about the money');
+    });
+
+    test("someone else's are new until they are read", () {
+      expect(talk.unreadOn(taxi), 2, reason: 'not the one by the user');
+      expect(talk.unread, 2);
+      final read = talk.afterReading(taxi);
+      expect(read.unread, 0);
+      expect(read.withComment(say('c4', kai, 'OK')).unread, 1);
+      expect(read.afterReading().unread, 0);
+      // Which ones were read is nobody else's business.
+      expect(read.unsent, talk.unsent);
+      expect(Group.tryDecode(read.encode())!.unread, 0);
+      expect(Group.tryDecode(read.encode())!.encode(), read.encode());
+      final gone = talk.withSpend(taxi.copyWith(isDeleted: true));
+      expect(gone.unread, 0, reason: 'they went with what was deleted');
+    });
+
+    test('can be deleted, and brought back', () {
+      final c = talk.comments['c1']!;
+      final without = talk.withComment(c.copyWith(isDeleted: true));
+      expect(texts(without), ['From the airport?', 'Yes']);
+      expect(
+        Group.tryDecode(without.encode())!.comments['c1']!.isDeleted,
+        true,
+      );
+      expect(texts(without.withComment(c)), texts(talk));
+    });
+
+    test('from two phones both stay', () {
+      final here = talk.afterSending(talk);
+      expect(here.unsent, isEmpty);
+      final mine = here.withComment(say('c5', maya, 'Mine', hour: 12));
+      final theirs = here.withComment(say('c6', kai, 'Theirs', hour: 13));
+      final both = mine.merged(jsonDecode(theirs.encode()));
+      expect(texts(both).skip(3), ['Mine', 'Theirs']);
+      expect(both.unsent, {'comments/c5'});
+    });
+
+    test('nonsense is left out', () {
+      final online = jsonDecode(talk.encode()) as Map;
+      final good = say('c1', maya, 'Fine').toJson();
+      online['comments'] = {
+        'c1': good,
+        'c2': 5,
+        'c3': {...good, 'text': ' '},
+        'c4': {...good, 'text': 'x' * (maxCommentLength + 1)},
+        'c5': {...good, 'date': 'today'},
+        'c6': {...good, 'by': 'pX'},
+        'c7': {...good, 'spend': 7},
+        'c8': {...good, 'date': 1 << 62},
+      };
+      final g = Group.tryFromOnline(1, 'KX7P3MQRT', online)!;
+      expect(texts(g), ['Fine']);
+      expect(g.unsent, isEmpty);
+    });
+
+    test('get a code along with everything else', () {
+      final local = talk.withCode(null).withCode('ZZZZZZZZZ');
+      expect(local.unsent, contains('comments/c2'));
+      expect(local.comments, hasLength(3));
+      expect(local.part('comments/c2'), talk.comments['c2']!.toJson());
+    });
+
+    test('groups saved by version 1.12 still open', () {
+      const saved =
+          '{"id":1,"info":{"name":"Trip","currency":"USD","created":0},'
+          '"me":"pM","people":{"pM":{"name":"Maya"}},"spends":{"s1":{"title":'
+          '"Tea","payer":"pM","cents":5,"currency":"USD","rate":1.0,"date":0,'
+          '"shares":{"pM":5},"by":"pM"}}}';
+      final g = Group.tryDecode(saved)!;
+      expect(g.comments, isEmpty);
+      expect(g.unread, 0);
+      expect(g.encode(), saved);
+    });
+
+    test('say when they were written', () {
+      final now = DateTime.now();
+      expect(
+        commentTime(DateTime(now.year, now.month, now.day, 7, 5)),
+        '07:05',
+      );
+      expect(commentTime(DateTime(2025, 3, 9, 14, 30)), '9 Mar 2025, 14:30');
+    });
+  });
+
   group('talking to Firebase', () {
     test('asks for the right things', () async {
       final asked = <String>[];

@@ -5,6 +5,7 @@ import '../data/app_state.dart';
 import '../data/group_store.dart';
 import '../logic/group.dart';
 import '../theme.dart';
+import '../widgets/comments.dart';
 import '../widgets/common.dart';
 import '../widgets/group_sheets.dart';
 import '../widgets/motion.dart';
@@ -136,6 +137,10 @@ class _GroupList extends StatelessWidget {
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
+                    if (g.unread > 0) ...[
+                      const SizedBox(height: 6),
+                      NewComments(g.unread),
+                    ],
                   ],
                 ),
               ),
@@ -460,53 +465,61 @@ class _GroupPageState extends State<_GroupPage> {
         if (live.isNotEmpty) SectionTitle('Spending', count: live.length),
         for (final s in live) ...[
           Panel(
-            padding: const EdgeInsets.fromLTRB(20, 12, 4, 12),
+            padding: const EdgeInsets.fromLTRB(20, 12, 4, 4),
             onTap: s.isPayment ? null : () => _spend(spend: s, isNew: false),
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SideBySide(
-                        label: Text(
-                          s.title,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SideBySide(
+                            label: Text(
+                              s.title,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            value: Text(
+                              s.amountText,
+                              textAlign: TextAlign.end,
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
-                        ),
-                        value: Text(
-                          s.amountText,
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
+                          const SizedBox(height: 2),
+                          Text(_detail(s), style: muted),
+                        ],
+                      ),
+                    ),
+                    PopupMenuButton<_SpendAction>(
+                      tooltip: 'Options for ${s.title}',
+                      onSelected: (a) => switch (a) {
+                        _SpendAction.edit => _spend(spend: s, isNew: false),
+                        _SpendAction.delete => _delete(s),
+                      },
+                      itemBuilder: (_) => [
+                        if (!s.isPayment)
+                          const PopupMenuItem(
+                            value: _SpendAction.edit,
+                            child: Text('Edit'),
                           ),
+                        const PopupMenuItem(
+                          value: _SpendAction.delete,
+                          child: Text('Delete'),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(_detail(s), style: muted),
-                    ],
-                  ),
-                ),
-                PopupMenuButton<_SpendAction>(
-                  tooltip: 'Options for ${s.title}',
-                  onSelected: (a) => switch (a) {
-                    _SpendAction.edit => _spend(spend: s, isNew: false),
-                    _SpendAction.delete => _delete(s),
-                  },
-                  itemBuilder: (_) => [
-                    if (!s.isPayment)
-                      const PopupMenuItem(
-                        value: _SpendAction.edit,
-                        child: Text('Edit'),
-                      ),
-                    const PopupMenuItem(
-                      value: _SpendAction.delete,
-                      child: Text('Delete'),
+                      ],
                     ),
                   ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: CommentLine(g, s),
                 ),
               ],
             ),

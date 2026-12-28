@@ -189,6 +189,57 @@ void main() {
       expect(b.find(9)!.spends['s77777777777']!.rate, 1.17e-7);
     });
 
+    test('comments reach the other phone, and so does deleting one', () async {
+      final ((a, _), (b, lineB), _) = await pair();
+      GroupComment say(String id, GroupPerson by, String text) => GroupComment(
+        id: id,
+        spend: 's22222222222',
+        by: by.id,
+        text: text,
+        date: DateTime(2026, 12, 28, 20),
+      );
+      final long = clip('Ça va 👨‍👩‍👧‍👦\n"quoted" ' * 30, maxCommentLength);
+      final first = say('c22222222222', maya, long);
+      a.put(a.find(1)!.withComment(first));
+      lineB.online = false;
+      b.put(b.find(9)!.withComment(say('c33333333333', kai, 'Me too')));
+      // About something the other phone hasn't heard of either.
+      b.put(
+        b
+            .find(9)!
+            .withSpend(dinner('s88888888888', 100))
+            .withComment(
+              GroupComment(
+                id: 'c44444444444',
+                spend: 's88888888888',
+                by: kai.id,
+                text: 'Ice cream',
+                date: DateTime(2026, 12, 28),
+              ),
+            ),
+      );
+      await b.sync(9);
+      lineB.online = true;
+      await a.sync(1);
+      await b.sync(9);
+      await a.sync(1);
+      same(a, b);
+      final x = a.find(1)!, y = b.find(9)!;
+      expect(a.statusOf(x), GroupStatus.upToDate);
+      expect(x.comments, hasLength(3));
+      expect(y.comments['c22222222222']!.text, long);
+      expect((x.unread, y.unread), (2, 1));
+      a.put(x.withComment(first.copyWith(isDeleted: true)));
+      await a.sync(1);
+      await b.sync(9);
+      final s = b.find(9)!.spends['s22222222222']!;
+      expect(b.find(9)!.commentsOn(s).single.text, 'Me too');
+      a.put(a.find(1)!.withComment(first));
+      await a.sync(1);
+      await b.sync(9);
+      expect(b.find(9)!.commentsOn(s), hasLength(2));
+    });
+
     test('an open group changes by itself', () async {
       final ((a, _), (b, _), _) = await pair();
       final stop = b.watch(9);
@@ -255,6 +306,13 @@ void main() {
 
       // The good version first, so the others fail for the right reason.
       expect(await send({'spends/s55555555555': spend}), 200);
+      final comment = {
+        'spend': 's55555555555',
+        'by': kai.id,
+        'text': 'x' * maxCommentLength,
+        'date': 1,
+      };
+      expect(await send({'comments/c55555555555': comment}), 200);
       final bad = <String, Map<String, Object?>>{
         'removes a person': {'people/${kai.id}': null},
         'removes spending': {'spends/s22222222222': null},
@@ -294,6 +352,21 @@ void main() {
         ])
           what: {
             'spends/s66666666666': {...spend, ...change},
+          },
+        'removes a comment': {'comments/c55555555555': null},
+        'removes all comments': {'comments': null},
+        'uses a made-up id for a comment': {'comments/junk': comment},
+        for (final (what, change) in <(String, Map<String, Object>)>[
+          ('says nothing', {'text': ''}),
+          ('says too much', {'text': 'x' * (maxCommentLength + 1)}),
+          ('says a number', {'text': 5}),
+          ('comments as a stranger', {'by': 'pXXXXXXXXX'}),
+          ('comments on nothing', {'spend': 'sXXXXXXXXXXX'}),
+          ('comments on no day', {'date': 'today'}),
+          ('adds something else to a comment', {'junk': 1}),
+        ])
+          what: {
+            'comments/c66666666666': {...comment, ...change},
           },
       };
       for (final e in bad.entries) {

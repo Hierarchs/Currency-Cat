@@ -169,6 +169,8 @@ Finder amountOf(String name) => find.descendant(
   matching: find.byType(TextField),
 );
 
+const _arrow = Icons.arrow_upward_rounded;
+
 /// Someone else's phone, in the same group.
 Future<void> _elsewhere(
   FakeServer server,
@@ -459,6 +461,116 @@ void main() {
     }
   });
 
+  testWidgets('write a comment, delete it, and take that back', (t) async {
+    final app = await launch(t, groups: [_trip().withSpend(_dinner())]);
+    await tapOn(t, find.text('Trip'));
+    await tapOn(t, find.text('Add a comment'));
+    // Nobody else sees it yet, so it doesn't say so.
+    expect(find.textContaining('notification'), findsNothing);
+    expect(find.text('60.00 USD · 20 Dec'), findsOneWidget);
+    IconButton send() => t.widget(find.widgetWithIcon(IconButton, _arrow));
+    expect(send().onPressed, isNull);
+    await t.enterText(field('Write a comment'), '  ');
+    await t.pump();
+    expect(send().onPressed, isNull);
+    await t.enterText(field('Write a comment'), ' This was for the taxi ');
+    await t.pump();
+    await t.tap(find.byIcon(_arrow));
+    await t.pumpAndSettle();
+    expect(find.text('This was for the taxi'), findsOneWidget);
+    // The keyboard's own button works too, and it stays open for more.
+    await t.enterText(field('Write a comment'), 'And the tip');
+    await t.testTextInput.receiveAction(TextInputAction.send);
+    await t.pumpAndSettle();
+    expect(find.text('And the tip'), findsOneWidget);
+    expect(t.testTextInput.isVisible, isTrue);
+    expect(find.textContaining('You · '), findsNWidgets(2));
+    expect(app.groups.all.single.comments, hasLength(2));
+
+    // The newest is the first in the list, which is upside down.
+    await t.tap(find.text('Delete').first);
+    await t.pumpAndSettle();
+    expect(find.text('And the tip'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await t.pumpAndSettle();
+    expect(find.text('And the tip'), findsOneWidget);
+    expect(find.text('Undo'), findsNothing);
+
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('You: And the tip'), findsOneWidget);
+    expect(find.text('2'), findsWidgets);
+    expect(find.text('Add a comment'), findsNothing);
+    app.groups.reload();
+    expect(app.groups.all.single.comments, hasLength(2));
+  });
+
+  testWidgets("a friend's comments show up as new until read", (t) async {
+    final (app, server) = await shared(t);
+    Future<void> kaiSays(String id, String text) => _elsewhere(
+      server,
+      code,
+      (g) => g.withComment(
+        GroupComment(
+          id: id,
+          spend: 's1',
+          by: _kai.id,
+          text: text,
+          date: DateTime.now(),
+        ),
+      ),
+    );
+    await kaiSays('c1', 'Was that\nwith the tip?');
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('1 new'), 100, scrollable: _page);
+    expect(find.text('Kai: Was that with the tip?'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('1 new comment'), findsOneWidget);
+    await tapOn(t, find.text('Trip'));
+    await tapOn(t, find.textContaining('Kai: Was that'));
+    expect(find.text('Was that\nwith the tip?'), findsOneWidget);
+    // Not one's own, so it can't be deleted.
+    expect(find.text('Delete'), findsNothing);
+
+    // Another one arrives while looking.
+    await kaiSays('c2', 'Never mind');
+    await t.pumpAndSettle();
+    expect(find.text('Never mind'), findsOneWidget);
+    expect(app.groups.all.single.unread, 0);
+    await t.enterText(field('Write a comment'), 'Yes');
+    await t.pump();
+    await t.tap(find.byIcon(_arrow));
+    await t.pumpAndSettle();
+    expect((server.groups[code]!['comments'] as Map), hasLength(3));
+
+    // It waits when there's no internet.
+    server.online = false;
+    await t.enterText(field('Write a comment'), 'Later');
+    await t.pump();
+    await t.tap(find.byIcon(_arrow));
+    await t.pumpAndSettle();
+    expect(find.text('You · Will be sent later'), findsOneWidget);
+    server.online = true;
+    await app.groups.sync(1);
+    await t.pumpAndSettle();
+    expect(find.text('You · Will be sent later'), findsNothing);
+    expect((server.groups[code]!['comments'] as Map), hasLength(4));
+
+    // And it's no longer possible once the spending is gone.
+    await _elsewhere(
+      server,
+      code,
+      (g) => g.withSpend(g.spends['s1']!.copyWith(isDeleted: true)),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Someone deleted this spending.'), findsOneWidget);
+    expect(find.byIcon(_arrow), findsNothing);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.textContaining('new'), findsNothing);
+  });
+
   testWidgets('without internet, changes wait', (t) async {
     final (app, server) = await shared(t);
     server.online = false;
@@ -581,6 +693,17 @@ void main() {
             ),
           )
           .withCode(code);
+      for (final (i, by) in ['p1', 'pM', 'p2', 'p2', 'pM'].indexed) {
+        g = g.withComment(
+          GroupComment(
+            id: 'c$i',
+            spend: 's1',
+            by: by,
+            text: 'Averylongwordwithoutanyspacesinitatall, and more. ' * 5,
+            date: DateTime(2025, 12, 20, i),
+          ),
+        );
+      }
       await launch(
         t,
         server: server,
@@ -611,6 +734,29 @@ void main() {
       }
       expect(t.takeException(), isNull);
       expect(find.byType(FilterChip), findsWidgets);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+
+      // Comments, with the keyboard up.
+      await tapOn(t, find.textContaining('You: Averylong'));
+      t.view.viewInsets = FakeViewPadding(bottom: size.height * .45);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      await t.enterText(find.byType(TextField), 'A long answer. ' * 19);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      final send = t.getRect(find.byTooltip('Send'));
+      expect(send.bottom, lessThanOrEqualTo(size.height * .55));
+      final title = find.descendant(
+        of: _sheet,
+        matching: find.text(g.spends['s1']!.title),
+      );
+      await t.scrollUntilVisible(title, 400, scrollable: _sheet);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      final list = t.getRect(_sheet);
+      expect(list.height, greaterThan(80), reason: 'room to read');
+      expect(t.getRect(title).overlaps(list), isTrue);
     });
   }
 }

@@ -48,6 +48,18 @@
             "$other": { ".validate": false }
           }
         },
+        "comments": {
+          "$id": {
+            ".write": "newData.exists()",
+            ".validate": "$id.matches(/^c[2-9B-DF-HJKMNP-TV-Z]{11}$/) && newData.hasChildren(['spend', 'by', 'text', 'date'])",
+            "spend": { ".validate": "newData.isString() && newData.parent().parent().parent().child('spends').hasChild(newData.val())" },
+            "by": { ".validate": "newData.isString() && newData.parent().parent().parent().child('people').hasChild(newData.val())" },
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300" },
+            "date": { ".validate": "newData.isNumber()" },
+            "deleted": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
         "$other": { ".validate": false }
       }
     }

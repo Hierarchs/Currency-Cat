@@ -30,7 +30,7 @@ String? readGroupCode(String typed) {
 String showGroupCode(String code) =>
     [for (var i = 0; i < 9; i += 3) code.substring(i, i + 3)].join('-');
 
-const maxNameLength = 40, maxTitleLength = 60;
+const maxNameLength = 40, maxTitleLength = 60, maxCommentLength = 300;
 
 /// Amounts are kept below this many cents, so the sums stay exact.
 const maxCents = 1000000000000;
@@ -222,6 +222,66 @@ class GroupSpend {
   }
 }
 
+/// Something someone wrote about one thing that was paid.
+class GroupComment {
+  const GroupComment({
+    required this.id,
+    required this.spend,
+    required this.by,
+    required this.text,
+    required this.date,
+    this.isDeleted = false,
+  });
+
+  static String newId() => 'c${_random(11)}';
+
+  /// [spend] and [by] are the ids of what it's about and who wrote it.
+  final String id, spend, by, text;
+  final DateTime date;
+
+  /// Kept, so that other phones hear about it and it can be undone.
+  final bool isDeleted;
+
+  GroupComment copyWith({bool? isDeleted}) => GroupComment(
+    id: id,
+    spend: spend,
+    by: by,
+    text: text,
+    date: date,
+    isDeleted: isDeleted ?? this.isDeleted,
+  );
+
+  Map<String, Object> toJson() => {
+    'spend': spend,
+    'by': by,
+    'text': text,
+    'date': date.toUtc().millisecondsSinceEpoch,
+    if (isDeleted) 'deleted': true,
+  };
+
+  static GroupComment? tryFromJson(String id, Object? json) {
+    if (json is! Map) return null;
+    final text = _text(json['text'], maxCommentLength);
+    if (json
+        case {
+          'spend': final String spend,
+          'by': final String by,
+          'date': final int date,
+        }
+        when text != null && date.abs() < 8640000000000000) {
+      return GroupComment(
+        id: id,
+        spend: spend,
+        by: by,
+        text: text,
+        date: DateTime.fromMillisecondsSinceEpoch(date),
+        isDeleted: json['deleted'] == true,
+      );
+    }
+    return null;
+  }
+}
+
 /// How someone stands in a group, in cents of its currency.
 class Standing {
   const Standing(this.person, this.paid, this.share, this.balance);
@@ -249,6 +309,8 @@ class Group {
     required this.me,
     required this.people,
     this.spends = const {},
+    this.comments = const {},
+    this.read = const {},
     this.code,
     this.wasOnline = false,
     this.unsent = const {},
@@ -265,6 +327,12 @@ class Group {
   /// Both by id. Includes people who are gone and spending that's deleted.
   final Map<String, GroupPerson> people;
   final Map<String, GroupSpend> spends;
+
+  /// Also by id, and also with the deleted ones.
+  final Map<String, GroupComment> comments;
+
+  /// Which [comments] the user has seen. Stays on this phone.
+  final Set<String> read;
 
   /// Null while it's only on this phone.
   final String? code;
@@ -286,6 +354,8 @@ class Group {
     String? me,
     Map<String, GroupPerson>? people,
     Map<String, GroupSpend>? spends,
+    Map<String, GroupComment>? comments,
+    Set<String>? read,
     bool? wasOnline,
     Set<String>? unsent,
   }) => Group(
@@ -296,6 +366,8 @@ class Group {
     me: me ?? this.me,
     people: people ?? this.people,
     spends: spends ?? this.spends,
+    comments: comments ?? this.comments,
+    read: read ?? this.read,
     code: code,
     wasOnline: wasOnline ?? this.wasOnline,
     unsent: unsent ?? this.unsent,
@@ -318,6 +390,39 @@ class Group {
     unsent: _changed('spends/${s.id}'),
   );
 
+  /// Adds a comment, or replaces it.
+  Group withComment(GroupComment c) => copyWith(
+    comments: {...comments, c.id: c},
+    unsent: _changed('comments/${c.id}'),
+  );
+
+  /// Everything written about [spend], oldest first. Leaves out comments by
+  /// someone this phone doesn't know about.
+  List<GroupComment> commentsOn(GroupSpend spend) =>
+      [
+        for (final c in comments.values)
+          if (c.spend == spend.id && !c.isDeleted && people.containsKey(c.by))
+            c,
+      ]..sort(
+        (a, b) =>
+            a.date == b.date ? a.id.compareTo(b.id) : a.date.compareTo(b.date),
+      );
+
+  /// How many of those the user hasn't seen.
+  int unreadOn(GroupSpend spend) =>
+      commentsOn(spend).where((c) => c.by != me && !read.contains(c.id)).length;
+
+  int get unread => live.fold(0, (sum, s) => sum + unreadOn(s));
+
+  /// After the user saw everything about [spend], or about everything.
+  Group afterReading([GroupSpend? spend]) => copyWith(
+    read: {
+      ...read,
+      for (final c in comments.values)
+        if (c.by != me && (spend == null || c.spend == spend.id)) c.id,
+    },
+  );
+
   /// Ready to go online under [code], or null when it's no longer there.
   Group withCode(String? code) => Group(
     id: id,
@@ -327,6 +432,8 @@ class Group {
     me: me,
     people: people,
     spends: spends,
+    comments: comments,
+    read: read,
     code: code,
     wasOnline: code == null,
     unsent: code == null
@@ -335,6 +442,7 @@ class Group {
             'info',
             for (final id in people.keys) 'people/$id',
             for (final id in spends.keys) 'spends/$id',
+            for (final id in comments.keys) 'comments/$id',
           },
   );
 
@@ -455,6 +563,7 @@ class Group {
   Object part(String path) => switch (path.split('/')) {
     ['people', final id] => people[id]!.toJson(),
     ['spends', final id] => spends[id]!.toJson(),
+    ['comments', final id] => comments[id]!.toJson(),
     _ => {
       'name': name,
       'currency': currency,
@@ -517,6 +626,7 @@ class Group {
 
     final people = join('people', this.people, GroupPerson.tryFromJson);
     final spends = join('spends', this.spends, GroupSpend.tryFromJson);
+    final comments = join('comments', this.comments, GroupComment.tryFromJson);
     final info = online['info'];
     return copyWith(
       name: unsent.contains('info') || info is! Map
@@ -524,6 +634,7 @@ class Group {
           : _text(info['name'], maxNameLength) ?? name,
       people: people,
       spends: spends,
+      comments: comments,
       wasOnline: true,
       unsent: unsent,
     );
@@ -546,6 +657,9 @@ class Group {
     'me': me,
     'people': {for (final p in people.values) p.id: p.toJson()},
     'spends': {for (final s in spends.values) s.id: s.toJson()},
+    if (comments.isNotEmpty)
+      'comments': {for (final c in comments.values) c.id: c.toJson()},
+    if (read.isNotEmpty) 'read': read.toList(),
     'code': ?code,
     if (wasOnline) 'online': true,
     if (unsent.isNotEmpty) 'unsent': unsent.toList(),
@@ -567,13 +681,19 @@ class Group {
         me: me,
         people: g.people,
         spends: g.spends,
+        comments: g.comments,
+        read: {
+          for (final id in m['read'] as List? ?? const [])
+            if (g.comments.containsKey(id)) '$id',
+        },
         code: code,
         wasOnline: m['online'] == true,
         unsent: {
           for (final path in m['unsent'] as List? ?? const [])
             if (path == 'info' ||
                 g.people.containsKey('$path'.replaceFirst('people/', '')) ||
-                g.spends.containsKey('$path'.replaceFirst('spends/', '')))
+                g.spends.containsKey('$path'.replaceFirst('spends/', '')) ||
+                g.comments.containsKey('$path'.replaceFirst('comments/', '')))
               '$path',
         },
       );
@@ -586,3 +706,10 @@ class Group {
 /// 12 Dec, or 12 Dec 2025 when that was another year.
 String groupDate(DateTime d) =>
     DateFormat(d.year == DateTime.now().year ? 'd MMM' : 'd MMM y').format(d);
+
+/// 14:05, with the day in front when that wasn't today.
+String commentTime(DateTime d) {
+  final time = DateFormat('HH:mm').format(d), now = DateTime.now();
+  final today = (d.year, d.month, d.day) == (now.year, now.month, now.day);
+  return today ? time : '${groupDate(d)}, $time';
+}

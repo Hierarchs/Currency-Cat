@@ -63,6 +63,12 @@ class GroupStore extends ChangeNotifier {
     all = [for (final g in all) g.id == group.id ? group : g];
   }
 
+  /// Remembers that the user saw the comments on [spend].
+  void markRead(int id, GroupSpend spend) {
+    final group = find(id);
+    if (group != null) _update(group.afterReading(spend));
+  }
+
   /// Gives [group] a code, so that others can join.
   void share(Group group) => put(group.withCode(newGroupCode()));
 

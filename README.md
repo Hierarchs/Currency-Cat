@@ -111,6 +111,8 @@ Everything can be saved to a backup file and restored on another phone.
   `lib/data/group_store.dart` marks what changed and sends it when it can: right
   away, every 10 seconds while the group is open, when the app opens, and on
   Android in the background once there's internet.
+- Every expense can have comments. The app sends no notifications, so each phone
+  keeps track of which ones its owner has read and marks the rest as new.
 - If two people change the same thing without internet, the one sent last stays.
   Nothing is ever really deleted online, only marked, so it can be undone.
 - There are no accounts. Whoever knows a group's 9-character code can see and
