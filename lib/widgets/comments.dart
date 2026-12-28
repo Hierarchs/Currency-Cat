@@ -261,17 +261,20 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                ValueListenableBuilder(
-                  valueListenable: _text,
-                  builder: (_, text, _) => IconButton.filled(
-                    tooltip: 'Send',
-                    onPressed: text.text.trim().isEmpty
-                        ? null
-                        : () => _send(g.me),
-                    style: IconButton.styleFrom(
-                      fixedSize: const Size.square(52),
+                // Part of the box, so that tapping it keeps the keyboard open.
+                TextFieldTapRegion(
+                  child: ValueListenableBuilder(
+                    valueListenable: _text,
+                    builder: (_, text, _) => IconButton.filled(
+                      tooltip: 'Send',
+                      onPressed: text.text.trim().isEmpty
+                          ? null
+                          : () => _send(g.me),
+                      style: IconButton.styleFrom(
+                        fixedSize: const Size.square(52),
+                      ),
+                      icon: const Icon(Icons.arrow_upward_rounded),
                     ),
-                    icon: const Icon(Icons.arrow_upward_rounded),
                   ),
                 ),
               ],

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/group_server.dart';
@@ -475,8 +476,16 @@ void main() {
     expect(send().onPressed, isNull);
     await t.enterText(field('Write a comment'), ' This was for the taxi ');
     await t.pump();
-    await t.tap(find.byIcon(_arrow));
+    // With a stylus, any tap outside the box would close the keyboard.
+    t.testTextInput.log.clear();
+    await t.tap(find.byIcon(_arrow), kind: PointerDeviceKind.stylus);
     await t.pumpAndSettle();
+    expect(
+      t.testTextInput.log.map((c) => c.method),
+      isNot(
+        anyOf(contains('TextInput.hide'), contains('TextInput.clearClient')),
+      ),
+    );
     expect(find.text('This was for the taxi'), findsOneWidget);
     // The keyboard's own button works too, and it stays open for more.
     await t.enterText(field('Write a comment'), 'And the tip');
