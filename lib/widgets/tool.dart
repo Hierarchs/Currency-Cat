@@ -12,6 +12,7 @@ enum Tool {
   distance('Distance', Outfit.runner, Color(0xFFCBD3F0)),
   translate('Translate', Outfit.interpreter, Color(0xFFBFDDF6)),
   split('Bill split', Outfit.waiter, Color(0xFFE6CFEE)),
+  groups('Groups', Outfit.friend, Color(0xFFF9CBDD)),
   folders('Folders', Outfit.archivist, Color(0xFFE2E6A6)),
   backup('Backup', Outfit.captain, Color(0xFFEBD8C0));
 

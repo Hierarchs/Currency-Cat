@@ -7,11 +7,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'data/app_state.dart';
+import 'data/group_server.dart';
+import 'data/group_store.dart';
 import 'data/home_widget.dart';
 import 'data/rates_store.dart';
 import 'logic/conversion.dart';
 import 'screens/shell.dart';
 import 'theme.dart';
+
+const _sendGroups = 'send-groups';
 
 /// Runs in the background on Android, even when the app is closed.
 @pragma('vm:entry-point')
@@ -19,6 +23,11 @@ void backgroundMain() {
   Workmanager().executeTask((task, _) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.reload();
+    if (task == _sendGroups) {
+      final groups = GroupStore(prefs, onlineGroups);
+      await groups.syncAll();
+      return !groups.isOffline; // Android retries later.
+    }
     final store = RatesStore(prefs);
     final current = await store.load();
     if (!store.isDue(current)) return true;
@@ -49,6 +58,23 @@ Future<void> _scheduleDailyUpdate() async {
   }
 }
 
+/// What was added to a group without internet gets sent as soon as there is
+/// some, even if the app isn't opened again.
+Future<void> _sendGroupsLater(AppState state) async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+  if (!state.groups.isWaiting) return;
+  try {
+    await Workmanager().registerOneOffTask(
+      _sendGroups,
+      _sendGroups,
+      constraints: Constraints(networkType: NetworkType.connected),
+      existingWorkPolicy: ExistingWorkPolicy.replace,
+    );
+  } catch (e) {
+    debugPrint('Sending groups later not scheduled: $e');
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
@@ -67,7 +93,10 @@ Future<void> main() async {
   state.addListener(() => updateHomeWidget(state));
   unawaited(updateHomeWidget(state));
   // Coming back to the app may mean the widget was just added or removed.
-  AppLifecycleListener(onResume: () => offerHomeWidget(state));
+  AppLifecycleListener(
+    onResume: () => offerHomeWidget(state),
+    onHide: () => _sendGroupsLater(state),
+  );
   unawaited(offerHomeWidget(state));
   unawaited(_scheduleDailyUpdate());
 }

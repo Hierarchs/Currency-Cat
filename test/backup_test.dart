@@ -7,6 +7,7 @@ import 'package:conversion_cat/data/rates_store.dart';
 import 'package:conversion_cat/logic/backup.dart';
 import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/logic/folder.dart';
+import 'package:conversion_cat/logic/group.dart';
 import 'package:conversion_cat/logic/rates.dart';
 import 'package:conversion_cat/logic/recipe.dart';
 import 'package:conversion_cat/logic/split.dart';
@@ -54,6 +55,32 @@ const dollars = Conversion(Kind.currency, 100, 'USD', 'EUR');
 const kilos = Conversion(Kind.weight, 5, 'kg', 'lb');
 
 /// A bit of everything.
+Group flat({String name = 'Flat', int id = 41}) => Group(
+  id: id,
+  name: name,
+  currency: 'USD',
+  created: DateTime(2026, 11),
+  me: 'pM',
+  people: const {
+    'pM': GroupPerson('pM', 'Maya', hasPhone: true),
+    'pK': GroupPerson('pK', 'Kai'),
+  },
+  spends: {
+    's1': GroupSpend(
+      id: 's1',
+      title: 'Rent',
+      payer: 'pK',
+      cents: 90000,
+      currency: 'USD',
+      date: DateTime(2026, 12),
+      shares: const {'pM': 45000, 'pK': 45000},
+      by: 'pK',
+    ),
+  },
+  code: 'KX7P3MQRT',
+  wasOnline: true,
+);
+
 Backup full() => Backup(
   date: DateTime(2026, 12, 27, 14, 20),
   favorites: const [dollars, kilos],
@@ -64,6 +91,7 @@ Backup full() => Backup(
     ]),
   ],
   splits: [bill(21, 9000)],
+  groups: [flat()],
   recents: [yen(31, 500, day: 3), yen(32, 700, day: 2)],
   recipe: const [RecipeLine('Butter', 250, 'g')],
   pinned: const ['JPY', 'USD'],
@@ -124,6 +152,7 @@ void main() {
       expect(b.folders.single.items.first.note, 'Tea');
       expect(b.folders.single.spent, full().folders.single.spent);
       expect(b.splits.single.shares, bill(21, 9000).shares);
+      expect(b.groups.single.myBalance, -45000);
     });
 
     test('says it is for Conversion Cat, and what format it is', () {
@@ -133,7 +162,7 @@ void main() {
       expect(m['format'], 1);
       expect(m.keys, [
         'app', 'format', 'date', 'favorites', 'folders', 'splits', //
-        'recents', 'recipe', 'pinned', 'choices',
+        'groups', 'recents', 'recipe', 'pinned', 'choices',
       ]);
     });
 
@@ -219,6 +248,35 @@ void main() {
         }
         problem(chars.join()); // Throws anything but a BackupException.
       }
+    });
+  });
+
+  group('groups', () {
+    test('what others changed since the backup counts', () {
+      final then = flat();
+      final waiting = then.withPerson(const GroupPerson('pK', 'Kay'));
+      expect(waiting.unsent, isNotEmpty);
+      final back = Backup.decode(
+        Backup(date: DateTime(2026), groups: [waiting]).encode(),
+      ).groups.single;
+      expect(back.unsent, isEmpty);
+      expect(back.code, then.code);
+    });
+
+    test('the same group on two phones stays one', () {
+      final mine = Backup(
+        date: DateTime(2026),
+        groups: [flat(name: 'Home')],
+      );
+      final theirs = Backup(
+        date: DateTime(2026),
+        groups: [
+          flat(id: 77),
+          flat(id: 78, name: 'Trip').withCode(null),
+        ],
+      );
+      final both = mine.adding(theirs, today).groups;
+      expect(both.map((g) => g.name), ['Home', 'Trip']);
     });
   });
 

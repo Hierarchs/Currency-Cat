@@ -15,6 +15,7 @@ enum Outfit {
   archivist,
   interpreter,
   captain,
+  friend,
 }
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
@@ -50,6 +51,7 @@ const _stripe = Color(0xFFD06F1F);
 const _cream = Color(0xFFFFE9CF);
 const _ink = Color(0xFF3A2519);
 const _pink = Color(0xFFF08C8C);
+const _balloon = Color(0xFFE85D8A);
 
 class _CatPainter extends CustomPainter {
   _CatPainter(this.outfit, this.asleep, this.faceOnly, this.closed);
@@ -184,6 +186,18 @@ class _CatPainter extends CustomPainter {
 
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.friend:
+        // Holding a balloon.
+        c.drawPath(
+          Path()
+            ..moveTo(24, 86)
+            ..cubicTo(20, 76, 13, 78, 12, 62),
+          _s(_ink, 1.2),
+        );
+        c.drawPath(_poly([12, 59, 8.5, 64, 15.5, 64]), _f(_balloon));
+        c.drawOval(_oval(12, 47, 21, 26), _f(_balloon));
+        c.drawOval(_oval(8, 41, 4.5, 7), _f(Colors.white70));
+        c.drawOval(_oval(27, 86, 9, 7), _f(_cream));
       case Outfit.captain:
         // Holding a life ring.
         const middle = Offset(50, 85);
@@ -306,6 +320,22 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.friend:
+        // A striped party hat.
+        final hat = _poly([50, 1, 35, 27, 65, 27]);
+        c.drawPath(hat, _s(const Color(0xFF3F9C95), 3));
+        c.drawPath(hat, _f(const Color(0xFF3F9C95)));
+        c.save();
+        c.clipPath(hat);
+        for (final y in [9.0, 18.0, 27.0]) {
+          c.drawLine(
+            Offset(30, y + 4),
+            Offset(70, y - 4),
+            _s(const Color(0xFFFFE08A), 3.4),
+          );
+        }
+        c.restore();
+        c.drawCircle(const Offset(50, 2.5), 4.6, _f(_balloon));
       case Outfit.captain:
         // A white cap with a gold badge.
         c.drawPath(

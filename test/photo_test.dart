@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:conversion_cat/data/app_state.dart';
 import 'package:conversion_cat/data/photos.dart';
+import 'package:conversion_cat/logic/group.dart';
 import 'package:conversion_cat/logic/language.dart';
 import 'package:conversion_cat/logic/photo_text.dart';
 import 'package:conversion_cat/logic/split.dart';
@@ -12,6 +13,7 @@ import 'package:conversion_cat/screens/photo_translate_screen.dart';
 import 'package:conversion_cat/screens/receipt_screen.dart';
 import 'package:conversion_cat/screens/split_screen.dart';
 import 'package:conversion_cat/widgets/common.dart';
+import 'package:conversion_cat/widgets/people_card.dart';
 import 'package:conversion_cat/widgets/photo.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -485,6 +487,78 @@ void main() {
         scrollable: splitPage,
       );
       expect(find.widgetWithText(TextField, '23.75'), findsOneWidget);
+    });
+
+    testWidgets('goes into a group, with who had what', (t) async {
+      final group = Group(
+        id: 1,
+        name: 'Trip',
+        currency: 'EUR',
+        created: DateTime(2026),
+        me: 'pM',
+        people: {
+          for (final p in const [
+            GroupPerson('pM', 'Maya'),
+            GroupPerson('pK', 'Kai'),
+            GroupPerson('pN', 'Noor'),
+          ])
+            p.id: p,
+        },
+      );
+      final photos = FakePhotos({Script.latin: fixture('us_diner')});
+      final app = await open(
+        t,
+        photos,
+        saved: {
+          'groups': [group.encode()],
+        },
+      );
+      await goTo(t, 'Groups');
+      await t.tap(find.text('Trip'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Scan a receipt'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Take a photo'));
+      await settle(t);
+      await scrollTo(t, find.text('By what we had'));
+      expect(find.byType(PeopleCard), findsNothing);
+      await t.tap(find.text('By what we had'));
+      await t.pumpAndSettle();
+      final kai = find.descendant(
+        of: find
+            .ancestor(
+              of: find.text('1 Cheeseburger'),
+              matching: find.byType(InkWell),
+            )
+            .first,
+        matching: find.widgetWithText(FilterChip, 'Kai'),
+      );
+      await scrollTo(t, kai);
+      await t.tap(kai);
+      await t.pump();
+      await scrollTo(t, find.text('Use in group'));
+      await t.tap(find.text('Use in group'));
+      await t.pumpAndSettle();
+      expect(find.text('Add spending'), findsWidgets);
+      expect(find.widgetWithText(TextField, '77.57'), findsOneWidget);
+      final sheet = find
+          .descendant(
+            of: find.byType(BottomSheet),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final add = find.widgetWithText(FilledButton, 'Add');
+      await t.scrollUntilVisible(add, 150, scrollable: sheet);
+      await t.pumpAndSettle();
+      expect(find.text('Adds up to 77.57 USD.'), findsOneWidget);
+      await t.tap(add);
+      await t.pumpAndSettle();
+      final s = app.groups.all.single.live.single;
+      expect((s.title, s.cents, s.currency), ('Blue Door Diner', 7757, 'USD'));
+      expect(s.payer, 'pM');
+      expect(s.shares.values.reduce((a, b) => a + b), 7757);
+      expect(s.shares['pK'], greaterThan(s.shares['pM']!));
+      expect(s.rate, app.rates.convert(1, 'USD', 'EUR'));
     });
 
     testWidgets('a wrong price can be put right', (t) async {

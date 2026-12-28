@@ -1,0 +1,574 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:intl/intl.dart';
+
+import 'numbers.dart';
+import 'split.dart';
+
+/// Letters and digits that can't be mistaken for each other. Without vowels,
+/// so a code never spells a word.
+const _letters = '23456789BCDFGHJKMNPQRSTVWXYZ';
+
+String _random(int length) {
+  final r = Random.secure();
+  return [for (var i = 0; i < length; i++) _letters[r.nextInt(_letters.length)]]
+      .join();
+}
+
+/// A code nobody could guess: there are ten trillion of them.
+String newGroupCode() => _random(9);
+
+/// What's in [typed] as a code, or null when it can't be one.
+String? readGroupCode(String typed) {
+  final code = typed.toUpperCase().replaceAll(RegExp(r'[\s\-–—_.]'), '');
+  return RegExp('^[$_letters]{9}\$').hasMatch(code) ? code : null;
+}
+
+/// KX7-P3M-QRT, which is easier to read out.
+String showGroupCode(String code) =>
+    [for (var i = 0; i < 9; i += 3) code.substring(i, i + 3)].join('-');
+
+const maxNameLength = 40, maxTitleLength = 60;
+
+/// Amounts are kept below this many cents, so the sums stay exact.
+const maxCents = 1000000000000;
+
+String? _text(Object? v, int most) {
+  if (v is! String) return null;
+  final s = v.trim();
+  return s.isEmpty || s.length > most ? null : s;
+}
+
+/// Someone in a group, whether or not they have the app.
+class GroupPerson {
+  const GroupPerson(
+    this.id,
+    this.name, {
+    this.hasPhone = false,
+    this.gone = false,
+  });
+
+  static String newId() => 'p${_random(9)}';
+
+  final String id, name;
+
+  /// Whether they joined on their own phone.
+  final bool hasPhone;
+
+  /// Taken out of the group. What they spent still counts.
+  final bool gone;
+
+  GroupPerson copyWith({String? name, bool? hasPhone, bool? gone}) =>
+      GroupPerson(
+        id,
+        name ?? this.name,
+        hasPhone: hasPhone ?? this.hasPhone,
+        gone: gone ?? this.gone,
+      );
+
+  Map<String, Object> toJson() => {
+    'name': name,
+    if (hasPhone) 'phone': true,
+    if (gone) 'gone': true,
+  };
+
+  static GroupPerson? tryFromJson(String id, Object? json) {
+    if (json is! Map) return null;
+    final name = _text(json['name'], maxNameLength);
+    return name == null
+        ? null
+        : GroupPerson(
+            id,
+            name,
+            hasPhone: json['phone'] == true,
+            gone: json['gone'] == true,
+          );
+  }
+}
+
+/// Something one person paid for, or money handed over to settle up.
+class GroupSpend {
+  const GroupSpend({
+    required this.id,
+    required this.title,
+    required this.payer,
+    required this.cents,
+    required this.currency,
+    this.rate = 1,
+    required this.date,
+    required this.shares,
+    this.isPayment = false,
+    this.isDeleted = false,
+    required this.by,
+  });
+
+  static String newId() => 's${_random(11)}';
+
+  final String id, title;
+
+  /// Who paid, and who added or last changed this. Ids of people.
+  final String payer, by;
+
+  /// In the smallest coin of [currency].
+  final int cents;
+  final String currency;
+
+  /// What one [currency] was worth in the group's own currency that day.
+  final double rate;
+  final DateTime date;
+
+  /// How much of [cents] each person had, by their id.
+  final Map<String, int> shares;
+
+  /// Someone paying someone else back, which isn't spending.
+  final bool isPayment;
+
+  /// Kept, so that other phones hear about it and it can be undone.
+  final bool isDeleted;
+
+  double get amount => cents / cashScale(currency);
+  String get amountText => '${formatCash(amount, currency)} $currency';
+
+  GroupSpend copyWith({bool? isDeleted, String? by}) => GroupSpend(
+    id: id,
+    title: title,
+    payer: payer,
+    cents: cents,
+    currency: currency,
+    rate: rate,
+    date: date,
+    shares: shares,
+    isPayment: isPayment,
+    isDeleted: isDeleted ?? this.isDeleted,
+    by: by ?? this.by,
+  );
+
+  /// Whether everyone who shares in it has the same part, give or take a cent.
+  bool get isEqual {
+    final parts = shares.values;
+    return parts.reduce(max) - parts.reduce(min) <= 1;
+  }
+
+  Map<String, Object> toJson() => {
+    'title': title,
+    'payer': payer,
+    'cents': cents,
+    'currency': currency,
+    'rate': rate,
+    'date': date.toUtc().millisecondsSinceEpoch,
+    // Always in the same order, so that two copies can be compared.
+    'shares': {for (final id in shares.keys.toList()..sort()) id: shares[id]!},
+    if (isPayment) 'payment': true,
+    if (isDeleted) 'deleted': true,
+    'by': by,
+  };
+
+  /// Null when it can't be understood, or doesn't add up.
+  static GroupSpend? tryFromJson(String id, Object? json) {
+    if (json is! Map) return null;
+    final title = _text(json['title'], maxTitleLength);
+    if (json
+        case {
+          'payer': final String payer,
+          'cents': final int cents,
+          'currency': final String currency,
+          'rate': final num rate,
+          'date': final int date,
+          'shares': final Map shares,
+          'by': final String by,
+        }
+        when title != null &&
+            cents > 0 &&
+            cents <= maxCents &&
+            RegExp(r'^[A-Z]{3}$').hasMatch(currency) &&
+            rate > 0 &&
+            rate.isFinite &&
+            date.abs() < 8640000000000000) {
+      final had = {
+        for (final e in shares.entries)
+          if (e.value case final int part when part > 0) '${e.key}': part,
+      };
+      if (had.values.fold(0, (a, b) => a + b) != cents) return null;
+      return GroupSpend(
+        id: id,
+        title: title,
+        payer: payer,
+        cents: cents,
+        currency: currency,
+        rate: rate.toDouble(),
+        date: DateTime.fromMillisecondsSinceEpoch(date),
+        shares: had,
+        isPayment: json['payment'] == true,
+        isDeleted: json['deleted'] == true,
+        by: by,
+      );
+    }
+    return null;
+  }
+}
+
+/// How someone stands in a group, in cents of its currency.
+class Standing {
+  const Standing(this.person, this.paid, this.share, this.balance);
+  final GroupPerson person;
+
+  /// Everything they paid for, and their part of everything.
+  final int paid, share;
+
+  /// What they get back, or owe when it's negative. Counts payments between
+  /// people too.
+  final int balance;
+}
+
+/// [cents] that [from] should give [to].
+typedef Debt = ({GroupPerson from, GroupPerson to, int cents});
+
+/// Friends who share costs. It lives on the phone. With a [code] it's also
+/// online, so that others can join and see the same.
+class Group {
+  const Group({
+    required this.id,
+    required this.name,
+    required this.currency,
+    required this.created,
+    required this.me,
+    required this.people,
+    this.spends = const {},
+    this.code,
+    this.wasOnline = false,
+    this.unsent = const {},
+  });
+
+  /// Only means something on this phone.
+  final int id;
+  final String name, currency;
+  final DateTime created;
+
+  /// Which of the [people] uses this phone.
+  final String me;
+
+  /// Both by id. Includes people who are gone and spending that's deleted.
+  final Map<String, GroupPerson> people;
+  final Map<String, GroupSpend> spends;
+
+  /// Null while it's only on this phone.
+  final String? code;
+
+  /// Whether the online copy has been seen, so if it's missing, someone
+  /// deleted it.
+  final bool wasOnline;
+
+  /// Whether someone deleted it for everyone, which leaves this copy.
+  bool get isLeftOver => code == null && wasOnline;
+
+  /// What changed here that the online copy doesn't have yet, such as `info`
+  /// or `people/p2`.
+  final Set<String> unsent;
+
+  Group copyWith({
+    int? id,
+    String? name,
+    String? me,
+    Map<String, GroupPerson>? people,
+    Map<String, GroupSpend>? spends,
+    bool? wasOnline,
+    Set<String>? unsent,
+  }) => Group(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    currency: currency,
+    created: created,
+    me: me ?? this.me,
+    people: people ?? this.people,
+    spends: spends ?? this.spends,
+    code: code,
+    wasOnline: wasOnline ?? this.wasOnline,
+    unsent: unsent ?? this.unsent,
+  );
+
+  Set<String> _changed(String what) =>
+      code == null ? const {} : {...unsent, what};
+
+  Group renamed(String name) => copyWith(name: name, unsent: _changed('info'));
+
+  /// Adds someone, or replaces them.
+  Group withPerson(GroupPerson p) => copyWith(
+    people: {...people, p.id: p},
+    unsent: _changed('people/${p.id}'),
+  );
+
+  /// Adds spending, or replaces it.
+  Group withSpend(GroupSpend s) => copyWith(
+    spends: {...spends, s.id: s},
+    unsent: _changed('spends/${s.id}'),
+  );
+
+  /// Ready to go online under [code], or null when it's no longer there.
+  Group withCode(String? code) => Group(
+    id: id,
+    name: name,
+    currency: currency,
+    created: created,
+    me: me,
+    people: people,
+    spends: spends,
+    code: code,
+    wasOnline: code == null,
+    unsent: code == null
+        ? const {}
+        : {
+            'info',
+            for (final id in people.keys) 'people/$id',
+            for (final id in spends.keys) 'spends/$id',
+          },
+  );
+
+  double get _scale => cashScale(currency);
+  String money(int cents) =>
+      '${formatCash(cents / _scale, currency)} $currency';
+
+  /// What [s] comes to in the group's currency.
+  int valueOf(GroupSpend s) => s.currency == currency
+      ? s.cents
+      : (s.amount * s.rate * _scale).clamp(1, maxCents).round();
+
+  /// The same, for each person who shares in it.
+  Map<String, int> partsOf(GroupSpend s) {
+    // Every phone has to hand out leftover cents in the same order.
+    final ids = s.shares.keys.toList()..sort();
+    final parts = shareOut(valueOf(s), [for (final id in ids) s.shares[id]!]);
+    return {for (final (i, id) in ids.indexed) id: parts[i]};
+  }
+
+  /// Everything that counts, newest first. Leaves out spending by or for
+  /// someone this phone doesn't know about.
+  List<GroupSpend> get live =>
+      [
+        for (final s in spends.values)
+          if (!s.isDeleted &&
+              people.containsKey(s.payer) &&
+              s.shares.keys.every(people.containsKey))
+            s,
+      ]..sort(
+        (a, b) =>
+            a.date == b.date ? a.id.compareTo(b.id) : b.date.compareTo(a.date),
+      );
+
+  int get total =>
+      live.fold(0, (sum, s) => s.isPayment ? sum : sum + valueOf(s));
+
+  /// Everyone who's in it now, with the user first and then by name.
+  List<GroupPerson> get members => _sorted(people.values.where((p) => !p.gone));
+
+  List<GroupPerson> _sorted(Iterable<GroupPerson> list) =>
+      list.toList()..sort((a, b) {
+        if ((a.id == me) != (b.id == me)) return a.id == me ? -1 : 1;
+        final names = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        return names != 0 ? names : a.id.compareTo(b.id);
+      });
+
+  /// Everyone who's in it now, and anyone who left but still counts.
+  List<Standing> get standings {
+    final paid = <String, int>{}, share = <String, int>{};
+    final balance = <String, int>{};
+    void add(Map<String, int> to, String id, int cents) =>
+        to[id] = (to[id] ?? 0) + cents;
+    for (final s in live) {
+      if (!s.isPayment) add(paid, s.payer, valueOf(s));
+      add(balance, s.payer, valueOf(s));
+      partsOf(s).forEach((id, part) {
+        if (!s.isPayment) add(share, id, part);
+        add(balance, id, -part);
+      });
+    }
+    return [
+      for (final p in _sorted(
+        people.values.where((p) => !p.gone || balance.containsKey(p.id)),
+      ))
+        Standing(p, paid[p.id] ?? 0, share[p.id] ?? 0, balance[p.id] ?? 0),
+    ];
+  }
+
+  /// The payments that make everyone even. Whoever owes the most pays whoever
+  /// gets the most, so there are always fewer payments than people.
+  List<Debt> get debts {
+    final left = {for (final s in standings) s.person: s.balance};
+    final result = <Debt>[];
+    while (true) {
+      final open =
+          [
+            for (final e in left.entries)
+              if (e.value != 0) e,
+          ]..sort(
+            (a, b) => a.value != b.value
+                ? a.value - b.value
+                : a.key.id.compareTo(b.key.id),
+          );
+      if (open.length < 2) return result;
+      final from = open.first, to = open.last;
+      final cents = min(-from.value, to.value);
+      result.add((from: from.key, to: to.key, cents: cents));
+      left[from.key] = from.value + cents;
+      left[to.key] = to.value - cents;
+    }
+  }
+
+  /// What the user gets back, or owes when it's negative.
+  int get myBalance =>
+      standings.where((s) => s.person.id == me).firstOrNull?.balance ?? 0;
+
+  /// Plain text to paste into a chat.
+  String get summary {
+    final debts = this.debts;
+    return [
+      name,
+      'Total spent: ${money(total)}',
+      for (final s in standings)
+        if (s.paid > 0) '${s.person.name} paid ${money(s.paid)}',
+      if (total > 0) debts.isEmpty ? 'Everyone is even' : 'To settle up:',
+      for (final d in debts)
+        '${d.from.name} pays ${d.to.name} ${money(d.cents)}',
+    ].join('\n');
+  }
+
+  /// To paste into a chat with whoever should join.
+  String get invitation =>
+      'Join my group "$name" in Conversion Cat. Open Groups, tap Join, and '
+      'type this code:\n${showGroupCode(code!)}';
+
+  /// The part of it that's online, for `info`, `people/p2` and so on.
+  Object part(String path) => switch (path.split('/')) {
+    ['people', final id] => people[id]!.toJson(),
+    ['spends', final id] => spends[id]!.toJson(),
+    _ => {
+      'name': name,
+      'currency': currency,
+      'created': created.toUtc().millisecondsSinceEpoch,
+    },
+  };
+
+  /// A group from its online copy, or null when that can't be understood. The
+  /// user still has to say who they are.
+  static Group? tryFromOnline(int id, String code, Object? online) {
+    if (online
+        case {
+          'info': {
+            'name': final Object name,
+            'currency': final String currency,
+            'created': final int created,
+          },
+        }
+        when RegExp(r'^[A-Z]{3}$').hasMatch(currency) &&
+            created.abs() < 8640000000000000) {
+      final title = _text(name, maxNameLength);
+      if (title == null) return null;
+      return Group(
+        id: id,
+        name: title,
+        currency: currency,
+        created: DateTime.fromMillisecondsSinceEpoch(created),
+        me: '',
+        people: const {},
+        code: code,
+        wasOnline: true,
+      ).merged(online as Map);
+    }
+    return null;
+  }
+
+  /// This with everything new from the [online] copy. What was changed here
+  /// and hasn't been sent yet stays.
+  Group merged(Map online) {
+    final unsent = {...this.unsent};
+
+    Map<String, T> join<T extends Object>(
+      String kind,
+      Map<String, T> mine,
+      T? Function(String id, Object? json) read,
+    ) {
+      final theirs = online[kind] is Map ? online[kind] as Map : const {};
+      // Nothing is ever taken away online, so if it's not there, it still has
+      // to be sent. That can happen after restoring a backup.
+      for (final id in mine.keys) {
+        if (!theirs.containsKey(id)) unsent.add('$kind/$id');
+      }
+      return {
+        ...mine,
+        for (final e in theirs.entries)
+          if (!unsent.contains('$kind/${e.key}'))
+            '${e.key}': ?read('${e.key}', e.value),
+      };
+    }
+
+    final people = join('people', this.people, GroupPerson.tryFromJson);
+    final spends = join('spends', this.spends, GroupSpend.tryFromJson);
+    final info = online['info'];
+    return copyWith(
+      name: unsent.contains('info') || info is! Map
+          ? name
+          : _text(info['name'], maxNameLength) ?? name,
+      people: people,
+      spends: spends,
+      wasOnline: true,
+      unsent: unsent,
+    );
+  }
+
+  /// After [sent] was, except for what has changed again since.
+  Group afterSending(Group sent) => copyWith(
+    wasOnline: true,
+    unsent: {
+      for (final path in unsent)
+        if (!sent.unsent.contains(path) ||
+            jsonEncode(part(path)) != jsonEncode(sent.part(path)))
+          path,
+    },
+  );
+
+  String encode() => jsonEncode({
+    'id': id,
+    'info': part('info'),
+    'me': me,
+    'people': {for (final p in people.values) p.id: p.toJson()},
+    'spends': {for (final s in spends.values) s.id: s.toJson()},
+    'code': ?code,
+    if (wasOnline) 'online': true,
+    if (unsent.isNotEmpty) 'unsent': unsent.toList(),
+  });
+
+  /// Null when the saved data can't be understood.
+  static Group? tryDecode(String saved) {
+    try {
+      final m = jsonDecode(saved) as Map<String, dynamic>;
+      final code = m['code'] as String?;
+      final g = tryFromOnline(m['id'] as int, code ?? '', m);
+      final me = m['me'] as String;
+      if (g == null || !g.people.containsKey(me)) return null;
+      return Group(
+        id: g.id,
+        name: g.name,
+        currency: g.currency,
+        created: g.created,
+        me: me,
+        people: g.people,
+        spends: g.spends,
+        code: code,
+        wasOnline: m['online'] == true,
+        unsent: {
+          for (final path in m['unsent'] as List? ?? const [])
+            if (path == 'info' ||
+                g.people.containsKey('$path'.replaceFirst('people/', '')) ||
+                g.spends.containsKey('$path'.replaceFirst('spends/', '')))
+              '$path',
+        },
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// 12 Dec, or 12 Dec 2025 when that was another year.
+String groupDate(DateTime d) =>
+    DateFormat(d.year == DateTime.now().year ? 'd MMM' : 'd MMM y').format(d);

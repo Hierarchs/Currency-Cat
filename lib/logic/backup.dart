@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'conversion.dart';
 import 'folder.dart';
+import 'group.dart';
 import 'rates.dart';
 import 'recipe.dart';
 import 'split.dart';
@@ -30,6 +31,7 @@ class Backup {
     this.favorites = const [],
     this.folders = const [],
     this.splits = const [],
+    this.groups = const [],
     this.recents = const [],
     this.recipe = const [],
     this.pinned,
@@ -41,6 +43,7 @@ class Backup {
   final List<Conversion> favorites;
   final List<Folder> folders;
   final List<BillSplit> splits;
+  final List<Group> groups;
   final List<SavedConversion> recents;
   final List<RecipeLine> recipe;
 
@@ -58,6 +61,7 @@ class Backup {
       favorites.isEmpty &&
       folders.isEmpty &&
       splits.isEmpty &&
+      groups.isEmpty &&
       recents.isEmpty &&
       recipe.isEmpty;
 
@@ -73,6 +77,7 @@ class Backup {
     'favorites': [for (final c in favorites) jsonDecode(c.encode())],
     'folders': [for (final f in folders) jsonDecode(f.encode())],
     'splits': [for (final s in splits) jsonDecode(s.encode())],
+    'groups': [for (final g in groups) jsonDecode(g.encode())],
     'recents': [for (final r in recents) r.toJson()],
     'recipe': [for (final l in recipe) l.toJson()],
     'pinned': ?pinned,
@@ -121,6 +126,12 @@ class Backup {
       ),
       folders: folders,
       splits: read(m['splits'], (s) => BillSplit.tryDecode(jsonEncode(s))),
+      groups: read(m['groups'], (g) {
+        final group = Group.tryDecode(jsonEncode(g));
+        // The others may have changed things since, so theirs counts. What
+        // they never got is sent anyway.
+        return group?.copyWith(unsent: const {});
+      }),
       recents: read(m['recents'], SavedConversion.tryFromJson),
       recipe: read(m['recipe'], RecipeLine.tryFromJson),
       pinned: pinned is List ? [...pinned.whereType<String>()] : null,
@@ -140,6 +151,9 @@ class Backup {
     final theirs = {for (final f in other.folders) f.id: f};
     final bills = {for (final s in splits) s.id};
     final seen = {for (final r in recents) r.id};
+    final joined = {
+      for (final g in groups) ...[g.id, ?g.code],
+    };
     return Backup(
       date: date,
       favorites: {...favorites, ...other.favorites}.toList(),
@@ -154,6 +168,11 @@ class Backup {
         other.splits.where((s) => !bills.contains(s.id)),
         (s) => s.date,
       ),
+      groups: [
+        ...groups,
+        for (final g in other.groups)
+          if (!joined.contains(g.id) && !joined.contains(g.code)) g,
+      ],
       recents: _newestFirst(
         recents,
         other.recents.where((r) => !seen.contains(r.id)),

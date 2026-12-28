@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
@@ -11,6 +12,8 @@ import '../logic/recipe.dart';
 import '../logic/split.dart';
 import 'currencies.dart';
 import 'files.dart';
+import 'group_server.dart';
+import 'group_store.dart';
 import 'photos.dart';
 import 'rates_store.dart';
 import 'translator.dart';
@@ -24,15 +27,22 @@ class AppState extends ChangeNotifier {
     TranslationEngine? engine,
     PhotoEngine? photos,
     FileEngine? files,
+    GroupServer? groupServer,
   }) : translator = Translator(engine ?? GoogleEngine()),
        photos = photos ?? PhoneEngine(),
-       files = files ?? const PhoneFiles();
+       files = files ?? const PhoneFiles(),
+       groups = GroupStore(prefs, groupServer ?? onlineGroups) {
+    groups.addListener(notifyListeners);
+  }
 
   final SharedPreferences prefs;
   final RatesStore store;
   final Translator translator;
   final PhotoEngine photos;
   final FileEngine files;
+
+  /// Friends who share costs.
+  final GroupStore groups;
   Rates rates;
   bool updating = false;
 
@@ -54,6 +64,7 @@ class AppState extends ChangeNotifier {
     TranslationEngine? engine,
     PhotoEngine? photos,
     FileEngine? files,
+    GroupServer? groupServer,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     final s = store ?? RatesStore(prefs);
@@ -64,6 +75,7 @@ class AppState extends ChangeNotifier {
       engine: engine,
       photos: photos,
       files: files,
+      groupServer: groupServer,
     );
     if (app.beforeRestore case final old?
         when DateTime.now().difference(old.date) > _keepOld) {
@@ -74,10 +86,12 @@ class AppState extends ChangeNotifier {
 
   /// Called on launch and whenever the app comes back to the front.
   Future<void> refreshIfDue() async {
-    // The background job may have saved newer rates.
+    // The background jobs may have saved newer rates, or sent a group.
     await prefs.reload();
+    groups.reload();
     rates = await store.load();
     notifyListeners();
+    unawaited(groups.syncAll());
     if (store.isDue(rates)) await refresh();
   }
 
@@ -263,6 +277,7 @@ class AppState extends ChangeNotifier {
     favorites: favorites,
     folders: folders,
     splits: splits,
+    groups: groups.all,
     recents: recents,
     recipe: recipe,
     pinned: prefs.getStringList('pinned'),
@@ -315,6 +330,8 @@ class AppState extends ChangeNotifier {
     favorites = backup.favorites;
     folders = backup.folders;
     splits = backup.splits;
+    groups.all = backup.groups;
+    unawaited(groups.syncAll());
     recents = backup.recents;
     recipe = backup.recipe;
   }

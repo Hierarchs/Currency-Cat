@@ -200,8 +200,8 @@ class _BackupScreenState extends State<BackupScreen> {
           ),
         ),
         const Hint(
-          'The file has your favorites, folders, bills, recent conversions, '
-          'recipe and settings. Languages for the translator have to be '
+          'The file has your favorites, folders, bills, groups, recent '
+          'conversions, recipe and settings. Languages for the translator have to be '
           "downloaded again. The file isn't locked with a password, so keep it "
           'somewhere only you can open.',
         ),
@@ -228,6 +228,7 @@ class _Counts extends StatelessWidget {
         (backup.favorites.length, 'favorite', 'favorites'),
         (backup.folders.length, 'folder', 'folders'),
         (backup.splits.length, 'bill', 'bills'),
+        (backup.groups.length, 'group', 'groups'),
       ])
         Expanded(
           child: MergeSemantics(

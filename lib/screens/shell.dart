@@ -16,6 +16,7 @@ import 'backup_screen.dart';
 import 'baking_screen.dart';
 import 'currency_screen.dart';
 import 'folders_screen.dart';
+import 'groups_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
 import 'photo_translate_screen.dart';
@@ -87,6 +88,9 @@ class _ShellState extends State<Shell> {
   /// The folder being looked at, or null for the list of folders.
   final _folder = ValueNotifier<int?>(null);
 
+  /// The same for groups.
+  final _group = ValueNotifier<int?>(null);
+
   final _split = GlobalKey<SplitScreenState>();
 
   late final StreamSubscription<Conversion> _taps;
@@ -127,6 +131,7 @@ class _ShellState extends State<Shell> {
     _taps.cancel();
     _calculator.dispose();
     _folder.dispose();
+    _group.dispose();
     super.dispose();
   }
 
@@ -135,6 +140,8 @@ class _ShellState extends State<Shell> {
       setState(() => _drop = _Drop.none);
     } else if (_current == Tool.folders && _folder.value != null) {
       _folder.value = null;
+    } else if (_current == Tool.groups && _group.value != null) {
+      _group.value = null;
     } else {
       _show(null);
     }
@@ -147,7 +154,7 @@ class _ShellState extends State<Shell> {
 
   void _startOver() {
     if (!mounted) return;
-    _folder.value = null;
+    _folder.value = _group.value = null;
     setState(() => _visited.removeWhere((tool, _) => tool != _current));
   }
 
@@ -177,7 +184,7 @@ class _ShellState extends State<Shell> {
   }
 
   void _open(Tool tool, [Conversion? preset]) {
-    _folder.value = null;
+    _folder.value = _group.value = null;
     if (preset != null || !_visited.containsKey(tool)) {
       // A new key makes the screen start fresh with the preset.
       _visited[tool] = KeyedSubtree(
@@ -190,6 +197,7 @@ class _ShellState extends State<Shell> {
           Tool.distance => UnitScreen(Kind.distance, preset: preset),
           Tool.translate => const TranslateScreen(),
           Tool.split => SplitScreen(key: _split),
+          Tool.groups => GroupsScreen(openId: _group),
           Tool.folders => FoldersScreen(openId: _folder),
           Tool.backup => const BackupScreen(),
         },

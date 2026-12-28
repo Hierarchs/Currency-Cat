@@ -19,19 +19,28 @@ import '../widgets/tool.dart';
 /// Reads a receipt, lets the user check it and say who had what, and gives
 /// back a bill to split.
 class ReceiptScreen extends StatefulWidget {
-  const ReceiptScreen(this.path, {super.key, required this.names});
+  const ReceiptScreen(
+    this.path, {
+    super.key,
+    required this.names,
+    this.fixed = false,
+  });
   final String path;
 
   /// Everyone who's splitting so far.
   final List<String> names;
 
+  /// Whether it's always between exactly these people.
+  final bool fixed;
+
   static Future<BillSplit?> open(
     BuildContext context,
     String path,
-    List<String> names,
-  ) => Navigator.of(context).push(
+    List<String> names, {
+    bool fixed = false,
+  }) => Navigator.of(context).push(
     MaterialPageRoute<BillSplit>(
-      builder: (_) => ReceiptScreen(path, names: names),
+      builder: (_) => ReceiptScreen(path, names: names, fixed: fixed),
     ),
   );
 
@@ -202,7 +211,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
     final image = _image, receipt = _receipt;
     return SubPage(
       title: 'Receipt',
-      tool: Tool.split,
+      tool: widget.fixed ? Tool.groups : Tool.split,
       children: [
         if (image != null) ...[
           PhotoCard(image, label: 'Your receipt. Opens full screen.'),
@@ -323,7 +332,8 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
         onChanged: (b) => setState(() => _byItem = b),
       ),
       const SizedBox(height: 10),
-      PeopleCard(count: _count, onChanged: (n) => setState(() => _count = n)),
+      if (!widget.fixed)
+        PeopleCard(count: _count, onChanged: (n) => setState(() => _count = n)),
       SectionTitle('Items', count: _items.length),
       if (_byItem)
         const Padding(
@@ -370,7 +380,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
       const SizedBox(height: 14),
       FilledButton(
         onPressed: _bill > 0 ? _use : null,
-        child: const Text('Use in bill split'),
+        child: Text(widget.fixed ? 'Use in group' : 'Use in bill split'),
       ),
     ];
   }

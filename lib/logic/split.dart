@@ -21,6 +21,24 @@ class SplitPerson {
   final double value;
 }
 
+/// Shares [cents] out by weight, without losing any. Leftover cents go to
+/// whoever was rounded down the most.
+List<int> shareOut(int cents, List<num> weights) {
+  final sum = weights.fold(0.0, (a, b) => a + b);
+  if (sum <= 0) return List.filled(weights.length, 0);
+  // As doubles, because big whole numbers would overflow.
+  final exact = [for (final w in weights) cents * w.toDouble() / sum];
+  final shares = [for (final e in exact) e.floor()];
+  int lost(int i) => ((exact[i] - shares[i]) * 1e6).round();
+  final order = List.generate(weights.length, (i) => i)
+    ..sort((a, b) => lost(a) != lost(b) ? lost(b) - lost(a) : a - b);
+  final left = cents - shares.fold(0, (a, b) => a + b);
+  for (var i = 0; i < left; i++) {
+    shares[order[i % order.length]]++;
+  }
+  return shares;
+}
+
 /// A bill and who pays what. All sums are done in whole cents, so the shares
 /// always add up to exactly the total.
 class BillSplit {
@@ -96,18 +114,7 @@ class BillSplit {
       SplitMode.percent => sum / 100,
     };
     final pot = isComplete ? _totalCents : (_totalCents * portion).round();
-    final exact = [for (final w in weights) pot * w / sum];
-    final cents = [for (final e in exact) e.floor()];
-
-    // Leftover cents go to whoever was rounded down the most.
-    int lost(int i) => ((exact[i] - cents[i]) * 1e6).round();
-    final order = List.generate(people.length, (i) => i)
-      ..sort((a, b) => lost(a) != lost(b) ? lost(b) - lost(a) : a - b);
-    final left = pot - cents.fold(0, (a, b) => a + b);
-    for (var i = 0; i < left; i++) {
-      cents[order[i % order.length]]++;
-    }
-    return [for (final c in cents) _money(c)];
+    return [for (final c in shareOut(pot, weights)) _money(c)];
   }
 
   /// What [person] pays, by place in the list, or everything for [wholeBill].
