@@ -14,9 +14,11 @@ opening the app. A translator covers English, Spanish, Mandarin, Cantonese, Fren
 German, Korean and Japanese, and works offline once a language is downloaded. It
 also translates photos of signs and menus, writing the translation over the words.
 The bill splitter can read a photo of a receipt, and split it by who had what.
+Groups show what each friend spent and who owes whom, and can be shared with a code
+once a free database is set up.
 Everything can be saved to a backup file and restored on another phone.
 
-**Planned:** friend groups, iPhone widget, final mascot art.
+**Planned:** iPhone widget, final mascot art.
 
 ## Run it
 
@@ -99,6 +101,49 @@ Everything can be saved to a backup file and restored on another phone.
   them as they are. Other languages are translated from the English name.
 - To fix or add a dish, add a line in simplified characters. The tests check that
   the list stays tidy.
+
+## Groups
+
+- `lib/logic/group.dart` has the people, the spending, who owes whom, and how
+  two copies of a group are matched up. All sums are in whole cents. Every phone
+  works out the same numbers.
+- Groups are saved on the phone, so everything works without internet.
+  `lib/data/group_store.dart` marks what changed and sends it when it can: right
+  away, every 10 seconds while the group is open, when the app opens, and on
+  Android in the background once there's internet.
+- If two people change the same thing without internet, the one sent last stays.
+  Nothing is ever really deleted online, only marked, so it can be undone.
+- There are no accounts. Whoever knows a group's 9-character code can see and
+  change it. Codes can't be listed, and there are ten trillion of them.
+
+### Turning on sharing
+
+Groups are shared through a [Firebase](https://firebase.google.com) Realtime
+Database. The free plan needs no payment card and allows 100 phones with a group
+open at the same time, 1 GB stored and 360 MB downloaded a day. When that's used
+up it stops until the next day, and phones keep their changes until then.
+
+1. Make a project in the [Firebase console](https://console.firebase.google.com).
+   Google Analytics isn't needed.
+2. Open Databases & Storage, then Realtime Database, and create one in locked
+   mode.
+3. Under Rules, replace everything with `firebase/database.rules.json` and
+   publish.
+4. Put the link shown under Data in `groupsLink` in `lib/data/group_server.dart`,
+   or build with `--dart-define=GROUPS_LINK=https://...`.
+
+Without a link, the app hides everything about sharing.
+
+### Testing with the real rules
+
+`test/group_online_test.dart` runs two phones against Firebase's own test server,
+and tries to break in. It's skipped unless the server is running, which needs Java
+25 or newer:
+
+```
+firebase emulators:start --only database --project demo-cat
+FIREBASE_TEST_SERVER=127.0.0.1:9000 flutter test test/group_online_test.dart
+```
 
 ## Reading photos
 

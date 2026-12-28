@@ -164,6 +164,31 @@ void main() {
       same(a, b);
     });
 
+    test('takes the longest names, and tiny exchange rates', () async {
+      final ((a, _), (b, _), _) = await pair();
+      final name = clip('🏖️' * 60, maxNameLength);
+      final json = dinner('s77777777777', maxCents).toJson();
+      a.put(
+        a
+            .find(1)!
+            .renamed(name)
+            .withPerson(GroupPerson('pNNNNNNNNN', clip('é' * 60, 40)))
+            .withSpend(
+              GroupSpend.tryFromJson('s77777777777', {
+                ...json,
+                'title': clip('🍜' * 60, maxTitleLength),
+                'currency': 'VND',
+                'rate': 1.17e-7,
+              })!,
+            ),
+      );
+      await a.sync(1);
+      expect(a.statusOf(a.find(1)!), GroupStatus.upToDate);
+      await b.sync(9);
+      same(a, b);
+      expect(b.find(9)!.spends['s77777777777']!.rate, 1.17e-7);
+    });
+
     test('an open group changes by itself', () async {
       final ((a, _), (b, _), _) = await pair();
       final stop = b.watch(9);

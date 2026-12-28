@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:characters/characters.dart';
 import 'package:intl/intl.dart';
 
 import 'numbers.dart';
@@ -33,6 +34,19 @@ const maxNameLength = 40, maxTitleLength = 60;
 
 /// Amounts are kept below this many cents, so the sums stay exact.
 const maxCents = 1000000000000;
+
+/// [s] cut to what can be saved. An emoji counts as two or more, so this isn't
+/// the number of characters someone sees.
+String clip(String s, int most) {
+  s = s.trim();
+  if (s.length <= most) return s;
+  final kept = StringBuffer();
+  for (final c in s.characters) {
+    if (kept.length + c.length > most) break;
+    kept.write(c);
+  }
+  return kept.toString().trim();
+}
 
 String? _text(Object? v, int most) {
   if (v is! String) return null;

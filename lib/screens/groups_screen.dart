@@ -362,7 +362,7 @@ class _GroupPageState extends State<_GroupPage> {
               padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
             ),
             icon: const Icon(Icons.arrow_back_rounded),
-            label: const Text('All groups'),
+            label: const Text('Groups'),
           ),
           PopupMenuButton<_GroupAction>(
             tooltip: 'Group options',

@@ -239,7 +239,7 @@ class _FolderPage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
             ),
             icon: const Icon(Icons.arrow_back_rounded),
-            label: const Text('All folders'),
+            label: const Text('Folders'),
           ),
           PopupMenuButton<_FolderAction>(
             tooltip: 'Folder options',

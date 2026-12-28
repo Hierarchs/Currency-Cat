@@ -207,6 +207,18 @@ void main() {
       expect(Group.tryDecode('nonsense'), isNull);
     });
 
+    test('nothing typed in is too long to read back', () {
+      const family = '👨‍👩‍👧‍👦'; // One character on screen, eleven saved.
+      final name = clip(family * maxNameLength, maxNameLength);
+      expect(name, family * 3);
+      expect(clip(' Kai ', maxNameLength), 'Kai');
+      expect(clip('x' * 50, maxNameLength), 'x' * 40);
+      final g = trip().renamed(name).withPerson(kai.copyWith(name: name));
+      final back = Group.tryDecode(g.encode())!;
+      expect(back.name, name);
+      expect(back.people['pK']!.name, name);
+    });
+
     test('nothing is waiting to be sent while it is on one phone', () {
       final g = trip().withSpend(spend('s1', maya, {kai: 5}));
       expect(g.unsent, isEmpty);

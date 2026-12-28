@@ -73,7 +73,7 @@ class _NewGroupState extends State<_NewGroup> {
     if (!_ready) return;
     final me = GroupPerson(
       GroupPerson.newId(),
-      _me.text.trim(),
+      clip(_me.text, maxNameLength),
       hasPhone: true,
     );
     _app
@@ -83,7 +83,7 @@ class _NewGroupState extends State<_NewGroup> {
       context,
       Group(
         id: _app.newId(),
-        name: _name.text.trim(),
+        name: clip(_name.text, maxNameLength),
         currency: _currency,
         created: DateTime.now(),
         me: me.id,
@@ -215,7 +215,7 @@ class _NameDialogState extends State<_NameDialog> {
   }
 
   void _done() {
-    final name = _name.text.trim();
+    final name = clip(_name.text, maxNameLength);
     if (name.isNotEmpty) Navigator.pop(context, name);
   }
 
@@ -339,7 +339,7 @@ class _JoinSheetState extends State<_JoinSheet> {
 
   void _join() {
     final g = _found!;
-    final name = _name.text.trim();
+    final name = clip(_name.text, maxNameLength);
     final me =
         g.people[_who]?.copyWith(hasPhone: true) ??
         GroupPerson(GroupPerson.newId(), name, hasPhone: true);
@@ -675,7 +675,7 @@ class _SpendSheetState extends State<_SpendSheet> {
 
   void _save(BillSplit bill, double rate) {
     final scale = cashScale(_currency), shares = bill.shares;
-    final title = _title.text.trim();
+    final title = clip(_title.text, maxTitleLength);
     Navigator.pop(
       context,
       GroupSpend(

@@ -50,7 +50,7 @@ class FirebaseGroups implements GroupServer {
 
   static const _patience = Duration(seconds: 15);
 
-  /// The server says it's still there every 30 seconds.
+  /// The server normally says it's still there about every 30 seconds.
   static const _silence = Duration(seconds: 75);
 
   Uri _url(String path, {bool silent = false}) {

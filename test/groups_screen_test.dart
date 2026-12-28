@@ -231,6 +231,33 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('names full of emoji are still there after a restart', (t) async {
+    final app = await launch(t);
+    await t.tap(find.text('New group'));
+    await t.pumpAndSettle();
+    await t.enterText(field('Name'), '🏖️' * 60);
+    await t.enterText(field('Your name'), '🐱' * 60);
+    await t.pump();
+    await t.tap(find.text('Create'));
+    await t.pumpAndSettle();
+    await tapOn(t, find.text('Add someone'));
+    await t.enterText(field('Name'), '👨‍👩‍👧‍👦' * 60);
+    await t.pump();
+    await t.tap(find.text('Add'));
+    await t.pumpAndSettle();
+    await t.drag(_page, const Offset(0, 2000));
+    await t.pumpAndSettle();
+    await tapOn(t, find.text('Add spending'));
+    await t.enterText(find.byType(TextField).first, '9');
+    await t.enterText(field('What was it? (optional)'), '🍜' * 80);
+    await tapOn(t, find.widgetWithText(FilledButton, 'Add'), within: _sheet);
+    app.groups.reload();
+    final g = app.groups.all.single;
+    expect(g.people, hasLength(2));
+    expect(g.live, hasLength(1));
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('split by amount', (t) async {
     final app = await launch(t, groups: [_trip()]);
     await tapOn(t, find.text('Trip'));
