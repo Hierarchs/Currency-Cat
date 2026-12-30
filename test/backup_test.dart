@@ -151,6 +151,19 @@ Future<AppState> state(Backup? start, {FileEngine? files}) async {
   return app;
 }
 
+Future<void> openBackup(WidgetTester t) async {
+  await open(t, 'Settings');
+  final row = find.text('Backup and restore');
+  await t.scrollUntilVisible(
+    row,
+    100,
+    scrollable: find.byType(Scrollable).hitTestable().last,
+  );
+  await t.pumpAndSettle();
+  await t.tap(row);
+  await t.pumpAndSettle();
+}
+
 void main() {
   group('the file', () {
     test('brings back exactly what was saved', () {
@@ -443,7 +456,7 @@ void main() {
 
     testWidgets('saves a file and remembers when', (t) async {
       final app = await show(t, full());
-      await open(t, 'Backup');
+      await openBackup(t);
       expect(find.text('Not saved yet'), findsOneWidget);
       await t.tap(find.text('Save a backup'));
       await t.pumpAndSettle();
@@ -459,7 +472,7 @@ void main() {
 
     testWidgets('backing out or a full disk is not a backup', (t) async {
       final app = await show(t, full());
-      await open(t, 'Backup');
+      await openBackup(t);
       files.backsOut = true;
       await t.tap(find.text('Save a backup'));
       await t.pumpAndSettle();
@@ -504,7 +517,7 @@ void main() {
         Backup(date: DateTime(2026), favorites: const [cups]),
       );
       files.toOpen = full().encode();
-      await open(t, 'Backup');
+      await openBackup(t);
       await t.tap(find.text('Restore a backup'));
       await t.pumpAndSettle();
       await press(t, "Add to what's on this phone");
@@ -522,7 +535,7 @@ void main() {
     testWidgets('changing your mind changes nothing', (t) async {
       final app = await show(t, full());
       final before = contents(app.backUp());
-      await open(t, 'Backup');
+      await openBackup(t);
       files.toOpen = Backup(date: DateTime(2026)).encode();
       await t.tap(find.text('Restore a backup'));
       await t.pumpAndSettle();
@@ -541,7 +554,7 @@ void main() {
     testWidgets('explains files it cannot use', (t) async {
       final app = await show(t, full());
       final before = contents(app.backUp());
-      await open(t, 'Backup');
+      await openBackup(t);
       final m = jsonDecode(full().encode()) as Map;
       for (final (file, message) in [
         ('a photo', "That isn't a Conversion Cat backup"),
@@ -561,12 +574,12 @@ void main() {
 
     testWidgets('other pages start over with what was restored', (t) async {
       await show(t, Backup(date: DateTime(2026), favorites: const [cups]));
-      await open(t, 'Baking & volume');
+      await open(t, 'Ingredients');
       await open(t, 'Currency');
       // The two that are chosen. Yen is also pinned, further down.
       expect(find.textContaining('USD · US Dollar'), findsOneWidget);
       expect(find.textContaining('JPY · '), findsNothing);
-      await open(t, 'Backup');
+      await openBackup(t);
       files.toOpen = full().encode();
       await t.tap(find.text('Restore a backup'));
       await t.pumpAndSettle();
@@ -577,7 +590,7 @@ void main() {
 
     testWidgets('fits a small screen with large text', (t) async {
       await show(t, full(), textScale: 1.8);
-      await open(t, 'Backup');
+      await openBackup(t);
       files.toOpen = full().encode();
       await press(t, 'Restore a backup');
       await press(t, "Add to what's on this phone");

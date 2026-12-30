@@ -1,12 +1,17 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:conversion_cat/data/app_state.dart';
+import 'package:conversion_cat/data/home_widget.dart';
 import 'package:conversion_cat/data/rates_store.dart';
 import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/logic/folder.dart';
 import 'package:conversion_cat/logic/split.dart';
 import 'package:conversion_cat/main.dart';
+import 'package:conversion_cat/screens/settings_screen.dart';
 import 'package:conversion_cat/widgets/calculator.dart';
+import 'package:conversion_cat/widgets/common.dart';
+import 'package:conversion_cat/widgets/menu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -17,7 +22,7 @@ Future<AppState> launch(
   WidgetTester t, {
   double textScale = 1,
   List<Conversion> favorites = const [],
-  Stream<Conversion> widgetTaps = const Stream.empty(),
+  Stream<WidgetTap> widgetTaps = const Stream.empty(),
 }) async {
   t.view.physicalSize = const Size(360, 740);
   t.view.devicePixelRatio = 1;
@@ -51,11 +56,14 @@ Future<AppState> launch(
 Future<void> open(WidgetTester t, String name) async {
   await t.tap(find.byTooltip('Menu'));
   await t.pumpAndSettle();
-  await t.ensureVisible(find.widgetWithText(ListTile, name));
+  await t.ensureVisible(inMenu(name));
   await t.pumpAndSettle();
-  await t.tap(find.widgetWithText(ListTile, name));
+  await t.tap(inMenu(name));
   await t.pumpAndSettle();
 }
+
+Finder inMenu(String name) =>
+    find.descendant(of: find.byType(MenuPanel), matching: find.text(name));
 
 void main() {
   testWidgets('offline: says so and still converts', (t) async {
@@ -80,7 +88,7 @@ void main() {
 
   testWidgets('baking: fractions and scaling', (t) async {
     await launch(t);
-    await open(t, 'Baking & volume');
+    await open(t, 'Ingredients');
     expect(find.text('120'), findsOneWidget);
     await t.tap(find.text('½'));
     await t.pump();
@@ -163,7 +171,7 @@ void main() {
       await t.tap(find.byTooltip('Menu'));
       await t.pumpAndSettle();
       expect(find.text('Weight'), findsOneWidget);
-      expect(t.getTopLeft(find.byType(ListTile).first).dy, lessThan(100));
+      expect(t.getTopLeft(find.byType(MenuPanel)).dy, lessThan(100));
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
       expect(find.text('Weight'), findsNothing);
@@ -180,7 +188,7 @@ void main() {
     await launch(t);
     await open(t, 'Currency');
     await t.enterText(find.byType(TextField), '42');
-    await open(t, 'Precious metals');
+    await open(t, 'Metals');
     await open(t, 'Currency');
     expect(find.text('42'), findsOneWidget);
   });
@@ -230,7 +238,7 @@ void main() {
     expect(find.text('44.0925'), findsOneWidget);
   });
 
-  testWidgets('volume is a tab of Baking', (t) async {
+  testWidgets('volume is a tab of Cooking', (t) async {
     await launch(
       t,
       favorites: [const Conversion(Kind.volume, 2, 'l', 'ml'), oven],
@@ -253,11 +261,121 @@ void main() {
     await t.tap(find.textContaining('Use in'));
     await t.pumpAndSettle();
     expect(find.text('7,000'), findsOneWidget);
-    // It isn't in the menu by itself anymore.
+    // The menu goes straight to a tab, without losing the number.
+    await open(t, 'Oven');
+    expect(find.text('177 °C'), findsOneWidget);
+    await open(t, 'Volume');
+    expect(find.text('7,000'), findsOneWidget);
+  });
+
+  testWidgets('every page is in one of the large groups', (t) async {
+    await launch(t);
     await t.tap(find.byTooltip('Menu'));
     await t.pumpAndSettle();
-    expect(find.widgetWithText(ListTile, 'Volume'), findsNothing);
-    expect(find.widgetWithText(ListTile, 'Baking & volume'), findsOneWidget);
+    for (final name in [
+      'Home', 'Settings', //
+      'Travel', 'Currency', 'Translate', 'Bill split', 'Groups', 'Folders',
+      'Cooking', 'Ingredients', 'Volume', 'Oven', 'Recipe',
+      'General', 'Weight', 'Distance', 'Metals',
+    ]) {
+      expect(inMenu(name), findsOneWidget, reason: name);
+    }
+    expect(inMenu('Backup'), findsNothing);
+    // All of it fits without scrolling, even on a small phone.
+    final list = t.state<ScrollableState>(
+      find.descendant(
+        of: find.byType(MenuPanel),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(list.position.maxScrollExtent, 0);
+  });
+
+  testWidgets('settings: from home, with backup inside', (t) async {
+    await launch(t);
+    await t.tap(find.byTooltip('Settings'));
+    await t.pumpAndSettle();
+    expect(find.text('Appearance'), findsOneWidget);
+    await t.scrollUntilVisible(
+      find.text('Backup and restore'),
+      100,
+      scrollable: find.byType(Scrollable).hitTestable().last,
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Backup and restore'));
+    await t.pumpAndSettle();
+    expect(find.text('Save a backup'), findsOneWidget);
+    // Back goes to settings first, then home.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Save a backup'), findsNothing);
+    expect(find.text('Backup and restore'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Conversion Cat').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('light and dark can be chosen, and are remembered', (t) async {
+    final app = await launch(t);
+    Brightness look() =>
+        Theme.of(t.element(find.byType(Scaffold).first)).brightness;
+    expect(look(), Brightness.light);
+    await open(t, 'Settings');
+    await t.tap(find.text('Dark'));
+    await t.pumpAndSettle();
+    expect(look(), Brightness.dark);
+    expect(app.theme, ThemeMode.dark);
+    expect(app.backUp().choices['theme'], 'dark');
+    await t.tap(find.text('Same as phone'));
+    await t.pumpAndSettle();
+    expect(look(), Brightness.light);
+  });
+
+  test('settings shows the real version', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('\nversion: $appVersion+'));
+  });
+
+  testWidgets('a pinned currency shows on home and on its page', (t) async {
+    final app = await launch(t);
+    await open(t, 'Currency');
+    // From the list that opens for picking a currency.
+    await t.tap(find.textContaining('US Dollar').first);
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'baht');
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Pin THB'));
+    await t.pumpAndSettle();
+    // It stays where it was, now with a filled pin.
+    expect(find.byTooltip('Unpin THB'), findsOneWidget);
+    expect(app.pinned, contains('THB'));
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    Finder value(String code) => find.textContaining(RegExp(' $code\$'));
+    await t.scrollUntilVisible(
+      value('THB'),
+      100,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    // So do the two that are being converted: they used to be left out.
+    for (final code in ['USD', 'EUR', 'THB']) {
+      expect(
+        find.descendant(of: find.byType(RowsCard), matching: value(code)),
+        findsWidgets,
+        reason: code,
+      );
+    }
+    await open(t, 'Home');
+    await t.scrollUntilVisible(
+      value('THB').hitTestable(),
+      100,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(value('THB').hitTestable());
+    await t.pumpAndSettle();
+    expect(app.choice('to', ''), 'THB');
+    expect(find.textContaining('1 USD ='), findsOneWidget);
   });
 
   testWidgets('calculator fills the box on the tab that is showing', (t) async {
@@ -268,7 +386,7 @@ void main() {
     expect(use(), findsNothing); // Nothing to fill in on the home screen.
     await keys(t, '400');
     await open(t, 'Weight');
-    await open(t, 'Baking & volume');
+    await open(t, 'Ingredients');
     await t.ensureVisible(find.text('Oven'));
     await t.tap(find.text('Oven'));
     await t.pumpAndSettle();
@@ -288,12 +406,12 @@ void main() {
   for (final scale in [1.0, 1.6]) {
     testWidgets('calculator fits a small phone at ${scale}x text', (t) async {
       await launch(t, textScale: scale);
-      await open(t, 'Precious metals');
+      await open(t, 'Metals');
       await t.tap(find.text('Calculator'));
       await t.pumpAndSettle();
       await keys(t, '123456789×98765+123456789');
       expect(t.takeException(), null);
-      await t.ensureVisible(find.text('Use in Precious metals'));
+      await t.ensureVisible(find.text('Use in Metals'));
       await t.tap(find.byIcon(Icons.keyboard_arrow_up_rounded));
       await t.pumpAndSettle();
       expect(t.takeException(), null);
@@ -538,20 +656,20 @@ void main() {
   });
 
   testWidgets('tapping the phone widget opens that conversion', (t) async {
-    final taps = StreamController<Conversion>();
+    final taps = StreamController<WidgetTap>();
     await launch(t, widgetTaps: taps.stream);
-    taps.add(const Conversion(Kind.weight, 42.5, 'lb', 'kg'));
+    taps.add(const ConversionTap(Conversion(Kind.weight, 42.5, 'lb', 'kg')));
     await t.pumpAndSettle();
     expect(find.text('42.5'), findsOneWidget);
     expect(find.text('19.2777'), findsOneWidget);
 
     // Again while it's running, from another section.
-    taps.add(const Conversion(Kind.oven, 200, 'C', 'F'));
+    taps.add(const ConversionTap(Conversion(Kind.oven, 200, 'C', 'F')));
     await t.pumpAndSettle();
     expect(find.text('392 °F'), findsOneWidget);
 
     // A currency that's no longer in the rates changes nothing.
-    taps.add(const Conversion(Kind.currency, 1, 'USD', 'XXX'));
+    taps.add(const ConversionTap(Conversion(Kind.currency, 1, 'USD', 'XXX')));
     await t.pumpAndSettle();
     expect(find.text('392 °F'), findsOneWidget);
   });
@@ -705,15 +823,15 @@ void main() {
   for (final scale in [1.0, 1.6]) {
     for (final name in [
       'Currency',
-      'Precious metals',
-      'Baking & volume',
+      'Metals',
+      'Ingredients',
       'Weight',
       'Distance',
     ]) {
       testWidgets('$name fits a small phone at ${scale}x text', (t) async {
         await launch(t, textScale: scale);
         await open(t, name);
-        if (name == 'Baking & volume') {
+        if (name == 'Ingredients') {
           for (final tab in ['Volume', 'Oven', 'Recipe']) {
             await t.ensureVisible(find.text(tab));
             await t.tap(find.text(tab));

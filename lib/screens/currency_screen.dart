@@ -34,9 +34,6 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     final v = parseAmount(_amount.text);
     String inCode(String c) =>
         v == null ? '–' : formatMoney(app.rates.convert(v, from, c), c);
-    final conversion = v == null || v == 0
-        ? null
-        : Conversion(Kind.currency, v, from, to);
     void swap() {
       app.choose('from', to);
       app.choose('to', from);
@@ -51,19 +48,16 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       },
     );
 
-    final others = app.pinned.where((c) => c != from && c != to).toList();
+    final pinned = app.pinned;
     return PageBody(
       title: 'Currency',
       tool: Tool.currency,
       asleep: app.offline,
-      beside: Text(
-        '1 $from = ${formatNumber(app.rates.convert(1, from, to), digits: 5)} $to',
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-      ),
       children: [
         ConvertCards(
           onSwap: swap,
-          conversion: conversion,
+          amount: v,
+          each: Conversion(Kind.currency, 1, from, to),
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -81,20 +75,21 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         ),
         const SizedBox(height: 8),
         const RatesStatus(),
-        if (others.isNotEmpty) ...[
-          const SectionTitle('Pinned currencies'),
+        SectionTitle(
+          'Pinned currencies',
+          action: ('Change', () => editPins(context)),
+        ),
+        if (pinned.isEmpty)
+          const NoPins()
+        else
           RowsCard([
-            for (final c in others)
+            for (final c in pinned)
               ValueRow(
                 label: '${currencyFlag(c)}  ${currencyNames[c]}',
                 value: '${inCode(c)} $c',
-                onTap: () => app.choose('to', c),
+                onTap: () => c == from ? swap() : app.choose('to', c),
               ),
           ]),
-        ],
-        const Hint(
-          'Tap the star next to a currency in the list to pin it here.',
-        ),
       ],
     );
   }

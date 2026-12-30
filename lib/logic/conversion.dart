@@ -155,6 +155,19 @@ class Conversion {
   /// The answer with its unit, such as "93.24 EUR".
   String answer(Rates rates) => '${value(rates)} $toSymbol';
 
+  /// What one is worth, such as "1 USD = 0.93236 EUR". Null for ovens, where
+  /// it would mean nothing.
+  String? each(Rates rates) {
+    if (kind == Kind.oven) return null;
+    final r = withAmount(1).result(rates);
+    final worth = switch (kind) {
+      Kind.metals when toMoney => formatMoney(r, to),
+      Kind.baking || Kind.volume when toSpoons => formatKitchen(r),
+      _ => formatNumber(r, digits: 5),
+    };
+    return '1 $fromSymbol = $worth $toSymbol';
+  }
+
   bool get toSpoons => _spoons.contains(to);
   String get fromSymbol => _symbol(from);
   String get toSymbol => _symbol(to);

@@ -11,7 +11,6 @@ import 'data/group_server.dart';
 import 'data/group_store.dart';
 import 'data/home_widget.dart';
 import 'data/rates_store.dart';
-import 'logic/conversion.dart';
 import 'screens/shell.dart';
 import 'theme.dart';
 
@@ -49,9 +48,11 @@ Future<void> _scheduleDailyUpdate() async {
     await Workmanager().registerPeriodicTask(
       'daily-rates',
       'daily-rates',
-      frequency: const Duration(hours: 24),
+      // New rates come once a day, but not at a fixed time. Nothing is
+      // downloaded once today's are here.
+      frequency: const Duration(hours: 4),
       constraints: Constraints(networkType: NetworkType.connected),
-      existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+      existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
     );
   } catch (e) {
     debugPrint('Daily update not scheduled: $e');
@@ -109,19 +110,26 @@ class ConversionCatApp extends StatefulWidget {
   });
   final AppState state;
 
-  /// Conversions to open, tapped on the phone's home screen widget.
-  final Stream<Conversion> widgetTaps;
+  /// What to open, tapped on the phone's home screen widget.
+  final Stream<WidgetTap> widgetTaps;
   @override
   State<ConversionCatApp> createState() => _ConversionCatAppState();
 }
 
 class _ConversionCatAppState extends State<ConversionCatApp> {
   late final AppLifecycleListener _lifecycle;
+  late ThemeMode _theme = widget.state.theme;
+
+  void _changed() {
+    if (widget.state.theme == _theme) return;
+    setState(() => _theme = widget.state.theme);
+  }
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: widget.state.refreshIfDue);
+    widget.state.addListener(_changed);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => widget.state.refreshIfDue(),
     );
@@ -130,6 +138,7 @@ class _ConversionCatAppState extends State<ConversionCatApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    widget.state.removeListener(_changed);
     super.dispose();
   }
 
@@ -141,6 +150,7 @@ class _ConversionCatAppState extends State<ConversionCatApp> {
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
+      themeMode: _theme,
       home: Shell(widgetTaps: widget.widgetTaps),
     ),
   );

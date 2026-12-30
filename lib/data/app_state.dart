@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/backup.dart';
@@ -132,6 +132,11 @@ class AppState extends ChangeNotifier {
     prefs.setString('choice_$key', value);
     notifyListeners();
   }
+
+  /// Light, dark, or whatever the phone uses.
+  ThemeMode get theme =>
+      ThemeMode.values.asNameMap()[choice('theme', '')] ?? ThemeMode.system;
+  set theme(ThemeMode mode) => choose('theme', mode.name);
 
   /// What the photo being taken is for. Outlives the app being closed while
   /// the camera is open.

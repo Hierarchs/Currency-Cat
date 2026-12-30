@@ -4,11 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/app_state.dart';
+import '../data/home_widget.dart';
 import '../logic/conversion.dart';
 import '../theme.dart';
 import '../widgets/calculator.dart';
-import '../widgets/cat.dart';
 import '../widgets/common.dart';
+import '../widgets/menu.dart';
 import '../widgets/motion.dart';
 import '../widgets/photo.dart';
 import '../widgets/tool.dart';
@@ -20,6 +21,7 @@ import 'groups_screen.dart';
 import 'home_screen.dart';
 import 'metals_screen.dart';
 import 'photo_translate_screen.dart';
+import 'settings_screen.dart';
 import 'split_screen.dart';
 import 'translate_screen.dart';
 import 'unit_screen.dart';
@@ -64,8 +66,8 @@ class ShellScope extends InheritedWidget {
 class Shell extends StatefulWidget {
   const Shell({super.key, required this.widgetTaps});
 
-  /// Conversions to open, tapped on the phone's home screen widget.
-  final Stream<Conversion> widgetTaps;
+  /// What to open, tapped on the phone's home screen widget.
+  final Stream<WidgetTap> widgetTaps;
 
   @override
   State<Shell> createState() => _ShellState();
@@ -91,16 +93,24 @@ class _ShellState extends State<Shell> {
   /// The same for groups.
   final _group = ValueNotifier<int?>(null);
 
+  final _cookingTab = ValueNotifier(CookingTab.ingredients);
+
   final _split = GlobalKey<SplitScreenState>();
 
-  late final StreamSubscription<Conversion> _taps;
+  late final StreamSubscription<WidgetTap> _taps;
 
   @override
   void initState() {
     super.initState();
-    _taps = widget.widgetTaps.listen((c) {
-      if (mounted && c.usableWith(AppScope.read(context).rates)) {
-        _openConversion(c);
+    _taps = widget.widgetTaps.listen((tap) {
+      if (!mounted) return;
+      switch (tap) {
+        case SettingsTap():
+          _open(Tool.settings);
+        case ConversionTap(:final conversion):
+          if (conversion.usableWith(AppScope.read(context).rates)) {
+            _openConversion(conversion);
+          }
       }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _findLostPhoto());
@@ -132,6 +142,7 @@ class _ShellState extends State<Shell> {
     _calculator.dispose();
     _folder.dispose();
     _group.dispose();
+    _cookingTab.dispose();
     super.dispose();
   }
 
@@ -142,6 +153,8 @@ class _ShellState extends State<Shell> {
       _folder.value = null;
     } else if (_current == Tool.groups && _group.value != null) {
       _group.value = null;
+    } else if (_current == Tool.backup) {
+      _open(Tool.settings);
     } else {
       _show(null);
     }
@@ -180,6 +193,11 @@ class _ShellState extends State<Shell> {
         app.choose('${c.kind.name}_to', c.to);
         if (c.kind == Kind.volume) app.choose('volume_system', c.system);
     }
+    _cookingTab.value = switch (c.kind) {
+      Kind.volume => CookingTab.volume,
+      Kind.oven => CookingTab.oven,
+      _ => CookingTab.ingredients,
+    };
     _open(c.kind.tool, c);
   }
 
@@ -192,13 +210,14 @@ class _ShellState extends State<Shell> {
         child: switch (tool) {
           Tool.currency => CurrencyScreen(preset: preset),
           Tool.metals => MetalsScreen(preset: preset),
-          Tool.baking => BakingScreen(preset: preset),
+          Tool.baking => BakingScreen(preset: preset, tab: _cookingTab),
           Tool.weight => UnitScreen(Kind.weight, preset: preset),
           Tool.distance => UnitScreen(Kind.distance, preset: preset),
           Tool.translate => const TranslateScreen(),
           Tool.split => SplitScreen(key: _split),
           Tool.groups => GroupsScreen(openId: _group),
           Tool.folders => FoldersScreen(openId: _folder),
+          Tool.settings => const SettingsScreen(),
           Tool.backup => const BackupScreen(),
         },
       );
@@ -374,9 +393,14 @@ class _ShellState extends State<Shell> {
               _Drop.none => null,
               _Drop.menu => _DropCard(
                 key: const ValueKey(_Drop.menu),
-                child: _MenuPanel(
+                child: MenuPanel(
                   current: _current,
-                  onPick: (tool) => tool == null ? _show(null) : _open(tool),
+                  cookingTab: _cookingTab.value,
+                  onHome: () => _show(null),
+                  onPick: (tool, [tab]) {
+                    if (tab != null) _cookingTab.value = tab;
+                    _open(tool);
+                  },
                 ),
               ),
               _Drop.calculator => _DropCard(
@@ -422,51 +446,4 @@ class _DropCard extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// Lists every screen.
-class _MenuPanel extends StatelessWidget {
-  const _MenuPanel({required this.current, required this.onPick});
-  final Tool? current;
-
-  /// Called with null for the home screen.
-  final ValueChanged<Tool?> onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(10),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final (i, tool) in [null, ...Tool.values].indexed)
-            Cascade(
-              index: i,
-              child: Material(
-                color: tool == current
-                    ? cs.surfaceContainer
-                    : Colors.transparent,
-                shape: const StadiumBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.fromLTRB(8, 2, 20, 2),
-                  leading: tool == null
-                      ? const FaceIcon(Outfit.plain, Color(0xFFFFD9B8))
-                      : FaceIcon(tool.outfit, tool.color),
-                  title: Text(
-                    tool?.title ?? 'Home',
-                    style: const TextStyle(fontSize: 17),
-                  ),
-                  trailing: tool == current
-                      ? const CircleAvatar(radius: 4, backgroundColor: peach)
-                      : null,
-                  onTap: () => onPick(tool),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }

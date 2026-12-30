@@ -8,7 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/tool.dart';
 
 /// Weight, distance and volume all work the same way. Volume is a tab in
-/// Baking.
+/// Cooking.
 class UnitScreen extends StatefulWidget {
   const UnitScreen(this.kind, {super.key, this.preset, this.tab});
   final Kind kind;
@@ -92,15 +92,14 @@ class _UnitScreenState extends State<UnitScreen>
         ],
         ConvertCards(
           onSwap: swap,
-          conversion: v == null || v == 0
-              ? null
-              : Conversion(
-                  kind,
-                  v,
-                  from.id,
-                  to.id,
-                  system: kind == Kind.volume && uk ? 'uk' : 'us',
-                ),
+          amount: v,
+          each: Conversion(
+            kind,
+            1,
+            from.id,
+            to.id,
+            system: kind == Kind.volume && uk ? 'uk' : 'us',
+          ),
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

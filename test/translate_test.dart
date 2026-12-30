@@ -7,6 +7,7 @@ import 'package:conversion_cat/main.dart';
 import 'package:conversion_cat/screens/translate_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:conversion_cat/widgets/menu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -65,7 +66,10 @@ Future<void> openTranslator(
   await t.pumpAndSettle();
   await t.tap(find.byTooltip('Menu'));
   await t.pumpAndSettle();
-  final item = find.widgetWithText(ListTile, 'Translate');
+  final item = find.descendant(
+    of: find.byType(MenuPanel),
+    matching: find.text('Translate'),
+  );
   await t.ensureVisible(item);
   await t.pumpAndSettle();
   await t.tap(item);

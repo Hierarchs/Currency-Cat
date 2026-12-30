@@ -168,7 +168,8 @@ class _BackupScreenState extends State<BackupScreen> {
                 'Save a backup somewhere your new phone can reach, such as '
                     'Google Drive.',
                 'Install Conversion Cat on the new phone.',
-                'Open Backup there, tap Restore a backup, and pick the file.',
+                'There, open Settings, then Backup and restore. Tap Restore a '
+                    'backup, and pick the file.',
               ].indexed) ...[
                 if (i > 0) const SizedBox(height: 14),
                 Row(

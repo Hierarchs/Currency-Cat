@@ -48,6 +48,8 @@ kotlin {
 }
 
 dependencies {
+    // Lets the widget ask for new rates. The same version as the workmanager plugin.
+    implementation("androidx.work:work-runtime:2.11.2")
     // Reads these scripts in photos. The plugin itself brings Latin.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:text-recognition-japanese:16.0.1")

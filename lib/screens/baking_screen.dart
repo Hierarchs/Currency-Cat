@@ -10,20 +10,20 @@ import '../widgets/tool.dart';
 import 'unit_screen.dart';
 
 class BakingScreen extends StatelessWidget {
-  const BakingScreen({super.key, this.preset});
+  const BakingScreen({super.key, this.preset, required this.tab});
   final Conversion? preset;
+
+  /// Set to go to a tab, for example from the menu.
+  final ValueNotifier<CookingTab> tab;
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
-    length: 4,
-    initialIndex: switch (preset?.kind) {
-      Kind.volume => 1,
-      Kind.oven => 2,
-      _ => 0,
-    },
+    length: CookingTab.values.length,
+    initialIndex: tab.value.index,
     child: Column(
       children: [
-        const PillTabs(['Ingredients', 'Volume', 'Oven', 'Recipe']),
+        _FollowTab(tab),
+        PillTabs([for (final t in CookingTab.values) t.title]),
         Expanded(
           child: TabBarView(
             children: [
@@ -41,6 +41,40 @@ class BakingScreen extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Keeps the tab bar and [tab] on the same tab, whichever of them changes.
+class _FollowTab extends StatefulWidget {
+  const _FollowTab(this.tab);
+  final ValueNotifier<CookingTab> tab;
+
+  @override
+  State<_FollowTab> createState() => _FollowTabState();
+}
+
+class _FollowTabState extends State<_FollowTab> {
+  TabController? _tabs;
+
+  void _fromMenu() => _tabs!.index = widget.tab.value.index;
+  void _fromBar() => widget.tab.value = CookingTab.values[_tabs!.index];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_tabs != null) return;
+    _tabs = DefaultTabController.of(context)..addListener(_fromBar);
+    widget.tab.addListener(_fromMenu);
+  }
+
+  @override
+  void dispose() {
+    widget.tab.removeListener(_fromMenu);
+    _tabs?.removeListener(_fromBar);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
 class _Ingredients extends StatefulWidget {
@@ -94,19 +128,17 @@ class _IngredientsState extends State<_Ingredients>
         MeasureSystem.values.asNameMap()[app.choice('baking_system', 'us')] ??
         MeasureSystem.us;
     final v = parseAmount(_amount.text);
-    final conversion = v == null
-        ? null
-        : Conversion(
-            Kind.baking,
-            v,
-            _from,
-            _to,
-            of: _ingredient.name,
-            system: system.name,
-          );
+    final each = Conversion(
+      Kind.baking,
+      1,
+      _from,
+      _to,
+      of: _ingredient.name,
+      system: system.name,
+    );
 
     return PageBody(
-      title: 'Baking',
+      title: 'Cooking',
       tool: Tool.baking,
       compact: true,
       children: [
@@ -134,7 +166,8 @@ class _IngredientsState extends State<_Ingredients>
         const SizedBox(height: 8),
         ConvertCards(
           onSwap: _swap,
-          conversion: v == 0 ? null : conversion,
+          amount: v,
+          each: each,
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -174,7 +207,7 @@ class _IngredientsState extends State<_Ingredients>
           to: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ResultText(conversion?.value(app.rates) ?? '–'),
+              ResultText(v == null ? '–' : each.withAmount(v).value(app.rates)),
               _pick(_to, _from, (u) => _to = u),
             ],
           ),
@@ -219,7 +252,7 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
     final gas = c == null ? null : nearestGasMark(c);
     final other = v == null ? null : (_isF ? fToC(v) : cToF(v));
     return PageBody(
-      title: 'Baking',
+      title: 'Cooking',
       tool: Tool.baking,
       compact: true,
       children: [
@@ -228,9 +261,8 @@ class _OvenState extends State<_Oven> with AutomaticKeepAliveClientMixin {
             if (other != null) _temp.text = other.round().toString();
             _isF = !_isF;
           }),
-          conversion: v == null || v == 0
-              ? null
-              : Conversion(Kind.oven, v, _isF ? 'F' : 'C', _isF ? 'C' : 'F'),
+          amount: v,
+          each: Conversion(Kind.oven, 1, _isF ? 'F' : 'C', _isF ? 'C' : 'F'),
           from: AmountField(
             controller: _temp,
             isShowing: () => DefaultTabController.of(context).index == 2,
@@ -325,7 +357,7 @@ class _ScaleState extends State<_Scale> with AutomaticKeepAliveClientMixin {
     final app = AppScope.of(context);
     final lines = app.recipe;
     return PageBody(
-      title: 'Baking',
+      title: 'Cooking',
       tool: Tool.baking,
       compact: true,
       children: [

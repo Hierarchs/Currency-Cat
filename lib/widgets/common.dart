@@ -498,13 +498,23 @@ class ConvertCards extends StatefulWidget {
     required this.from,
     required this.to,
     required this.onSwap,
-    required this.conversion,
+    required this.each,
+    required this.amount,
   });
   final Widget from, to;
 
-  /// What the star and folder buttons save. Null while there's no amount.
-  final Conversion? conversion;
+  /// The conversion for an amount of 1.
+  final Conversion each;
+
+  /// Null while nothing usable has been typed.
+  final double? amount;
   final VoidCallback onSwap;
+
+  /// What the star and folder buttons save.
+  Conversion? get conversion => switch (amount) {
+    null || 0 => null,
+    final v => each.withAmount(v),
+  };
 
   @override
   State<ConvertCards> createState() => _ConvertCardsState();
@@ -532,15 +542,36 @@ class _ConvertCardsState extends State<ConvertCards> {
   }
 
   @override
-  Widget build(BuildContext context) => SwapCards(
-    from: widget.from,
-    to: widget.to,
-    onSwap: widget.onSwap,
-    actions: [
-      FavoriteButton(widget.conversion),
-      FolderButton(widget.conversion),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final each = widget.each.each(AppScope.of(context).rates);
+    return SwapCards(
+      from: widget.from,
+      to: each == null
+          ? widget.to
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                widget.to,
+                const SizedBox(height: 10),
+                // The cards are always charcoal, so this needs their theme.
+                Builder(
+                  builder: (context) => Text(
+                    each,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+      onSwap: widget.onSwap,
+      actions: [
+        FavoriteButton(widget.conversion),
+        FolderButton(widget.conversion),
+      ],
+    );
+  }
 }
 
 /// Two cards with a swap button between them. The lower one has the answer.
@@ -810,16 +841,18 @@ class ChoiceRow<T> extends StatelessWidget {
 }
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.count});
+  const SectionTitle(this.text, {super.key, this.count, this.action});
   final String text;
 
   /// Shown in a small badge.
   final int? count;
 
+  /// A small button at the end of the line.
+  final (String, VoidCallback)? action;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 28, 4, 12),
-    child: Row(
+  Widget build(BuildContext context) {
+    final title = Row(
       children: [
         Flexible(
           child: Text(
@@ -852,8 +885,25 @@ class SectionTitle extends StatelessWidget {
           ),
         ],
       ],
-    ),
-  );
+    );
+    return switch (action) {
+      null => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 28, 4, 12),
+        child: title,
+      ),
+      // The button is taller than the text, so it needs less space around it.
+      (final label, final onTap) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 18, 0, 3),
+        child: Row(
+          children: [
+            Expanded(child: title),
+            const SizedBox(width: 8),
+            TextButton(onPressed: onTap, child: Text(label)),
+          ],
+        ),
+      ),
+    };
+  }
 }
 
 class ValueRow extends StatelessWidget {

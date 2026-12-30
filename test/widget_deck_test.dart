@@ -7,6 +7,7 @@ import 'package:conversion_cat/logic/baking.dart';
 import 'package:conversion_cat/logic/conversion.dart';
 import 'package:conversion_cat/logic/numbers.dart';
 import 'package:conversion_cat/logic/rates.dart';
+import 'package:conversion_cat/logic/units.dart';
 import 'package:conversion_cat/logic/widget_deck.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,24 +49,57 @@ const _typed = [
   '33.335', '9999999999', '1250000',
 ];
 
+/// Things that can be picked on the widget itself: every pair of units, and
+/// some of the ingredients, metals and currencies.
+List<Conversion> _picks() {
+  const money = ['USD', 'EUR', 'JPY', 'KWD', 'IRR'];
+  return [
+    for (final a in money)
+      for (final b in money)
+        if (a != b) Conversion(Kind.currency, 1, a, b),
+    for (final kind in [Kind.weight, Kind.distance, Kind.volume])
+      for (final system in kind == Kind.volume ? ['us', 'uk'] : ['us'])
+        for (final a in unitsFor(kind, system: system))
+          for (final b in unitsFor(kind, system: system))
+            if (a != b) Conversion(kind, 1, a.id, b.id, system: system),
+    for (final system in MeasureSystem.values)
+      for (final a in kitchenUnits.keys)
+        for (final b in kitchenUnits.keys)
+          if (a != b)
+            for (final of in [_flour, _honey])
+              Conversion(Kind.baking, 1, a, b, of: of, system: system.name),
+    for (final u in metalWeightUnits)
+      for (final code in money)
+        for (final (of, karat) in const [
+          ('XAU', 24), ('XAU', 14), ('XAG', 24), ('XPD', 24), //
+        ]) ...[
+          Conversion(Kind.metals, 1, u.id, code, of: of, karat: karat),
+          Conversion(Kind.metals, 1, code, u.id, of: of, karat: karat),
+        ],
+    const Conversion(Kind.oven, 1, 'F', 'C'),
+    const Conversion(Kind.oven, 1, 'C', 'F'),
+  ];
+}
+
 void main() {
   // The Android tests check the widget's own answers against this file. After
   // a deliberate change to how answers look, delete it and run this again.
   test('the widget is tested against what the app really says', () {
     final random = Random(7);
-    final decks = [
-      for (final list in [_conversions, _more])
-        {
-          'deck': encodeDeck(list, _rates),
-          'cards': [
-            for (final c in list)
-              {
-                'sides': [
+    final cases = {
+      'decks': [
+        for (final list in [_conversions, _more])
+          {
+            'deck': encodeDeck(list, _rates, pinned: ['THB', 'USD', 'KWD']),
+            'favorites': [
+              for (final c in list)
+                [
                   for (final side in [c, c.swapped])
                     {
                       'preset': [
                         '${side.amountShown} ${side.fromSymbol}',
                         side.answer(_rates),
+                        side.each(_rates),
                       ],
                       'typed': {
                         for (final t in [
@@ -82,53 +116,115 @@ void main() {
                       },
                     },
                 ],
-              },
+            ],
+          },
+      ],
+      'picks': [
+        for (final c in _picks())
+          [
+            c.encode(),
+            for (final v in [1, 12.5, 350])
+              c.withAmount(v + 0.0).answer(_rates),
+            c.each(_rates),
           ],
-        },
-    ];
+      ],
+    };
     final file = File('android/app/src/test/resources/widget_cases.json');
-    final now = const JsonEncoder.withIndent(' ').convert(decks);
+    final now = const JsonEncoder.withIndent(' ').convert(cases);
     if (!file.existsSync()) file.writeAsStringSync('$now\n');
     expect(file.readAsStringSync().trim(), now);
   });
 
+  Map<String, dynamic> deck(
+    List<Conversion> favorites, {
+    List<String> pinned = const [],
+    Map<String, String> choices = const {},
+  }) => jsonDecode(
+    encodeDeck(
+      favorites,
+      _rates,
+      pinned: pinned,
+      choice: (key, fallback) => choices[key] ?? fallback,
+    ),
+  );
+  Map<String, dynamic> job(Map<String, dynamic> deck, String id) =>
+      (deck['jobs'] as List).singleWhere((j) => j['id'] == id);
+
   test('without favorites it starts with the home page suggestions', () {
-    final deck = jsonDecode(encodeDeck([], _rates)) as List;
-    expect(deck, hasLength(starterConversions.length));
-    expect(deck.first['title'], '27 Dec rates');
+    final d = deck([]);
+    expect(d['favorites'], hasLength(starterConversions.length));
+    expect(d['day'], '27 Dec');
+    expect(d['date'], '2026-12-27');
   });
 
   test('leaves out favorites without a rate, and stops at twelve', () {
-    final deck = jsonDecode(
-      encodeDeck([
-        const Conversion(Kind.currency, 1, 'USD', 'XXX'),
-        for (var i = 1; i < 20; i++)
-          Conversion(Kind.distance, i.toDouble(), 'km', 'mi'),
-      ], _rates),
-    );
-    expect(deck, hasLength(12));
-    expect(deck.first['plain'], '1');
-    expect(deck.first['title'], 'Distance');
+    final d = deck([
+      const Conversion(Kind.currency, 1, 'USD', 'XXX'),
+      for (var i = 1; i < 20; i++)
+        Conversion(Kind.distance, i.toDouble(), 'km', 'mi'),
+    ]);
+    expect(d['favorites'], hasLength(12));
+    expect(d['favorites'][0]['plain'], '1');
+    expect(d['favorites'][0]['job'], 'distance');
   });
 
-  test('titles say what the units leave out', () {
-    String title(Conversion c) =>
-        (jsonDecode(encodeDeck([c], _rates)) as List).single['title'];
-    expect(title(_conversions[5]), '18k gold, 27 Dec');
-    expect(title(_conversions[6]), 'Silver, 27 Dec');
-    expect(title(_conversions[8]), _flour);
-    expect(title(_conversions[9]), '$_honey (UK)');
-    expect(title(_more.last), 'Volume (UK)');
+  test('pinned currencies come first, and none are missing', () {
+    final d = deck([], pinned: ['KWD', 'XXX', 'JPY']);
+    final money = [for (final m in d['money']) m['id']];
+    expect(money.take(4), ['KWD', 'JPY', 'USD', 'EUR']);
+    expect(money, containsAll(['AED', 'IRR']));
+    expect(money.toSet(), hasLength(money.length));
+    // Only some fit on the widget, but every pin is one of them.
+    expect(d['offered'], lessThan(money.length));
+    expect(d['offered'], greaterThanOrEqualTo(3));
+  });
+
+  test('every converter starts the way it was last used in the app', () {
+    final d = deck(
+      [],
+      choices: {
+        'from': 'GBP', 'to': 'JPY', 'metal_currency': 'EUR', //
+        'weight_from': 'st', 'weight_to': 'kg', 'distance_from': 'junk',
+        'volume_system': 'uk', 'baking_system': 'metric',
+      },
+    );
+    List<Object?> ends(String id) => [job(d, id)['from'], job(d, id)['to']];
+    expect(ends('currency'), ['GBP', 'JPY']);
+    expect(ends('weight'), ['st', 'kg']);
+    expect(ends('distance'), ['km', 'mi']);
+    expect(ends('metals'), ['ozt', 'EUR']);
+    expect(job(d, 'volume-uk')['title'], 'Volume (UK)');
+    expect(job(d, 'baking-metric')['title'], 'Ingredients (metric)');
+    expect(
+      [
+        for (final j in d['jobs'])
+          if (j['listed']) j['title'],
+      ],
+      [
+        'Currency', 'Ingredients (metric)', 'Volume (UK)', 'Oven', 'Weight', //
+        'Distance', 'Metals',
+      ],
+    );
+    // The first suggestion uses US cups, so those are there without being
+    // offered.
+    expect(job(d, 'baking-us')['listed'], false);
+    // Never the same currency twice.
+    final same = deck([], choices: {'from': 'EUR', 'to': 'EUR'});
+    expect(job(same, 'currency')['to'], 'USD');
   });
 
   test('taps on the widget open the conversion, and junk is ignored', () {
     Uri tap(String c) =>
         Uri(scheme: 'conversioncat', host: 'open', queryParameters: {'c': c});
     for (final c in [..._conversions, ..._more]) {
-      expect(decodeWidgetTap(tap(c.encode())), c);
+      expect((decodeWidgetTap(tap(c.encode())) as ConversionTap).conversion, c);
       expect(parseAmount(c.amountText), closeTo(c.amount, 1e-9));
     }
     expect(decodeWidgetTap(tap('{"kind":"rm -rf"}')), null);
     expect(decodeWidgetTap(Uri.parse('conversioncat://open')), null);
+    expect(
+      decodeWidgetTap(Uri.parse('conversioncat://settings')),
+      isA<SettingsTap>(),
+    );
   });
 }

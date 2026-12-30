@@ -12,6 +12,7 @@ import 'package:conversion_cat/main.dart';
 import 'package:conversion_cat/screens/photo_translate_screen.dart';
 import 'package:conversion_cat/screens/receipt_screen.dart';
 import 'package:conversion_cat/screens/split_screen.dart';
+import 'package:conversion_cat/widgets/menu.dart';
 import 'package:conversion_cat/widgets/common.dart';
 import 'package:conversion_cat/widgets/people_card.dart';
 import 'package:conversion_cat/widgets/photo.dart';
@@ -94,7 +95,10 @@ Future<AppState> open(
 Future<void> goTo(WidgetTester t, String page) async {
   await t.tap(find.byTooltip('Menu'));
   await t.pumpAndSettle();
-  final item = find.widgetWithText(ListTile, page);
+  final item = find.descendant(
+    of: find.byType(MenuPanel),
+    matching: find.text(page),
+  );
   await t.ensureVisible(item);
   await t.pumpAndSettle();
   await t.tap(item);

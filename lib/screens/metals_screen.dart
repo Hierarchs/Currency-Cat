@@ -40,17 +40,15 @@ class _MetalsScreenState extends State<MetalsScreen> {
     final app = AppScope.of(context);
     final cur = app.currencyChoice('metal_currency', 'USD');
     final v = parseAmount(_amount.text);
-    final conversion = v == null
-        ? null
-        : Conversion(
-            Kind.metals,
-            v,
-            _toMoney ? _unit.id : cur,
-            _toMoney ? cur : _unit.id,
-            of: _metal.code,
-            karat: _metal == Metal.gold ? _karat : 24,
-          );
-    final result = conversion?.value(app.rates) ?? '–';
+    final each = Conversion(
+      Kind.metals,
+      1,
+      _toMoney ? _unit.id : cur,
+      _toMoney ? cur : _unit.id,
+      of: _metal.code,
+      karat: _metal == Metal.gold ? _karat : 24,
+    );
+    final result = v == null ? '–' : each.withAmount(v).value(app.rates);
 
     final unitPick = PickButton(
       label: '${_unit.name} of ${_metal.label.toLowerCase()}',
@@ -83,7 +81,8 @@ class _MetalsScreenState extends State<MetalsScreen> {
         const SizedBox(height: 12),
         ConvertCards(
           onSwap: () => setState(() => _toMoney = !_toMoney),
-          conversion: v == 0 ? null : conversion,
+          amount: v,
+          each: each,
           from: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

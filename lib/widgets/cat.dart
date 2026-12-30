@@ -16,6 +16,7 @@ enum Outfit {
   interpreter,
   captain,
   friend,
+  mechanic,
 }
 
 /// Placeholder mascot. The base cat is drawn once and each outfit is a layer
@@ -186,6 +187,25 @@ class _CatPainter extends CustomPainter {
 
   void _bodyOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.mechanic:
+        // Overalls, and a spanner in one paw.
+        const denim = Color(0xFF4A6FA5);
+        c.drawRRect(_box(35, 77, 30, 19, 5), _f(denim));
+        for (final x in [38.0, 62.0]) {
+          c.drawLine(Offset(x, 69), Offset(x, 80), _s(denim, 4.5));
+          c.drawCircle(Offset(x, 79), 1.7, _f(const Color(0xFFF7C32E)));
+        }
+        c.drawRRect(_box(43, 84, 14, 7, 2), _s(const Color(0xFF35527D), 1.4));
+        const steel = Color(0xFF8D979F);
+        c.drawLine(const Offset(18, 93), const Offset(18, 68), _s(steel, 5));
+        c.drawArc(
+          Rect.fromCircle(center: const Offset(18, 60), radius: 6.5),
+          -pi / 4,
+          pi * 1.5,
+          false,
+          _s(steel, 5)..strokeCap = StrokeCap.butt,
+        );
+        c.drawOval(_oval(20, 83, 11, 8), _f(_cream));
       case Outfit.friend:
         // Holding a balloon.
         c.drawPath(
@@ -320,6 +340,18 @@ class _CatPainter extends CustomPainter {
 
   void _headOutfit(Canvas c) {
     switch (outfit) {
+      case Outfit.mechanic:
+        // A soft cap with its peak to one side.
+        c.drawPath(
+          Path()
+            ..moveTo(28, 25)
+            ..cubicTo(28, 2, 72, 2, 72, 25)
+            ..close(),
+          _f(const Color(0xFF4A6FA5)),
+        );
+        c.drawRRect(_box(60, 20, 27, 6.5, 3.2), _f(const Color(0xFF35527D)));
+        c.drawRRect(_box(28, 20, 44, 6.5, 2), _f(const Color(0xFF3F6194)));
+        c.drawCircle(const Offset(50, 14), 4, _f(const Color(0xFFF7C32E)));
       case Outfit.friend:
         // A striped party hat.
         final hat = _poly([50, 1, 35, 27, 65, 27]);

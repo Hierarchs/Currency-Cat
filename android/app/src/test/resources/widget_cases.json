@@ -1,13 +1,14 @@
-[
- {
-  "deck": "[{\"title\":\"27 Dec rates\",\"face\":\"currency\",\"value\":100.0,\"plain\":\"100\",\"sides\":[{\"from\":\"USD\",\"to\":\"JPY\",\"amount\":\"100\",\"pre\":0.0,\"mul\":161.92,\"div\":1.0,\"post\":0.0,\"style\":\"money0\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":100.0,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"JPY\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"JPY\",\"to\":\"USD\",\"amount\":\"100\",\"pre\":0.0,\"mul\":1.0,\"div\":161.92,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":100.0,\\\"from\\\":\\\"JPY\\\",\\\"to\\\":\\\"USD\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"27 Dec rates\",\"face\":\"currency\",\"value\":2400.0,\"plain\":\"2400\",\"sides\":[{\"from\":\"JPY\",\"to\":\"USD\",\"amount\":\"2,400\",\"pre\":0.0,\"mul\":1.0,\"div\":161.92,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":2400.0,\\\"from\\\":\\\"JPY\\\",\\\"to\\\":\\\"USD\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"USD\",\"to\":\"JPY\",\"amount\":\"2,400\",\"pre\":0.0,\"mul\":161.92,\"div\":1.0,\"post\":0.0,\"style\":\"money0\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":2400.0,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"JPY\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"27 Dec rates\",\"face\":\"currency\",\"value\":12.5,\"plain\":\"12.5\",\"sides\":[{\"from\":\"EUR\",\"to\":\"KWD\",\"amount\":\"12.5\",\"pre\":0.0,\"mul\":0.30771,\"div\":0.93236,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":12.5,\\\"from\\\":\\\"EUR\\\",\\\"to\\\":\\\"KWD\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"KWD\",\"to\":\"EUR\",\"amount\":\"12.5\",\"pre\":0.0,\"mul\":0.93236,\"div\":0.30771,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":12.5,\\\"from\\\":\\\"KWD\\\",\\\"to\\\":\\\"EUR\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"27 Dec rates\",\"face\":\"currency\",\"value\":1.0,\"plain\":\"1\",\"sides\":[{\"from\":\"AED\",\"to\":\"USD\",\"amount\":\"1\",\"pre\":0.0,\"mul\":1.0,\"div\":3.6725,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"AED\\\",\\\"to\\\":\\\"USD\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"USD\",\"to\":\"AED\",\"amount\":\"1\",\"pre\":0.0,\"mul\":3.6725,\"div\":1.0,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"AED\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"27 Dec rates\",\"face\":\"currency\",\"value\":50000.0,\"plain\":\"50000\",\"sides\":[{\"from\":\"KRW\",\"to\":\"BTC\",\"amount\":\"50,000\",\"pre\":0.0,\"mul\":0.0000104,\"div\":1391.35,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":50000.0,\\\"from\\\":\\\"KRW\\\",\\\"to\\\":\\\"BTC\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"BTC\",\"to\":\"KRW\",\"amount\":\"50,000\",\"pre\":0.0,\"mul\":1391.35,\"div\":0.0000104,\"post\":0.0,\"style\":\"money0\",\"open\":\"{\\\"kind\\\":\\\"currency\\\",\\\"amount\\\":50000.0,\\\"from\\\":\\\"BTC\\\",\\\"to\\\":\\\"KRW\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"18k gold, 27 Dec\",\"face\":\"metals\",\"value\":10.0,\"plain\":\"10\",\"sides\":[{\"from\":\"g\",\"to\":\"USD\",\"amount\":\"10\",\"pre\":0.0,\"mul\":87.76363940480795,\"div\":1.0,\"post\":0.0,\"style\":\"money\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":10.0,\\\"from\\\":\\\"g\\\",\\\"to\\\":\\\"USD\\\",\\\"of\\\":\\\"XAU\\\",\\\"karat\\\":18,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"USD\",\"to\":\"g\",\"amount\":\"10\",\"pre\":0.0,\"mul\":0.011394240334399999,\"div\":1.0,\"post\":0.0,\"style\":\"n5\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":10.0,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"g\\\",\\\"of\\\":\\\"XAU\\\",\\\"karat\\\":18,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Silver, 27 Dec\",\"face\":\"metals\",\"value\":5000.0,\"plain\":\"5000\",\"sides\":[{\"from\":\"IRR\",\"to\":\"oz t\",\"amount\":\"5,000\",\"pre\":0.0,\"mul\":7.861168440377431e-7,\"div\":1.0,\"post\":0.0,\"style\":\"n5\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":5000.0,\\\"from\\\":\\\"IRR\\\",\\\"to\\\":\\\"ozt\\\",\\\"of\\\":\\\"XAG\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"oz t\",\"to\":\"IRR\",\"amount\":\"5,000\",\"pre\":0.0,\"mul\":1272075.5287009063,\"div\":1.0,\"post\":0.0,\"style\":\"money0\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":5000.0,\\\"from\\\":\\\"ozt\\\",\\\"to\\\":\\\"IRR\\\",\\\"of\\\":\\\"XAG\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Platinum, 27 Dec\",\"face\":\"metals\",\"value\":1.0,\"plain\":\"1\",\"sides\":[{\"from\":\"kg\",\"to\":\"JPY\",\"amount\":\"1\",\"pre\":0.0,\"mul\":5103773.416070825,\"div\":1.0,\"post\":0.0,\"style\":\"money0\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"kg\\\",\\\"to\\\":\\\"JPY\\\",\\\"of\\\":\\\"XPT\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"JPY\",\"to\":\"kg\",\"amount\":\"1\",\"pre\":0.0,\"mul\":1.9593346304347828e-7,\"div\":1.0,\"post\":0.0,\"style\":\"n5\",\"open\":\"{\\\"kind\\\":\\\"metals\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"JPY\\\",\\\"to\\\":\\\"kg\\\",\\\"of\\\":\\\"XPT\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"All-purpose (plain) flour\",\"face\":\"baking\",\"value\":1.5,\"plain\":\"1.5\",\"sides\":[{\"from\":\"cup\",\"to\":\"g\",\"amount\":\"1 ½\",\"pre\":0.0,\"mul\":120.00000000000001,\"div\":1.0,\"post\":0.0,\"style\":\"n4\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":1.5,\\\"from\\\":\\\"cup\\\",\\\"to\\\":\\\"g\\\",\\\"of\\\":\\\"All-purpose (plain) flour\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"g\",\"to\":\"cup\",\"amount\":\"1.5\",\"pre\":0.0,\"mul\":0.008333333333333331,\"div\":1.0,\"post\":0.0,\"style\":\"kitchen\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":1.5,\\\"from\\\":\\\"g\\\",\\\"to\\\":\\\"cup\\\",\\\"of\\\":\\\"All-purpose (plain) flour\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Honey (UK)\",\"face\":\"baking\",\"value\":0.3333333333333333,\"plain\":\"0.3333333333333333\",\"sides\":[{\"from\":\"cup\",\"to\":\"tbsp\",\"amount\":\"⅓\",\"pre\":0.0,\"mul\":18.942041666666668,\"div\":1.0,\"post\":0.0,\"style\":\"kitchen\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":0.3333333333333333,\\\"from\\\":\\\"cup\\\",\\\"to\\\":\\\"tbsp\\\",\\\"of\\\":\\\"Honey\\\",\\\"karat\\\":24,\\\"system\\\":\\\"uk\\\"}\"},{\"from\":\"tbsp\",\"to\":\"cup\",\"amount\":\"⅓\",\"pre\":0.0,\"mul\":0.05279261959178106,\"div\":1.0,\"post\":0.0,\"style\":\"kitchen\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":0.3333333333333333,\\\"from\\\":\\\"tbsp\\\",\\\"to\\\":\\\"cup\\\",\\\"of\\\":\\\"Honey\\\",\\\"karat\\\":24,\\\"system\\\":\\\"uk\\\"}\"}]},{\"title\":\"Honey\",\"face\":\"baking\",\"value\":250.0,\"plain\":\"250\",\"sides\":[{\"from\":\"ml\",\"to\":\"oz\",\"amount\":\"250\",\"pre\":0.0,\"mul\":0.05009569110617644,\"div\":1.0,\"post\":0.0,\"style\":\"n4\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":250.0,\\\"from\\\":\\\"ml\\\",\\\"to\\\":\\\"oz\\\",\\\"of\\\":\\\"Honey\\\",\\\"karat\\\":24,\\\"system\\\":\\\"metric\\\"}\"},{\"from\":\"oz\",\"to\":\"ml\",\"amount\":\"250\",\"pre\":0.0,\"mul\":19.961796671903926,\"div\":1.0,\"post\":0.0,\"style\":\"n4\",\"open\":\"{\\\"kind\\\":\\\"baking\\\",\\\"amount\\\":250.0,\\\"from\\\":\\\"oz\\\",\\\"to\\\":\\\"ml\\\",\\\"of\\\":\\\"Honey\\\",\\\"karat\\\":24,\\\"system\\\":\\\"metric\\\"}\"}]},{\"title\":\"Oven\",\"face\":\"baking\",\"value\":350.0,\"plain\":\"350\",\"sides\":[{\"from\":\"°F\",\"to\":\"°C\",\"amount\":\"350\",\"pre\":-32.0,\"mul\":5.0,\"div\":9.0,\"post\":0.0,\"style\":\"round\",\"open\":\"{\\\"kind\\\":\\\"oven\\\",\\\"amount\\\":350.0,\\\"from\\\":\\\"F\\\",\\\"to\\\":\\\"C\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"°C\",\"to\":\"°F\",\"amount\":\"350\",\"pre\":0.0,\"mul\":9.0,\"div\":5.0,\"post\":32.0,\"style\":\"round\",\"open\":\"{\\\"kind\\\":\\\"oven\\\",\\\"amount\\\":350.0,\\\"from\\\":\\\"C\\\",\\\"to\\\":\\\"F\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]}]",
-  "cards": [
-   {
-    "sides": [
+{
+ "decks": [
+  {
+   "deck": "{\"date\":\"2026-12-27\",\"day\":\"27 Dec\",\"money\":[{\"id\":\"USD\",\"symbol\":\"USD\",\"name\":\"🇺🇸 USD\",\"size\":1.0,\"per\":true,\"answer\":\"money\"},{\"id\":\"KWD\",\"symbol\":\"KWD\",\"name\":\"🇰🇼 KWD\",\"size\":0.30771,\"per\":true,\"answer\":\"money\"},{\"id\":\"EUR\",\"symbol\":\"EUR\",\"name\":\"🇪🇺 EUR\",\"size\":0.93236,\"per\":true,\"answer\":\"money\"},{\"id\":\"GBP\",\"symbol\":\"GBP\",\"name\":\"🇬🇧 GBP\",\"size\":0.7814,\"per\":true,\"answer\":\"money\"},{\"id\":\"JPY\",\"symbol\":\"JPY\",\"name\":\"🇯🇵 JPY\",\"size\":161.92,\"per\":true,\"answer\":\"money0\"},{\"id\":\"KRW\",\"symbol\":\"KRW\",\"name\":\"🇰🇷 KRW\",\"size\":1391.35,\"per\":true,\"answer\":\"money0\"},{\"id\":\"AED\",\"symbol\":\"AED\",\"name\":\"🇦🇪 AED\",\"size\":3.6725,\"per\":true,\"answer\":\"money\"},{\"id\":\"IRR\",\"symbol\":\"IRR\",\"name\":\"🇮🇷 IRR\",\"size\":42105.7,\"per\":true,\"answer\":\"money0\"},{\"id\":\"BTC\",\"symbol\":\"BTC\",\"name\":\"🇧🇹 BTC\",\"size\":0.0000104,\"per\":true,\"answer\":\"money\"}],\"offered\":6,\"jobs\":[{\"id\":\"currency\",\"kind\":\"currency\",\"system\":\"us\",\"title\":\"Currency\",\"listed\":true,\"units\":[],\"money\":true,\"dated\":true,\"from\":\"USD\",\"to\":\"EUR\",\"thing\":\"\",\"amount\":100.0},{\"id\":\"baking-us\",\"kind\":\"baking\",\"system\":\"us\",\"title\":\"Ingredients\",\"listed\":true,\"units\":[{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":236.5882365,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":14.78676478125,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":4.92892159375,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"of\":true,\"answer\":\"n4\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n4\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces (weight)\",\"size\":28.349523125,\"answer\":\"n4\"}],\"things\":[{\"id\":\"All-purpose (plain) flour\",\"name\":\"All-purpose (plain) flour\",\"code\":\"All-purpose (plain) flour\",\"size\":0.507210340527645},{\"id\":\"Almond flour\",\"name\":\"Almond flour\",\"code\":\"Almond flour\",\"size\":0.405768272422116},{\"id\":\"Baking powder\",\"name\":\"Baking powder\",\"code\":\"Baking powder\",\"size\":0.811536544844232},{\"id\":\"Baking soda\",\"name\":\"Baking soda\",\"code\":\"Baking soda\",\"size\":1.2173048172663479},{\"id\":\"Bread flour\",\"name\":\"Bread flour\",\"code\":\"Bread flour\",\"size\":0.507210340527645},{\"id\":\"Brown sugar, packed\",\"name\":\"Brown sugar, packed\",\"code\":\"Brown sugar, packed\",\"size\":0.9002983544365698},{\"id\":\"Butter\",\"name\":\"Butter\",\"code\":\"Butter\",\"size\":0.9594728941647951},{\"id\":\"Chocolate chips\",\"name\":\"Chocolate chips\",\"code\":\"Chocolate chips\",\"size\":0.7185479824141637},{\"id\":\"Cocoa powder\",\"name\":\"Cocoa powder\",\"code\":\"Cocoa powder\",\"size\":0.3550472383693515},{\"id\":\"Cornstarch (cornflour)\",\"name\":\"Cornstarch (cornflour)\",\"code\":\"Cornstarch (cornflour)\",\"size\":0.473396317825802},{\"id\":\"Cream\",\"name\":\"Cream\",\"code\":\"Cream\",\"size\":0.9594728941647951},{\"id\":\"Granulated sugar\",\"name\":\"Granulated sugar\",\"code\":\"Granulated sugar\",\"size\":0.8368970618706142},{\"id\":\"Honey\",\"name\":\"Honey\",\"code\":\"Honey\",\"size\":1.420188953477406},{\"id\":\"Maple syrup\",\"name\":\"Maple syrup\",\"code\":\"Maple syrup\",\"size\":1.318746885371877},{\"id\":\"Milk\",\"name\":\"Milk\",\"code\":\"Milk\",\"size\":0.9594728941647951},{\"id\":\"Peanut butter\",\"name\":\"Peanut butter\",\"code\":\"Peanut butter\",\"size\":1.1412232661872013},{\"id\":\"Powdered (icing) sugar\",\"name\":\"Powdered (icing) sugar\",\"code\":\"Powdered (icing) sugar\",\"size\":0.4776230706635323},{\"id\":\"Rolled oats\",\"name\":\"Rolled oats\",\"code\":\"Rolled oats\",\"size\":0.37618100255800335},{\"id\":\"Table salt\",\"name\":\"Table salt\",\"code\":\"Table salt\",\"size\":1.2173048172663479},{\"id\":\"Vegetable oil\",\"name\":\"Vegetable oil\",\"code\":\"Vegetable oil\",\"size\":0.8368970618706142},{\"id\":\"Water\",\"name\":\"Water\",\"code\":\"Water\",\"size\":1.0},{\"id\":\"Whole wheat flour\",\"name\":\"Whole wheat flour\",\"code\":\"Whole wheat flour\",\"size\":0.4776230706635323},{\"id\":\"Yogurt\",\"name\":\"Yogurt\",\"code\":\"Yogurt\",\"size\":0.9594728941647951}],\"from\":\"cup\",\"to\":\"g\",\"thing\":\"All-purpose (plain) flour\",\"amount\":1.0},{\"id\":\"volume-us\",\"kind\":\"volume\",\"system\":\"us\",\"title\":\"Volume\",\"listed\":true,\"units\":[{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"l\",\"symbol\":\"L\",\"name\":\"Litres\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":4.92892159375,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":14.78676478125,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"floz\",\"symbol\":\"fl oz\",\"name\":\"Fluid ounces\",\"size\":29.5735295625,\"answer\":\"n6\"},{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":236.5882365,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"pt\",\"symbol\":\"pt\",\"name\":\"Pints\",\"size\":473.176473,\"answer\":\"n6\"},{\"id\":\"qt\",\"symbol\":\"qt\",\"name\":\"Quarts\",\"size\":946.352946,\"answer\":\"n6\"},{\"id\":\"gal\",\"symbol\":\"gal\",\"name\":\"Gallons\",\"size\":3785.411784,\"answer\":\"n6\"}],\"from\":\"l\",\"to\":\"gal\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"oven\",\"kind\":\"oven\",\"system\":\"us\",\"title\":\"Oven\",\"listed\":true,\"units\":[{\"id\":\"F\",\"symbol\":\"°F\",\"name\":\"Fahrenheit\",\"size\":5.0,\"start\":32.0,\"answer\":\"round\"},{\"id\":\"C\",\"symbol\":\"°C\",\"name\":\"Celsius\",\"size\":9.0,\"answer\":\"round\"}],\"from\":\"F\",\"to\":\"C\",\"thing\":\"\",\"amount\":350.0},{\"id\":\"weight\",\"kind\":\"weight\",\"system\":\"us\",\"title\":\"Weight\",\"listed\":true,\"units\":[{\"id\":\"mg\",\"symbol\":\"mg\",\"name\":\"Milligrams\",\"size\":0.001,\"answer\":\"n6\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"kg\",\"symbol\":\"kg\",\"name\":\"Kilograms\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces\",\"size\":28.349523125,\"answer\":\"n6\"},{\"id\":\"lb\",\"symbol\":\"lb\",\"name\":\"Pounds\",\"size\":453.59237,\"answer\":\"n6\"},{\"id\":\"st\",\"symbol\":\"st\",\"name\":\"Stone\",\"size\":6350.29318,\"answer\":\"n6\"}],\"from\":\"kg\",\"to\":\"lb\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"distance\",\"kind\":\"distance\",\"system\":\"us\",\"title\":\"Distance\",\"listed\":true,\"units\":[{\"id\":\"mm\",\"symbol\":\"mm\",\"name\":\"Millimetres\",\"size\":0.001,\"answer\":\"n6\"},{\"id\":\"cm\",\"symbol\":\"cm\",\"name\":\"Centimetres\",\"size\":0.01,\"answer\":\"n6\"},{\"id\":\"m\",\"symbol\":\"m\",\"name\":\"Metres\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"km\",\"symbol\":\"km\",\"name\":\"Kilometres\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"in\",\"symbol\":\"in\",\"name\":\"Inches\",\"size\":0.0254,\"answer\":\"n6\"},{\"id\":\"ft\",\"symbol\":\"ft\",\"name\":\"Feet\",\"size\":0.3048,\"answer\":\"n6\"},{\"id\":\"yd\",\"symbol\":\"yd\",\"name\":\"Yards\",\"size\":0.9144,\"answer\":\"n6\"},{\"id\":\"mi\",\"symbol\":\"mi\",\"name\":\"Miles\",\"size\":1609.344,\"answer\":\"n6\"}],\"from\":\"km\",\"to\":\"mi\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"metals\",\"kind\":\"metals\",\"system\":\"us\",\"title\":\"Metals\",\"listed\":true,\"units\":[{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":0.03215074656862798,\"of\":true,\"answer\":\"n5\"},{\"id\":\"ozt\",\"symbol\":\"oz t\",\"name\":\"Troy ounces\",\"size\":1.0,\"of\":true,\"answer\":\"n5\"},{\"id\":\"kg\",\"symbol\":\"kg\",\"name\":\"Kilograms\",\"size\":32.15074656862798,\"of\":true,\"answer\":\"n5\"}],\"things\":[{\"id\":\"XAU-24\",\"name\":\"24k gold\",\"code\":\"XAU\",\"karat\":24,\"size\":1.0,\"per\":0.00027475},{\"id\":\"XAU-22\",\"name\":\"22k gold\",\"code\":\"XAU\",\"karat\":22,\"size\":0.9166666666666666,\"per\":0.00027475},{\"id\":\"XAU-18\",\"name\":\"18k gold\",\"code\":\"XAU\",\"karat\":18,\"size\":0.75,\"per\":0.00027475},{\"id\":\"XAU-14\",\"name\":\"14k gold\",\"code\":\"XAU\",\"karat\":14,\"size\":0.5833333333333334,\"per\":0.00027475},{\"id\":\"XAG-24\",\"name\":\"Silver\",\"code\":\"XAG\",\"karat\":24,\"size\":1.0,\"per\":0.0331},{\"id\":\"XPT-24\",\"name\":\"Platinum\",\"code\":\"XPT\",\"karat\":24,\"size\":1.0,\"per\":0.00102},{\"id\":\"XPD-24\",\"name\":\"Palladium\",\"code\":\"XPD\",\"karat\":24,\"size\":1.0,\"per\":0.00098}],\"money\":true,\"dated\":true,\"from\":\"ozt\",\"to\":\"USD\",\"thing\":\"XAU-24\",\"amount\":1.0},{\"id\":\"baking-uk\",\"kind\":\"baking\",\"system\":\"uk\",\"title\":\"Ingredients (UK)\",\"listed\":false,\"units\":[{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":284.130625,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":15.0,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":5.0,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"of\":true,\"answer\":\"n4\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n4\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces (weight)\",\"size\":28.349523125,\"answer\":\"n4\"}],\"things\":[{\"id\":\"All-purpose (plain) flour\",\"name\":\"All-purpose (plain) flour\",\"code\":\"All-purpose (plain) flour\",\"size\":0.507210340527645},{\"id\":\"Almond flour\",\"name\":\"Almond flour\",\"code\":\"Almond flour\",\"size\":0.405768272422116},{\"id\":\"Baking powder\",\"name\":\"Baking powder\",\"code\":\"Baking powder\",\"size\":0.811536544844232},{\"id\":\"Baking soda\",\"name\":\"Baking soda\",\"code\":\"Baking soda\",\"size\":1.2173048172663479},{\"id\":\"Bread flour\",\"name\":\"Bread flour\",\"code\":\"Bread flour\",\"size\":0.507210340527645},{\"id\":\"Brown sugar, packed\",\"name\":\"Brown sugar, packed\",\"code\":\"Brown sugar, packed\",\"size\":0.9002983544365698},{\"id\":\"Butter\",\"name\":\"Butter\",\"code\":\"Butter\",\"size\":0.9594728941647951},{\"id\":\"Chocolate chips\",\"name\":\"Chocolate chips\",\"code\":\"Chocolate chips\",\"size\":0.7185479824141637},{\"id\":\"Cocoa powder\",\"name\":\"Cocoa powder\",\"code\":\"Cocoa powder\",\"size\":0.3550472383693515},{\"id\":\"Cornstarch (cornflour)\",\"name\":\"Cornstarch (cornflour)\",\"code\":\"Cornstarch (cornflour)\",\"size\":0.473396317825802},{\"id\":\"Cream\",\"name\":\"Cream\",\"code\":\"Cream\",\"size\":0.9594728941647951},{\"id\":\"Granulated sugar\",\"name\":\"Granulated sugar\",\"code\":\"Granulated sugar\",\"size\":0.8368970618706142},{\"id\":\"Honey\",\"name\":\"Honey\",\"code\":\"Honey\",\"size\":1.420188953477406},{\"id\":\"Maple syrup\",\"name\":\"Maple syrup\",\"code\":\"Maple syrup\",\"size\":1.318746885371877},{\"id\":\"Milk\",\"name\":\"Milk\",\"code\":\"Milk\",\"size\":0.9594728941647951},{\"id\":\"Peanut butter\",\"name\":\"Peanut butter\",\"code\":\"Peanut butter\",\"size\":1.1412232661872013},{\"id\":\"Powdered (icing) sugar\",\"name\":\"Powdered (icing) sugar\",\"code\":\"Powdered (icing) sugar\",\"size\":0.4776230706635323},{\"id\":\"Rolled oats\",\"name\":\"Rolled oats\",\"code\":\"Rolled oats\",\"size\":0.37618100255800335},{\"id\":\"Table salt\",\"name\":\"Table salt\",\"code\":\"Table salt\",\"size\":1.2173048172663479},{\"id\":\"Vegetable oil\",\"name\":\"Vegetable oil\",\"code\":\"Vegetable oil\",\"size\":0.8368970618706142},{\"id\":\"Water\",\"name\":\"Water\",\"code\":\"Water\",\"size\":1.0},{\"id\":\"Whole wheat flour\",\"name\":\"Whole wheat flour\",\"code\":\"Whole wheat flour\",\"size\":0.4776230706635323},{\"id\":\"Yogurt\",\"name\":\"Yogurt\",\"code\":\"Yogurt\",\"size\":0.9594728941647951}],\"from\":\"cup\",\"to\":\"tbsp\",\"thing\":\"Honey\",\"amount\":0.3333333333333333},{\"id\":\"baking-metric\",\"kind\":\"baking\",\"system\":\"metric\",\"title\":\"Ingredients (metric)\",\"listed\":false,\"units\":[{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":250.0,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":15.0,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":5.0,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"of\":true,\"answer\":\"n4\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n4\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces (weight)\",\"size\":28.349523125,\"answer\":\"n4\"}],\"things\":[{\"id\":\"All-purpose (plain) flour\",\"name\":\"All-purpose (plain) flour\",\"code\":\"All-purpose (plain) flour\",\"size\":0.507210340527645},{\"id\":\"Almond flour\",\"name\":\"Almond flour\",\"code\":\"Almond flour\",\"size\":0.405768272422116},{\"id\":\"Baking powder\",\"name\":\"Baking powder\",\"code\":\"Baking powder\",\"size\":0.811536544844232},{\"id\":\"Baking soda\",\"name\":\"Baking soda\",\"code\":\"Baking soda\",\"size\":1.2173048172663479},{\"id\":\"Bread flour\",\"name\":\"Bread flour\",\"code\":\"Bread flour\",\"size\":0.507210340527645},{\"id\":\"Brown sugar, packed\",\"name\":\"Brown sugar, packed\",\"code\":\"Brown sugar, packed\",\"size\":0.9002983544365698},{\"id\":\"Butter\",\"name\":\"Butter\",\"code\":\"Butter\",\"size\":0.9594728941647951},{\"id\":\"Chocolate chips\",\"name\":\"Chocolate chips\",\"code\":\"Chocolate chips\",\"size\":0.7185479824141637},{\"id\":\"Cocoa powder\",\"name\":\"Cocoa powder\",\"code\":\"Cocoa powder\",\"size\":0.3550472383693515},{\"id\":\"Cornstarch (cornflour)\",\"name\":\"Cornstarch (cornflour)\",\"code\":\"Cornstarch (cornflour)\",\"size\":0.473396317825802},{\"id\":\"Cream\",\"name\":\"Cream\",\"code\":\"Cream\",\"size\":0.9594728941647951},{\"id\":\"Granulated sugar\",\"name\":\"Granulated sugar\",\"code\":\"Granulated sugar\",\"size\":0.8368970618706142},{\"id\":\"Honey\",\"name\":\"Honey\",\"code\":\"Honey\",\"size\":1.420188953477406},{\"id\":\"Maple syrup\",\"name\":\"Maple syrup\",\"code\":\"Maple syrup\",\"size\":1.318746885371877},{\"id\":\"Milk\",\"name\":\"Milk\",\"code\":\"Milk\",\"size\":0.9594728941647951},{\"id\":\"Peanut butter\",\"name\":\"Peanut butter\",\"code\":\"Peanut butter\",\"size\":1.1412232661872013},{\"id\":\"Powdered (icing) sugar\",\"name\":\"Powdered (icing) sugar\",\"code\":\"Powdered (icing) sugar\",\"size\":0.4776230706635323},{\"id\":\"Rolled oats\",\"name\":\"Rolled oats\",\"code\":\"Rolled oats\",\"size\":0.37618100255800335},{\"id\":\"Table salt\",\"name\":\"Table salt\",\"code\":\"Table salt\",\"size\":1.2173048172663479},{\"id\":\"Vegetable oil\",\"name\":\"Vegetable oil\",\"code\":\"Vegetable oil\",\"size\":0.8368970618706142},{\"id\":\"Water\",\"name\":\"Water\",\"code\":\"Water\",\"size\":1.0},{\"id\":\"Whole wheat flour\",\"name\":\"Whole wheat flour\",\"code\":\"Whole wheat flour\",\"size\":0.4776230706635323},{\"id\":\"Yogurt\",\"name\":\"Yogurt\",\"code\":\"Yogurt\",\"size\":0.9594728941647951}],\"from\":\"ml\",\"to\":\"oz\",\"thing\":\"Honey\",\"amount\":250.0}],\"favorites\":[{\"job\":\"currency\",\"from\":\"USD\",\"to\":\"JPY\",\"thing\":\"\",\"amount\":100.0,\"plain\":\"100\"},{\"job\":\"currency\",\"from\":\"JPY\",\"to\":\"USD\",\"thing\":\"\",\"amount\":2400.0,\"plain\":\"2400\"},{\"job\":\"currency\",\"from\":\"EUR\",\"to\":\"KWD\",\"thing\":\"\",\"amount\":12.5,\"plain\":\"12.5\"},{\"job\":\"currency\",\"from\":\"AED\",\"to\":\"USD\",\"thing\":\"\",\"amount\":1.0,\"plain\":\"1\"},{\"job\":\"currency\",\"from\":\"KRW\",\"to\":\"BTC\",\"thing\":\"\",\"amount\":50000.0,\"plain\":\"50000\"},{\"job\":\"metals\",\"from\":\"g\",\"to\":\"USD\",\"thing\":\"XAU-18\",\"amount\":10.0,\"plain\":\"10\"},{\"job\":\"metals\",\"from\":\"IRR\",\"to\":\"ozt\",\"thing\":\"XAG-24\",\"amount\":5000.0,\"plain\":\"5000\"},{\"job\":\"metals\",\"from\":\"kg\",\"to\":\"JPY\",\"thing\":\"XPT-24\",\"amount\":1.0,\"plain\":\"1\"},{\"job\":\"baking-us\",\"from\":\"cup\",\"to\":\"g\",\"thing\":\"All-purpose (plain) flour\",\"amount\":1.5,\"plain\":\"1.5\"},{\"job\":\"baking-uk\",\"from\":\"cup\",\"to\":\"tbsp\",\"thing\":\"Honey\",\"amount\":0.3333333333333333,\"plain\":\"0.3333333333333333\"},{\"job\":\"baking-metric\",\"from\":\"ml\",\"to\":\"oz\",\"thing\":\"Honey\",\"amount\":250.0,\"plain\":\"250\"},{\"job\":\"oven\",\"from\":\"F\",\"to\":\"C\",\"thing\":\"\",\"amount\":350.0,\"plain\":\"350\"}]}",
+   "favorites": [
+    [
      {
       "preset": [
        "100 USD",
-       "16,192 JPY"
+       "16,192 JPY",
+       "1 USD = 161.92 JPY"
       ],
       "typed": {
        "0": "0.00 JPY",
@@ -50,7 +51,8 @@
      {
       "preset": [
        "100 JPY",
-       "0.6176 USD"
+       "0.6176 USD",
+       "1 JPY = 0.0061759 USD"
       ],
       "typed": {
        "0": "0.00 USD",
@@ -90,14 +92,13 @@
        "81287.47": "502.02 USD"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "2,400 JPY",
-       "14.82 USD"
+       "14.82 USD",
+       "1 JPY = 0.0061759 USD"
       ],
       "typed": {
        "0": "0.00 USD",
@@ -140,7 +141,8 @@
      {
       "preset": [
        "2,400 USD",
-       "388,608 JPY"
+       "388,608 JPY",
+       "1 USD = 161.92 JPY"
       ],
       "typed": {
        "0": "0.00 JPY",
@@ -180,14 +182,13 @@
        "90619.77": "14,673,153 JPY"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "12.5 EUR",
-       "4.13 KWD"
+       "4.13 KWD",
+       "1 EUR = 0.33003 KWD"
       ],
       "typed": {
        "0": "0.00 KWD",
@@ -230,7 +231,8 @@
      {
       "preset": [
        "12.5 KWD",
-       "37.87 EUR"
+       "37.87 EUR",
+       "1 KWD = 3.03 EUR"
       ],
       "typed": {
        "0": "0.00 EUR",
@@ -270,14 +272,13 @@
        "97323.52": "294,889.85 EUR"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "1 AED",
-       "0.2723 USD"
+       "0.2723 USD",
+       "1 AED = 0.27229 USD"
       ],
       "typed": {
        "0": "0.00 USD",
@@ -320,7 +321,8 @@
      {
       "preset": [
        "1 USD",
-       "3.67 AED"
+       "3.67 AED",
+       "1 USD = 3.6725 AED"
       ],
       "typed": {
        "0": "0.00 AED",
@@ -360,14 +362,13 @@
        "98234.59": "360,766.53 AED"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "50,000 KRW",
-       "0.0003737 BTC"
+       "0.0003737 BTC",
+       "1 KRW = 0.0000000074748 BTC"
       ],
       "typed": {
        "0": "0.00 BTC",
@@ -410,7 +411,8 @@
      {
       "preset": [
        "50,000 BTC",
-       "6,689,182,692,308 KRW"
+       "6,689,182,692,308 KRW",
+       "1 BTC = 133,783,654 KRW"
       ],
       "typed": {
        "0": "0.00 KRW",
@@ -450,14 +452,13 @@
        "53112.91": "7,105,639,166,202 KRW"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "10 g",
-       "877.64 USD"
+       "877.64 USD",
+       "1 g = 87.76 USD"
       ],
       "typed": {
        "0": "0.00 USD",
@@ -500,7 +501,8 @@
      {
       "preset": [
        "10 USD",
-       "0.11394 g"
+       "0.11394 g",
+       "1 USD = 0.011394 g"
       ],
       "typed": {
        "0": "0 g",
@@ -540,14 +542,13 @@
        "68200.43": "777.09 g"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "5,000 IRR",
-       "0.0039306 oz t"
+       "0.0039306 oz t",
+       "1 IRR = 0.00000078612 oz t"
       ],
       "typed": {
        "0": "0 oz t",
@@ -590,7 +591,8 @@
      {
       "preset": [
        "5,000 oz t",
-       "6,360,377,644 IRR"
+       "6,360,377,644 IRR",
+       "1 oz t = 1,272,076 IRR"
       ],
       "typed": {
        "0": "0.00 IRR",
@@ -630,14 +632,13 @@
        "12784.20": "16,262,467,974 IRR"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "1 kg",
-       "5,103,773 JPY"
+       "5,103,773 JPY",
+       "1 kg = 5,103,773 JPY"
       ],
       "typed": {
        "0": "0.00 JPY",
@@ -680,7 +681,8 @@
      {
       "preset": [
        "1 JPY",
-       "0.00000019593 kg"
+       "0.00000019593 kg",
+       "1 JPY = 0.00000019593 kg"
       ],
       "typed": {
        "0": "0 kg",
@@ -720,14 +722,13 @@
        "90273.35": "0.017688 kg"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "1 ½ cup",
-       "180 g"
+       "180 g",
+       "1 cup = 120 g"
       ],
       "typed": {
        "0": "0 g",
@@ -770,7 +771,8 @@
      {
       "preset": [
        "1.5 g",
-       "0.0125 cup"
+       "0.0125 cup",
+       "1 g = 0.00833 cup"
       ],
       "typed": {
        "0": "0 cup",
@@ -810,14 +812,13 @@
        "47280.81": "394 cup"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "⅓ cup",
-       "6.31 tbsp"
+       "6.31 tbsp",
+       "1 cup = 18.94 tbsp"
       ],
       "typed": {
        "0": "0 tbsp",
@@ -860,7 +861,8 @@
      {
       "preset": [
        "⅓ tbsp",
-       "0.0176 cup"
+       "0.0176 cup",
+       "1 tbsp = 0.0528 cup"
       ],
       "typed": {
        "0": "0 cup",
@@ -900,14 +902,13 @@
        "38688.6": "2,042 cup"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "250 ml",
-       "12.52 oz"
+       "12.52 oz",
+       "1 ml = 0.050096 oz"
       ],
       "typed": {
        "0": "0 oz",
@@ -950,7 +951,8 @@
      {
       "preset": [
        "250 oz",
-       "4,990 ml"
+       "4,990 ml",
+       "1 oz = 19.962 ml"
       ],
       "typed": {
        "0": "0 ml",
@@ -990,14 +992,13 @@
        "81924.99": "1,635,370 ml"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "350 °F",
-       "177 °C"
+       "177 °C",
+       null
       ],
       "typed": {
        "0": "-18 °C",
@@ -1040,7 +1041,8 @@
      {
       "preset": [
        "350 °C",
-       "662 °F"
+       "662 °F",
+       null
       ],
       "typed": {
        "0": "32 °F",
@@ -1081,18 +1083,17 @@
       }
      }
     ]
-   }
-  ]
- },
- {
-  "deck": "[{\"title\":\"Weight\",\"face\":\"weight\",\"value\":1.0,\"plain\":\"1\",\"sides\":[{\"from\":\"kg\",\"to\":\"lb\",\"amount\":\"1\",\"pre\":0.0,\"mul\":1000.0,\"div\":453.59237,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"weight\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"kg\\\",\\\"to\\\":\\\"lb\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"lb\",\"to\":\"kg\",\"amount\":\"1\",\"pre\":0.0,\"mul\":453.59237,\"div\":1000.0,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"weight\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"lb\\\",\\\"to\\\":\\\"kg\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Weight\",\"face\":\"weight\",\"value\":11.0,\"plain\":\"11\",\"sides\":[{\"from\":\"st\",\"to\":\"mg\",\"amount\":\"11\",\"pre\":0.0,\"mul\":6350.29318,\"div\":0.001,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"weight\\\",\\\"amount\\\":11.0,\\\"from\\\":\\\"st\\\",\\\"to\\\":\\\"mg\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"mg\",\"to\":\"st\",\"amount\":\"11\",\"pre\":0.0,\"mul\":0.001,\"div\":6350.29318,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"weight\\\",\\\"amount\\\":11.0,\\\"from\\\":\\\"mg\\\",\\\"to\\\":\\\"st\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Distance\",\"face\":\"distance\",\"value\":5.0,\"plain\":\"5\",\"sides\":[{\"from\":\"km\",\"to\":\"mi\",\"amount\":\"5\",\"pre\":0.0,\"mul\":1000.0,\"div\":1609.344,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"distance\\\",\\\"amount\\\":5.0,\\\"from\\\":\\\"km\\\",\\\"to\\\":\\\"mi\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"mi\",\"to\":\"km\",\"amount\":\"5\",\"pre\":0.0,\"mul\":1609.344,\"div\":1000.0,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"distance\\\",\\\"amount\\\":5.0,\\\"from\\\":\\\"mi\\\",\\\"to\\\":\\\"km\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Distance\",\"face\":\"distance\",\"value\":6.0,\"plain\":\"6\",\"sides\":[{\"from\":\"ft\",\"to\":\"mm\",\"amount\":\"6\",\"pre\":0.0,\"mul\":0.3048,\"div\":0.001,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"distance\\\",\\\"amount\\\":6.0,\\\"from\\\":\\\"ft\\\",\\\"to\\\":\\\"mm\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"mm\",\"to\":\"ft\",\"amount\":\"6\",\"pre\":0.0,\"mul\":0.001,\"div\":0.3048,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"distance\\\",\\\"amount\\\":6.0,\\\"from\\\":\\\"mm\\\",\\\"to\\\":\\\"ft\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Volume\",\"face\":\"volume\",\"value\":1.0,\"plain\":\"1\",\"sides\":[{\"from\":\"L\",\"to\":\"gal\",\"amount\":\"1\",\"pre\":0.0,\"mul\":1000.0,\"div\":3785.411784,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"volume\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"l\\\",\\\"to\\\":\\\"gal\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"},{\"from\":\"gal\",\"to\":\"L\",\"amount\":\"1\",\"pre\":0.0,\"mul\":3785.411784,\"div\":1000.0,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"volume\\\",\\\"amount\\\":1.0,\\\"from\\\":\\\"gal\\\",\\\"to\\\":\\\"l\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"us\\\"}\"}]},{\"title\":\"Volume (UK)\",\"face\":\"volume\",\"value\":0.5,\"plain\":\"0.5\",\"sides\":[{\"from\":\"cup\",\"to\":\"fl oz\",\"amount\":\"½\",\"pre\":0.0,\"mul\":284.130625,\"div\":28.4130625,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"volume\\\",\\\"amount\\\":0.5,\\\"from\\\":\\\"cup\\\",\\\"to\\\":\\\"floz\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"uk\\\"}\"},{\"from\":\"fl oz\",\"to\":\"cup\",\"amount\":\"0.5\",\"pre\":0.0,\"mul\":28.4130625,\"div\":284.130625,\"post\":0.0,\"style\":\"n6\",\"open\":\"{\\\"kind\\\":\\\"volume\\\",\\\"amount\\\":0.5,\\\"from\\\":\\\"floz\\\",\\\"to\\\":\\\"cup\\\",\\\"of\\\":\\\"\\\",\\\"karat\\\":24,\\\"system\\\":\\\"uk\\\"}\"}]}]",
-  "cards": [
-   {
-    "sides": [
+   ]
+  },
+  {
+   "deck": "{\"date\":\"2026-12-27\",\"day\":\"27 Dec\",\"money\":[{\"id\":\"USD\",\"symbol\":\"USD\",\"name\":\"🇺🇸 USD\",\"size\":1.0,\"per\":true,\"answer\":\"money\"},{\"id\":\"KWD\",\"symbol\":\"KWD\",\"name\":\"🇰🇼 KWD\",\"size\":0.30771,\"per\":true,\"answer\":\"money\"},{\"id\":\"EUR\",\"symbol\":\"EUR\",\"name\":\"🇪🇺 EUR\",\"size\":0.93236,\"per\":true,\"answer\":\"money\"},{\"id\":\"GBP\",\"symbol\":\"GBP\",\"name\":\"🇬🇧 GBP\",\"size\":0.7814,\"per\":true,\"answer\":\"money\"},{\"id\":\"JPY\",\"symbol\":\"JPY\",\"name\":\"🇯🇵 JPY\",\"size\":161.92,\"per\":true,\"answer\":\"money0\"},{\"id\":\"KRW\",\"symbol\":\"KRW\",\"name\":\"🇰🇷 KRW\",\"size\":1391.35,\"per\":true,\"answer\":\"money0\"},{\"id\":\"AED\",\"symbol\":\"AED\",\"name\":\"🇦🇪 AED\",\"size\":3.6725,\"per\":true,\"answer\":\"money\"},{\"id\":\"IRR\",\"symbol\":\"IRR\",\"name\":\"🇮🇷 IRR\",\"size\":42105.7,\"per\":true,\"answer\":\"money0\"}],\"offered\":6,\"jobs\":[{\"id\":\"currency\",\"kind\":\"currency\",\"system\":\"us\",\"title\":\"Currency\",\"listed\":true,\"units\":[],\"money\":true,\"dated\":true,\"from\":\"USD\",\"to\":\"EUR\",\"thing\":\"\",\"amount\":100.0},{\"id\":\"baking-us\",\"kind\":\"baking\",\"system\":\"us\",\"title\":\"Ingredients\",\"listed\":true,\"units\":[{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":236.5882365,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":14.78676478125,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":4.92892159375,\"of\":true,\"answer\":\"kitchen\",\"spoon\":true},{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"of\":true,\"answer\":\"n4\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n4\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces (weight)\",\"size\":28.349523125,\"answer\":\"n4\"}],\"things\":[{\"id\":\"All-purpose (plain) flour\",\"name\":\"All-purpose (plain) flour\",\"code\":\"All-purpose (plain) flour\",\"size\":0.507210340527645},{\"id\":\"Almond flour\",\"name\":\"Almond flour\",\"code\":\"Almond flour\",\"size\":0.405768272422116},{\"id\":\"Baking powder\",\"name\":\"Baking powder\",\"code\":\"Baking powder\",\"size\":0.811536544844232},{\"id\":\"Baking soda\",\"name\":\"Baking soda\",\"code\":\"Baking soda\",\"size\":1.2173048172663479},{\"id\":\"Bread flour\",\"name\":\"Bread flour\",\"code\":\"Bread flour\",\"size\":0.507210340527645},{\"id\":\"Brown sugar, packed\",\"name\":\"Brown sugar, packed\",\"code\":\"Brown sugar, packed\",\"size\":0.9002983544365698},{\"id\":\"Butter\",\"name\":\"Butter\",\"code\":\"Butter\",\"size\":0.9594728941647951},{\"id\":\"Chocolate chips\",\"name\":\"Chocolate chips\",\"code\":\"Chocolate chips\",\"size\":0.7185479824141637},{\"id\":\"Cocoa powder\",\"name\":\"Cocoa powder\",\"code\":\"Cocoa powder\",\"size\":0.3550472383693515},{\"id\":\"Cornstarch (cornflour)\",\"name\":\"Cornstarch (cornflour)\",\"code\":\"Cornstarch (cornflour)\",\"size\":0.473396317825802},{\"id\":\"Cream\",\"name\":\"Cream\",\"code\":\"Cream\",\"size\":0.9594728941647951},{\"id\":\"Granulated sugar\",\"name\":\"Granulated sugar\",\"code\":\"Granulated sugar\",\"size\":0.8368970618706142},{\"id\":\"Honey\",\"name\":\"Honey\",\"code\":\"Honey\",\"size\":1.420188953477406},{\"id\":\"Maple syrup\",\"name\":\"Maple syrup\",\"code\":\"Maple syrup\",\"size\":1.318746885371877},{\"id\":\"Milk\",\"name\":\"Milk\",\"code\":\"Milk\",\"size\":0.9594728941647951},{\"id\":\"Peanut butter\",\"name\":\"Peanut butter\",\"code\":\"Peanut butter\",\"size\":1.1412232661872013},{\"id\":\"Powdered (icing) sugar\",\"name\":\"Powdered (icing) sugar\",\"code\":\"Powdered (icing) sugar\",\"size\":0.4776230706635323},{\"id\":\"Rolled oats\",\"name\":\"Rolled oats\",\"code\":\"Rolled oats\",\"size\":0.37618100255800335},{\"id\":\"Table salt\",\"name\":\"Table salt\",\"code\":\"Table salt\",\"size\":1.2173048172663479},{\"id\":\"Vegetable oil\",\"name\":\"Vegetable oil\",\"code\":\"Vegetable oil\",\"size\":0.8368970618706142},{\"id\":\"Water\",\"name\":\"Water\",\"code\":\"Water\",\"size\":1.0},{\"id\":\"Whole wheat flour\",\"name\":\"Whole wheat flour\",\"code\":\"Whole wheat flour\",\"size\":0.4776230706635323},{\"id\":\"Yogurt\",\"name\":\"Yogurt\",\"code\":\"Yogurt\",\"size\":0.9594728941647951}],\"from\":\"cup\",\"to\":\"g\",\"thing\":\"All-purpose (plain) flour\",\"amount\":1.0},{\"id\":\"volume-us\",\"kind\":\"volume\",\"system\":\"us\",\"title\":\"Volume\",\"listed\":true,\"units\":[{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"l\",\"symbol\":\"L\",\"name\":\"Litres\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":4.92892159375,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":14.78676478125,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"floz\",\"symbol\":\"fl oz\",\"name\":\"Fluid ounces\",\"size\":29.5735295625,\"answer\":\"n6\"},{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":236.5882365,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"pt\",\"symbol\":\"pt\",\"name\":\"Pints\",\"size\":473.176473,\"answer\":\"n6\"},{\"id\":\"qt\",\"symbol\":\"qt\",\"name\":\"Quarts\",\"size\":946.352946,\"answer\":\"n6\"},{\"id\":\"gal\",\"symbol\":\"gal\",\"name\":\"Gallons\",\"size\":3785.411784,\"answer\":\"n6\"}],\"from\":\"l\",\"to\":\"gal\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"oven\",\"kind\":\"oven\",\"system\":\"us\",\"title\":\"Oven\",\"listed\":true,\"units\":[{\"id\":\"F\",\"symbol\":\"°F\",\"name\":\"Fahrenheit\",\"size\":5.0,\"start\":32.0,\"answer\":\"round\"},{\"id\":\"C\",\"symbol\":\"°C\",\"name\":\"Celsius\",\"size\":9.0,\"answer\":\"round\"}],\"from\":\"F\",\"to\":\"C\",\"thing\":\"\",\"amount\":350.0},{\"id\":\"weight\",\"kind\":\"weight\",\"system\":\"us\",\"title\":\"Weight\",\"listed\":true,\"units\":[{\"id\":\"mg\",\"symbol\":\"mg\",\"name\":\"Milligrams\",\"size\":0.001,\"answer\":\"n6\"},{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"kg\",\"symbol\":\"kg\",\"name\":\"Kilograms\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"oz\",\"symbol\":\"oz\",\"name\":\"Ounces\",\"size\":28.349523125,\"answer\":\"n6\"},{\"id\":\"lb\",\"symbol\":\"lb\",\"name\":\"Pounds\",\"size\":453.59237,\"answer\":\"n6\"},{\"id\":\"st\",\"symbol\":\"st\",\"name\":\"Stone\",\"size\":6350.29318,\"answer\":\"n6\"}],\"from\":\"kg\",\"to\":\"lb\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"distance\",\"kind\":\"distance\",\"system\":\"us\",\"title\":\"Distance\",\"listed\":true,\"units\":[{\"id\":\"mm\",\"symbol\":\"mm\",\"name\":\"Millimetres\",\"size\":0.001,\"answer\":\"n6\"},{\"id\":\"cm\",\"symbol\":\"cm\",\"name\":\"Centimetres\",\"size\":0.01,\"answer\":\"n6\"},{\"id\":\"m\",\"symbol\":\"m\",\"name\":\"Metres\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"km\",\"symbol\":\"km\",\"name\":\"Kilometres\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"in\",\"symbol\":\"in\",\"name\":\"Inches\",\"size\":0.0254,\"answer\":\"n6\"},{\"id\":\"ft\",\"symbol\":\"ft\",\"name\":\"Feet\",\"size\":0.3048,\"answer\":\"n6\"},{\"id\":\"yd\",\"symbol\":\"yd\",\"name\":\"Yards\",\"size\":0.9144,\"answer\":\"n6\"},{\"id\":\"mi\",\"symbol\":\"mi\",\"name\":\"Miles\",\"size\":1609.344,\"answer\":\"n6\"}],\"from\":\"km\",\"to\":\"mi\",\"thing\":\"\",\"amount\":1.0},{\"id\":\"metals\",\"kind\":\"metals\",\"system\":\"us\",\"title\":\"Metals\",\"listed\":true,\"units\":[{\"id\":\"g\",\"symbol\":\"g\",\"name\":\"Grams\",\"size\":0.03215074656862798,\"of\":true,\"answer\":\"n5\"},{\"id\":\"ozt\",\"symbol\":\"oz t\",\"name\":\"Troy ounces\",\"size\":1.0,\"of\":true,\"answer\":\"n5\"},{\"id\":\"kg\",\"symbol\":\"kg\",\"name\":\"Kilograms\",\"size\":32.15074656862798,\"of\":true,\"answer\":\"n5\"}],\"things\":[{\"id\":\"XAU-24\",\"name\":\"24k gold\",\"code\":\"XAU\",\"karat\":24,\"size\":1.0,\"per\":0.00027475},{\"id\":\"XAU-22\",\"name\":\"22k gold\",\"code\":\"XAU\",\"karat\":22,\"size\":0.9166666666666666,\"per\":0.00027475},{\"id\":\"XAU-18\",\"name\":\"18k gold\",\"code\":\"XAU\",\"karat\":18,\"size\":0.75,\"per\":0.00027475},{\"id\":\"XAU-14\",\"name\":\"14k gold\",\"code\":\"XAU\",\"karat\":14,\"size\":0.5833333333333334,\"per\":0.00027475},{\"id\":\"XAG-24\",\"name\":\"Silver\",\"code\":\"XAG\",\"karat\":24,\"size\":1.0,\"per\":0.0331},{\"id\":\"XPT-24\",\"name\":\"Platinum\",\"code\":\"XPT\",\"karat\":24,\"size\":1.0,\"per\":0.00102},{\"id\":\"XPD-24\",\"name\":\"Palladium\",\"code\":\"XPD\",\"karat\":24,\"size\":1.0,\"per\":0.00098}],\"money\":true,\"dated\":true,\"from\":\"ozt\",\"to\":\"USD\",\"thing\":\"XAU-24\",\"amount\":1.0},{\"id\":\"volume-uk\",\"kind\":\"volume\",\"system\":\"uk\",\"title\":\"Volume (UK)\",\"listed\":false,\"units\":[{\"id\":\"ml\",\"symbol\":\"ml\",\"name\":\"Millilitres\",\"size\":1.0,\"answer\":\"n6\"},{\"id\":\"l\",\"symbol\":\"L\",\"name\":\"Litres\",\"size\":1000.0,\"answer\":\"n6\"},{\"id\":\"tsp\",\"symbol\":\"tsp\",\"name\":\"Teaspoons\",\"size\":5.0,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"tbsp\",\"symbol\":\"tbsp\",\"name\":\"Tablespoons\",\"size\":15.0,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"floz\",\"symbol\":\"fl oz\",\"name\":\"Fluid ounces\",\"size\":28.4130625,\"answer\":\"n6\"},{\"id\":\"cup\",\"symbol\":\"cup\",\"name\":\"Cups\",\"size\":284.130625,\"answer\":\"n6\",\"spoon\":true},{\"id\":\"pt\",\"symbol\":\"pt\",\"name\":\"Pints\",\"size\":568.26125,\"answer\":\"n6\"},{\"id\":\"qt\",\"symbol\":\"qt\",\"name\":\"Quarts\",\"size\":1136.5225,\"answer\":\"n6\"},{\"id\":\"gal\",\"symbol\":\"gal\",\"name\":\"Gallons\",\"size\":4546.09,\"answer\":\"n6\"}],\"from\":\"cup\",\"to\":\"floz\",\"thing\":\"\",\"amount\":0.5}],\"favorites\":[{\"job\":\"weight\",\"from\":\"kg\",\"to\":\"lb\",\"thing\":\"\",\"amount\":1.0,\"plain\":\"1\"},{\"job\":\"weight\",\"from\":\"st\",\"to\":\"mg\",\"thing\":\"\",\"amount\":11.0,\"plain\":\"11\"},{\"job\":\"distance\",\"from\":\"km\",\"to\":\"mi\",\"thing\":\"\",\"amount\":5.0,\"plain\":\"5\"},{\"job\":\"distance\",\"from\":\"ft\",\"to\":\"mm\",\"thing\":\"\",\"amount\":6.0,\"plain\":\"6\"},{\"job\":\"volume-us\",\"from\":\"l\",\"to\":\"gal\",\"thing\":\"\",\"amount\":1.0,\"plain\":\"1\"},{\"job\":\"volume-uk\",\"from\":\"cup\",\"to\":\"floz\",\"thing\":\"\",\"amount\":0.5,\"plain\":\"0.5\"}]}",
+   "favorites": [
+    [
      {
       "preset": [
        "1 kg",
-       "2.20462 lb"
+       "2.20462 lb",
+       "1 kg = 2.2046 lb"
       ],
       "typed": {
        "0": "0 lb",
@@ -1135,7 +1136,8 @@
      {
       "preset": [
        "1 lb",
-       "0.453592 kg"
+       "0.453592 kg",
+       "1 lb = 0.45359 kg"
       ],
       "typed": {
        "0": "0 kg",
@@ -1175,14 +1177,13 @@
        "79101.94": "35,880 kg"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "11 st",
-       "69,853,225 mg"
+       "69,853,225 mg",
+       "1 st = 6,350,293 mg"
       ],
       "typed": {
        "0": "0 mg",
@@ -1225,7 +1226,8 @@
      {
       "preset": [
        "11 mg",
-       "0.0000017322 st"
+       "0.0000017322 st",
+       "1 mg = 0.00000015747 st"
       ],
       "typed": {
        "0": "0 st",
@@ -1265,14 +1267,13 @@
        "45408.54": "0.00715062 st"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "5 km",
-       "3.10686 mi"
+       "3.10686 mi",
+       "1 km = 0.62137 mi"
       ],
       "typed": {
        "0": "0 mi",
@@ -1315,7 +1316,8 @@
      {
       "preset": [
        "5 mi",
-       "8.04672 km"
+       "8.04672 km",
+       "1 mi = 1.6093 km"
       ],
       "typed": {
        "0": "0 km",
@@ -1355,14 +1357,13 @@
        "73820.35": "118,802 km"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "6 ft",
-       "1,828.8 mm"
+       "1,828.8 mm",
+       "1 ft = 304.8 mm"
       ],
       "typed": {
        "0": "0 mm",
@@ -1405,7 +1406,8 @@
      {
       "preset": [
        "6 mm",
-       "0.019685 ft"
+       "0.019685 ft",
+       "1 mm = 0.0032808 ft"
       ],
       "typed": {
        "0": "0 ft",
@@ -1445,14 +1447,13 @@
        "22010.83": "72.214 ft"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "1 L",
-       "0.264172 gal"
+       "0.264172 gal",
+       "1 L = 0.26417 gal"
       ],
       "typed": {
        "0": "0 gal",
@@ -1495,7 +1496,8 @@
      {
       "preset": [
        "1 gal",
-       "3.78541 L"
+       "3.78541 L",
+       "1 gal = 3.7854 L"
       ],
       "typed": {
        "0": "0 L",
@@ -1535,14 +1537,13 @@
        "53179.3": "201,306 L"
       }
      }
-    ]
-   },
-   {
-    "sides": [
+    ],
+    [
      {
       "preset": [
        "½ cup",
-       "5 fl oz"
+       "5 fl oz",
+       "1 cup = 10 fl oz"
       ],
       "typed": {
        "0": "0 fl oz",
@@ -1585,7 +1586,8 @@
      {
       "preset": [
        "0.5 fl oz",
-       "0.05 cup"
+       "0.05 cup",
+       "1 fl oz = 0.1 cup"
       ],
       "typed": {
        "0": "0 cup",
@@ -1626,7 +1628,3873 @@
       }
      }
     ]
-   }
+   ]
+  }
+ ],
+ "picks": [
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"EUR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.9324 EUR",
+   "11.65 EUR",
+   "326.33 EUR",
+   "1 USD = 0.93236 EUR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"JPY\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "162 JPY",
+   "2,024 JPY",
+   "56,672 JPY",
+   "1 USD = 161.92 JPY"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"KWD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.3077 KWD",
+   "3.85 KWD",
+   "107.70 KWD",
+   "1 USD = 0.30771 KWD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"IRR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "42,106 IRR",
+   "526,321 IRR",
+   "14,736,995 IRR",
+   "1 USD = 42,106 IRR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"USD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1.07 USD",
+   "13.41 USD",
+   "375.39 USD",
+   "1 EUR = 1.0725 USD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"JPY\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "174 JPY",
+   "2,171 JPY",
+   "60,783 JPY",
+   "1 EUR = 173.67 JPY"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"KWD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.33 KWD",
+   "4.13 KWD",
+   "115.51 KWD",
+   "1 EUR = 0.33003 KWD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"IRR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "45,160 IRR",
+   "564,504 IRR",
+   "15,806,121 IRR",
+   "1 EUR = 45,160 IRR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"USD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.006176 USD",
+   "0.0772 USD",
+   "2.16 USD",
+   "1 JPY = 0.0061759 USD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"EUR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.005758 EUR",
+   "0.07198 EUR",
+   "2.02 EUR",
+   "1 JPY = 0.0057582 EUR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"KWD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0019 KWD",
+   "0.02375 KWD",
+   "0.6651 KWD",
+   "1 JPY = 0.0019004 KWD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"IRR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "260 IRR",
+   "3,251 IRR",
+   "91,014 IRR",
+   "1 JPY = 260.04 IRR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"USD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3.25 USD",
+   "40.62 USD",
+   "1,137.43 USD",
+   "1 KWD = 3.2498 USD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"EUR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3.03 EUR",
+   "37.87 EUR",
+   "1,060.50 EUR",
+   "1 KWD = 3.03 EUR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"JPY\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "526 JPY",
+   "6,578 JPY",
+   "184,173 JPY",
+   "1 KWD = 526.21 JPY"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"IRR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "136,836 IRR",
+   "1,710,446 IRR",
+   "47,892,480 IRR",
+   "1 KWD = 136,836 IRR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"USD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00002375 USD",
+   "0.0002969 USD",
+   "0.008312 USD",
+   "1 IRR = 0.00002375 USD"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"EUR\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00002214 EUR",
+   "0.0002768 EUR",
+   "0.00775 EUR",
+   "1 IRR = 0.000022143 EUR"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"JPY\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.003846 JPY",
+   "0.04807 JPY",
+   "1.35 JPY",
+   "1 IRR = 0.0038456 JPY"
+  ],
+  [
+   "{\"kind\":\"currency\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"KWD\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000007308 KWD",
+   "0.00009135 KWD",
+   "0.002558 KWD",
+   "1 IRR = 0.000007308 KWD"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"mg\",\"to\":\"g\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.001 g",
+   "0.0125 g",
+   "0.35 g",
+   "1 mg = 0.001 g"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"mg\",\"to\":\"kg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000001 kg",
+   "0.0000125 kg",
+   "0.00035 kg",
+   "1 mg = 0.000001 kg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"mg\",\"to\":\"oz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000035274 oz",
+   "0.000440925 oz",
+   "0.0123459 oz",
+   "1 mg = 0.000035274 oz"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"mg\",\"to\":\"lb\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000220462 lb",
+   "0.0000275578 lb",
+   "0.000771618 lb",
+   "1 mg = 0.0000022046 lb"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"mg\",\"to\":\"st\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000000157473 st",
+   "0.00000196841 st",
+   "0.0000551156 st",
+   "1 mg = 0.00000015747 st"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"g\",\"to\":\"mg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000 mg",
+   "12,500 mg",
+   "350,000 mg",
+   "1 g = 1,000 mg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"g\",\"to\":\"kg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.001 kg",
+   "0.0125 kg",
+   "0.35 kg",
+   "1 g = 0.001 kg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.035274 oz",
+   "0.440925 oz",
+   "12.3459 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"g\",\"to\":\"lb\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00220462 lb",
+   "0.0275578 lb",
+   "0.771618 lb",
+   "1 g = 0.0022046 lb"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"g\",\"to\":\"st\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000157473 st",
+   "0.00196841 st",
+   "0.0551156 st",
+   "1 g = 0.00015747 st"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"mg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000,000 mg",
+   "12,500,000 mg",
+   "350,000,000 mg",
+   "1 kg = 1,000,000 mg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"g\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000 g",
+   "12,500 g",
+   "350,000 g",
+   "1 kg = 1,000 g"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"oz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "35.274 oz",
+   "440.925 oz",
+   "12,345.9 oz",
+   "1 kg = 35.274 oz"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"lb\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2.20462 lb",
+   "27.5578 lb",
+   "771.618 lb",
+   "1 kg = 2.2046 lb"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"st\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.157473 st",
+   "1.96841 st",
+   "55.1156 st",
+   "1 kg = 0.15747 st"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"mg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "28,349.5 mg",
+   "354,369 mg",
+   "9,922,333 mg",
+   "1 oz = 28,350 mg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "28.3495 g",
+   "354.369 g",
+   "9,922.33 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"kg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0283495 kg",
+   "0.354369 kg",
+   "9.92233 kg",
+   "1 oz = 0.02835 kg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"lb\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 lb",
+   "0.78125 lb",
+   "21.875 lb",
+   "1 oz = 0.0625 lb"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"st\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00446429 st",
+   "0.0558036 st",
+   "1.5625 st",
+   "1 oz = 0.0044643 st"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"lb\",\"to\":\"mg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "453,592 mg",
+   "5,669,905 mg",
+   "158,757,330 mg",
+   "1 lb = 453,592 mg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"lb\",\"to\":\"g\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "453.592 g",
+   "5,669.9 g",
+   "158,757 g",
+   "1 lb = 453.59 g"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"lb\",\"to\":\"kg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.453592 kg",
+   "5.6699 kg",
+   "158.757 kg",
+   "1 lb = 0.45359 kg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"lb\",\"to\":\"oz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "16 oz",
+   "200 oz",
+   "5,600 oz",
+   "1 lb = 16 oz"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"lb\",\"to\":\"st\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0714286 st",
+   "0.892857 st",
+   "25 st",
+   "1 lb = 0.071429 st"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"st\",\"to\":\"mg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "6,350,293 mg",
+   "79,378,665 mg",
+   "2,222,602,613 mg",
+   "1 st = 6,350,293 mg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"st\",\"to\":\"g\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "6,350.29 g",
+   "79,378.7 g",
+   "2,222,603 g",
+   "1 st = 6,350.3 g"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"st\",\"to\":\"kg\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "6.35029 kg",
+   "79.3787 kg",
+   "2,222.6 kg",
+   "1 st = 6.3503 kg"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"st\",\"to\":\"oz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "224 oz",
+   "2,800 oz",
+   "78,400 oz",
+   "1 st = 224 oz"
+  ],
+  [
+   "{\"kind\":\"weight\",\"amount\":1.0,\"from\":\"st\",\"to\":\"lb\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "14 lb",
+   "175 lb",
+   "4,900 lb",
+   "1 st = 14 lb"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.1 cm",
+   "1.25 cm",
+   "35 cm",
+   "1 mm = 0.1 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.001 m",
+   "0.0125 m",
+   "0.35 m",
+   "1 mm = 0.001 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000001 km",
+   "0.0000125 km",
+   "0.00035 km",
+   "1 mm = 0.000001 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0393701 in",
+   "0.492126 in",
+   "13.7795 in",
+   "1 mm = 0.03937 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00328084 ft",
+   "0.0410105 ft",
+   "1.14829 ft",
+   "1 mm = 0.0032808 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00109361 yd",
+   "0.0136702 yd",
+   "0.382765 yd",
+   "1 mm = 0.0010936 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mm\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000000621371 mi",
+   "0.00000776714 mi",
+   "0.00021748 mi",
+   "1 mm = 0.00000062137 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "10 mm",
+   "125 mm",
+   "3,500 mm",
+   "1 cm = 10 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.01 m",
+   "0.125 m",
+   "3.5 m",
+   "1 cm = 0.01 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00001 km",
+   "0.000125 km",
+   "0.0035 km",
+   "1 cm = 0.00001 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.393701 in",
+   "4.92126 in",
+   "137.795 in",
+   "1 cm = 0.3937 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0328084 ft",
+   "0.410105 ft",
+   "11.4829 ft",
+   "1 cm = 0.032808 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0109361 yd",
+   "0.136702 yd",
+   "3.82765 yd",
+   "1 cm = 0.010936 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"cm\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000621371 mi",
+   "0.0000776714 mi",
+   "0.0021748 mi",
+   "1 cm = 0.0000062137 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000 mm",
+   "12,500 mm",
+   "350,000 mm",
+   "1 m = 1,000 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "100 cm",
+   "1,250 cm",
+   "35,000 cm",
+   "1 m = 100 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.001 km",
+   "0.0125 km",
+   "0.35 km",
+   "1 m = 0.001 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "39.3701 in",
+   "492.126 in",
+   "13,779.5 in",
+   "1 m = 39.37 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3.28084 ft",
+   "41.0105 ft",
+   "1,148.29 ft",
+   "1 m = 3.2808 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1.09361 yd",
+   "13.6702 yd",
+   "382.765 yd",
+   "1 m = 1.0936 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"m\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000621371 mi",
+   "0.00776714 mi",
+   "0.21748 mi",
+   "1 m = 0.00062137 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000,000 mm",
+   "12,500,000 mm",
+   "350,000,000 mm",
+   "1 km = 1,000,000 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "100,000 cm",
+   "1,250,000 cm",
+   "35,000,000 cm",
+   "1 km = 100,000 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000 m",
+   "12,500 m",
+   "350,000 m",
+   "1 km = 1,000 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "39,370.1 in",
+   "492,126 in",
+   "13,779,528 in",
+   "1 km = 39,370 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3,280.84 ft",
+   "41,010.5 ft",
+   "1,148,294 ft",
+   "1 km = 3,280.8 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,093.61 yd",
+   "13,670.2 yd",
+   "382,765 yd",
+   "1 km = 1,093.6 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"km\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.621371 mi",
+   "7.76714 mi",
+   "217.48 mi",
+   "1 km = 0.62137 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "25.4 mm",
+   "317.5 mm",
+   "8,890 mm",
+   "1 in = 25.4 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2.54 cm",
+   "31.75 cm",
+   "889 cm",
+   "1 in = 2.54 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0254 m",
+   "0.3175 m",
+   "8.89 m",
+   "1 in = 0.0254 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000254 km",
+   "0.0003175 km",
+   "0.00889 km",
+   "1 in = 0.0000254 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0833333 ft",
+   "1.04167 ft",
+   "29.1667 ft",
+   "1 in = 0.083333 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0277778 yd",
+   "0.347222 yd",
+   "9.72222 yd",
+   "1 in = 0.027778 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"in\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000157828 mi",
+   "0.000197285 mi",
+   "0.00552399 mi",
+   "1 in = 0.000015783 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "304.8 mm",
+   "3,810 mm",
+   "106,680 mm",
+   "1 ft = 304.8 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "30.48 cm",
+   "381 cm",
+   "10,668 cm",
+   "1 ft = 30.48 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.3048 m",
+   "3.81 m",
+   "106.68 m",
+   "1 ft = 0.3048 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0003048 km",
+   "0.00381 km",
+   "0.10668 km",
+   "1 ft = 0.0003048 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "12 in",
+   "150 in",
+   "4,200 in",
+   "1 ft = 12 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.333333 yd",
+   "4.16667 yd",
+   "116.667 yd",
+   "1 ft = 0.33333 yd"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"ft\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000189394 mi",
+   "0.00236742 mi",
+   "0.0662879 mi",
+   "1 ft = 0.00018939 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "914.4 mm",
+   "11,430 mm",
+   "320,040 mm",
+   "1 yd = 914.4 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "91.44 cm",
+   "1,143 cm",
+   "32,004 cm",
+   "1 yd = 91.44 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.9144 m",
+   "11.43 m",
+   "320.04 m",
+   "1 yd = 0.9144 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0009144 km",
+   "0.01143 km",
+   "0.32004 km",
+   "1 yd = 0.0009144 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "36 in",
+   "450 in",
+   "12,600 in",
+   "1 yd = 36 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3 ft",
+   "37.5 ft",
+   "1,050 ft",
+   "1 yd = 3 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"yd\",\"to\":\"mi\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000568182 mi",
+   "0.00710227 mi",
+   "0.198864 mi",
+   "1 yd = 0.00056818 mi"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"mm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,609,344 mm",
+   "20,116,800 mm",
+   "563,270,400 mm",
+   "1 mi = 1,609,344 mm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"cm\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "160,934 cm",
+   "2,011,680 cm",
+   "56,327,040 cm",
+   "1 mi = 160,934 cm"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"m\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,609.34 m",
+   "20,116.8 m",
+   "563,270 m",
+   "1 mi = 1,609.3 m"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"km\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1.60934 km",
+   "20.1168 km",
+   "563.27 km",
+   "1 mi = 1.6093 km"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"in\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "63,360 in",
+   "792,000 in",
+   "22,176,000 in",
+   "1 mi = 63,360 in"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"ft\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "5,280 ft",
+   "66,000 ft",
+   "1,848,000 ft",
+   "1 mi = 5,280 ft"
+  ],
+  [
+   "{\"kind\":\"distance\",\"amount\":1.0,\"from\":\"mi\",\"to\":\"yd\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,760 yd",
+   "22,000 yd",
+   "616,000 yd",
+   "1 mi = 1,760 yd"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.001 L",
+   "0.0125 L",
+   "0.35 L",
+   "1 ml = 0.001 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.202884 tsp",
+   "2.53605 tsp",
+   "71.0094 tsp",
+   "1 ml = 0.203 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.067628 tbsp",
+   "0.845351 tbsp",
+   "23.6698 tbsp",
+   "1 ml = 0.0676 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.033814 fl oz",
+   "0.422675 fl oz",
+   "11.8349 fl oz",
+   "1 ml = 0.033814 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00422675 cup",
+   "0.0528344 cup",
+   "1.47936 cup",
+   "1 ml = 0.00423 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00211338 pt",
+   "0.0264172 pt",
+   "0.739682 pt",
+   "1 ml = 0.0021134 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00105669 qt",
+   "0.0132086 qt",
+   "0.369841 qt",
+   "1 ml = 0.0010567 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.000264172 gal",
+   "0.00330215 gal",
+   "0.0924602 gal",
+   "1 ml = 0.00026417 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1,000 ml",
+   "12,500 ml",
+   "350,000 ml",
+   "1 L = 1,000 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "202.884 tsp",
+   "2,536.05 tsp",
+   "71,009.4 tsp",
+   "1 L = 202.9 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "67.628 tbsp",
+   "845.351 tbsp",
+   "23,669.8 tbsp",
+   "1 L = 67 ⅝ tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "33.814 fl oz",
+   "422.675 fl oz",
+   "11,834.9 fl oz",
+   "1 L = 33.814 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "4.22675 cup",
+   "52.8344 cup",
+   "1,479.36 cup",
+   "1 L = 4.23 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2.11338 pt",
+   "26.4172 pt",
+   "739.682 pt",
+   "1 L = 2.1134 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "1.05669 qt",
+   "13.2086 qt",
+   "369.841 qt",
+   "1 L = 1.0567 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.264172 gal",
+   "3.30215 gal",
+   "92.4602 gal",
+   "1 L = 0.26417 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "4.92892 ml",
+   "61.6115 ml",
+   "1,725.12 ml",
+   "1 tsp = 4.9289 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00492892 L",
+   "0.0616115 L",
+   "1.72512 L",
+   "1 tsp = 0.0049289 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.333333 tbsp",
+   "4.16667 tbsp",
+   "116.667 tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.166667 fl oz",
+   "2.08333 fl oz",
+   "58.3333 fl oz",
+   "1 tsp = 0.16667 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0208333 cup",
+   "0.260417 cup",
+   "7.29167 cup",
+   "1 tsp = 0.0208 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0104167 pt",
+   "0.130208 pt",
+   "3.64583 pt",
+   "1 tsp = 0.010417 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00520833 qt",
+   "0.0651042 qt",
+   "1.82292 qt",
+   "1 tsp = 0.0052083 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00130208 gal",
+   "0.016276 gal",
+   "0.455729 gal",
+   "1 tsp = 0.0013021 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "14.7868 ml",
+   "184.835 ml",
+   "5,175.37 ml",
+   "1 tbsp = 14.787 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0147868 L",
+   "0.184835 L",
+   "5.17537 L",
+   "1 tbsp = 0.014787 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3 tsp",
+   "37.5 tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.5 fl oz",
+   "6.25 fl oz",
+   "175 fl oz",
+   "1 tbsp = 0.5 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 cup",
+   "0.78125 cup",
+   "21.875 cup",
+   "1 tbsp = 0.0625 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.03125 pt",
+   "0.390625 pt",
+   "10.9375 pt",
+   "1 tbsp = 0.03125 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.015625 qt",
+   "0.195313 qt",
+   "5.46875 qt",
+   "1 tbsp = 0.015625 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.00390625 gal",
+   "0.0488281 gal",
+   "1.36719 gal",
+   "1 tbsp = 0.0039063 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "29.5735 ml",
+   "369.669 ml",
+   "10,350.7 ml",
+   "1 fl oz = 29.574 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0295735 L",
+   "0.369669 L",
+   "10.3507 L",
+   "1 fl oz = 0.029574 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "6 tsp",
+   "75 tsp",
+   "2,100 tsp",
+   "1 fl oz = 6 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2 tbsp",
+   "25 tbsp",
+   "700 tbsp",
+   "1 fl oz = 2 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.125 cup",
+   "1.5625 cup",
+   "43.75 cup",
+   "1 fl oz = ⅛ cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 pt",
+   "0.78125 pt",
+   "21.875 pt",
+   "1 fl oz = 0.0625 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.03125 qt",
+   "0.390625 qt",
+   "10.9375 qt",
+   "1 fl oz = 0.03125 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0078125 gal",
+   "0.0976563 gal",
+   "2.73437 gal",
+   "1 fl oz = 0.0078125 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "236.588 ml",
+   "2,957.35 ml",
+   "82,805.9 ml",
+   "1 cup = 236.59 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.236588 L",
+   "2.95735 L",
+   "82.8059 L",
+   "1 cup = 0.23659 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "48 tsp",
+   "600 tsp",
+   "16,800 tsp",
+   "1 cup = 48 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "16 tbsp",
+   "200 tbsp",
+   "5,600 tbsp",
+   "1 cup = 16 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "8 fl oz",
+   "100 fl oz",
+   "2,800 fl oz",
+   "1 cup = 8 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.5 pt",
+   "6.25 pt",
+   "175 pt",
+   "1 cup = 0.5 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.25 qt",
+   "3.125 qt",
+   "87.5 qt",
+   "1 cup = 0.25 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 gal",
+   "0.78125 gal",
+   "21.875 gal",
+   "1 cup = 0.0625 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "473.176 ml",
+   "5,914.71 ml",
+   "165,612 ml",
+   "1 pt = 473.18 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.473176 L",
+   "5.91471 L",
+   "165.612 L",
+   "1 pt = 0.47318 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "96 tsp",
+   "1,200 tsp",
+   "33,600 tsp",
+   "1 pt = 96 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "32 tbsp",
+   "400 tbsp",
+   "11,200 tbsp",
+   "1 pt = 32 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "16 fl oz",
+   "200 fl oz",
+   "5,600 fl oz",
+   "1 pt = 16 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2 cup",
+   "25 cup",
+   "700 cup",
+   "1 pt = 2 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.5 qt",
+   "6.25 qt",
+   "175 qt",
+   "1 pt = 0.5 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.125 gal",
+   "1.5625 gal",
+   "43.75 gal",
+   "1 pt = 0.125 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "946.353 ml",
+   "11,829.4 ml",
+   "331,224 ml",
+   "1 qt = 946.35 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.946353 L",
+   "11.8294 L",
+   "331.224 L",
+   "1 qt = 0.94635 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "192 tsp",
+   "2,400 tsp",
+   "67,200 tsp",
+   "1 qt = 192 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "64 tbsp",
+   "800 tbsp",
+   "22,400 tbsp",
+   "1 qt = 64 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "32 fl oz",
+   "400 fl oz",
+   "11,200 fl oz",
+   "1 qt = 32 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "4 cup",
+   "50 cup",
+   "1,400 cup",
+   "1 qt = 4 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "2 pt",
+   "25 pt",
+   "700 pt",
+   "1 qt = 2 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "0.25 gal",
+   "3.125 gal",
+   "87.5 gal",
+   "1 qt = 0.25 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3,785.41 ml",
+   "47,317.6 ml",
+   "1,324,894 ml",
+   "1 gal = 3,785.4 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "3.78541 L",
+   "47.3176 L",
+   "1,324.89 L",
+   "1 gal = 3.7854 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "768 tsp",
+   "9,600 tsp",
+   "268,800 tsp",
+   "1 gal = 768 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "256 tbsp",
+   "3,200 tbsp",
+   "89,600 tbsp",
+   "1 gal = 256 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "128 fl oz",
+   "1,600 fl oz",
+   "44,800 fl oz",
+   "1 gal = 128 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "16 cup",
+   "200 cup",
+   "5,600 cup",
+   "1 gal = 16 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "8 pt",
+   "100 pt",
+   "2,800 pt",
+   "1 gal = 8 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "4 qt",
+   "50 qt",
+   "1,400 qt",
+   "1 gal = 4 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.001 L",
+   "0.0125 L",
+   "0.35 L",
+   "1 ml = 0.001 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.2 tsp",
+   "2.5 tsp",
+   "70 tsp",
+   "1 ml = 0.2 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0666667 tbsp",
+   "0.833333 tbsp",
+   "23.3333 tbsp",
+   "1 ml = 0.0667 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0351951 fl oz",
+   "0.439938 fl oz",
+   "12.3183 fl oz",
+   "1 ml = 0.035195 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00351951 cup",
+   "0.0439938 cup",
+   "1.23183 cup",
+   "1 ml = 0.00352 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00175975 pt",
+   "0.0219969 pt",
+   "0.615914 pt",
+   "1 ml = 0.0017598 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.000879877 qt",
+   "0.0109985 qt",
+   "0.307957 qt",
+   "1 ml = 0.00087988 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.000219969 gal",
+   "0.00274962 gal",
+   "0.0769892 gal",
+   "1 ml = 0.00021997 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "1,000 ml",
+   "12,500 ml",
+   "350,000 ml",
+   "1 L = 1,000 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "200 tsp",
+   "2,500 tsp",
+   "70,000 tsp",
+   "1 L = 200 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "66.6667 tbsp",
+   "833.333 tbsp",
+   "23,333.3 tbsp",
+   "1 L = 66 ⅔ tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "35.1951 fl oz",
+   "439.938 fl oz",
+   "12,318.3 fl oz",
+   "1 L = 35.195 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "3.51951 cup",
+   "43.9938 cup",
+   "1,231.83 cup",
+   "1 L = 3.52 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "1.75975 pt",
+   "21.9969 pt",
+   "615.914 pt",
+   "1 L = 1.7598 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.879877 qt",
+   "10.9985 qt",
+   "307.957 qt",
+   "1 L = 0.87988 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"l\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.219969 gal",
+   "2.74962 gal",
+   "76.9892 gal",
+   "1 L = 0.21997 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "5 ml",
+   "62.5 ml",
+   "1,750 ml",
+   "1 tsp = 5 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.005 L",
+   "0.0625 L",
+   "1.75 L",
+   "1 tsp = 0.005 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.333333 tbsp",
+   "4.16667 tbsp",
+   "116.667 tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.175975 fl oz",
+   "2.19969 fl oz",
+   "61.5914 fl oz",
+   "1 tsp = 0.17598 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0175975 cup",
+   "0.219969 cup",
+   "6.15914 cup",
+   "1 tsp = 0.0176 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00879877 pt",
+   "0.109985 pt",
+   "3.07957 pt",
+   "1 tsp = 0.0087988 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00439938 qt",
+   "0.0549923 qt",
+   "1.53978 qt",
+   "1 tsp = 0.0043994 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00109985 gal",
+   "0.0137481 gal",
+   "0.384946 gal",
+   "1 tsp = 0.0010998 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "15 ml",
+   "187.5 ml",
+   "5,250 ml",
+   "1 tbsp = 15 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.015 L",
+   "0.1875 L",
+   "5.25 L",
+   "1 tbsp = 0.015 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "3 tsp",
+   "37.5 tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.527926 fl oz",
+   "6.59908 fl oz",
+   "184.774 fl oz",
+   "1 tbsp = 0.52793 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0527926 cup",
+   "0.659908 cup",
+   "18.4774 cup",
+   "1 tbsp = 0.0528 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0263963 pt",
+   "0.329954 pt",
+   "9.23871 pt",
+   "1 tbsp = 0.026396 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0131982 qt",
+   "0.164977 qt",
+   "4.61935 qt",
+   "1 tbsp = 0.013198 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00329954 gal",
+   "0.0412442 gal",
+   "1.15484 gal",
+   "1 tbsp = 0.0032995 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "28.4131 ml",
+   "355.163 ml",
+   "9,944.57 ml",
+   "1 fl oz = 28.413 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0284131 L",
+   "0.355163 L",
+   "9.94457 L",
+   "1 fl oz = 0.028413 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "5.68261 tsp",
+   "71.0327 tsp",
+   "1,988.91 tsp",
+   "1 fl oz = 5.68 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "1.8942 tbsp",
+   "23.6776 tbsp",
+   "662.971 tbsp",
+   "1 fl oz = 1.89 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.1 cup",
+   "1.25 cup",
+   "35 cup",
+   "1 fl oz = 0.1 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.05 pt",
+   "0.625 pt",
+   "17.5 pt",
+   "1 fl oz = 0.05 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.025 qt",
+   "0.3125 qt",
+   "8.75 qt",
+   "1 fl oz = 0.025 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"floz\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00625 gal",
+   "0.078125 gal",
+   "2.1875 gal",
+   "1 fl oz = 0.00625 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "284.131 ml",
+   "3,551.63 ml",
+   "99,445.7 ml",
+   "1 cup = 284.13 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.284131 L",
+   "3.55163 L",
+   "99.4457 L",
+   "1 cup = 0.28413 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "56.8261 tsp",
+   "710.327 tsp",
+   "19,889.1 tsp",
+   "1 cup = 56.83 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "18.942 tbsp",
+   "236.776 tbsp",
+   "6,629.71 tbsp",
+   "1 cup = 18.94 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "10 fl oz",
+   "125 fl oz",
+   "3,500 fl oz",
+   "1 cup = 10 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.5 pt",
+   "6.25 pt",
+   "175 pt",
+   "1 cup = 0.5 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.25 qt",
+   "3.125 qt",
+   "87.5 qt",
+   "1 cup = 0.25 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0625 gal",
+   "0.78125 gal",
+   "21.875 gal",
+   "1 cup = 0.0625 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "568.261 ml",
+   "7,103.27 ml",
+   "198,891 ml",
+   "1 pt = 568.26 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.568261 L",
+   "7.10327 L",
+   "198.891 L",
+   "1 pt = 0.56826 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "113.652 tsp",
+   "1,420.65 tsp",
+   "39,778.3 tsp",
+   "1 pt = 113.7 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "37.8841 tbsp",
+   "473.551 tbsp",
+   "13,259.4 tbsp",
+   "1 pt = 37.88 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "20 fl oz",
+   "250 fl oz",
+   "7,000 fl oz",
+   "1 pt = 20 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "2 cup",
+   "25 cup",
+   "700 cup",
+   "1 pt = 2 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.5 qt",
+   "6.25 qt",
+   "175 qt",
+   "1 pt = 0.5 qt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"pt\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.125 gal",
+   "1.5625 gal",
+   "43.75 gal",
+   "1 pt = 0.125 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "1,136.52 ml",
+   "14,206.5 ml",
+   "397,783 ml",
+   "1 qt = 1,136.5 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "1.13652 L",
+   "14.2065 L",
+   "397.783 L",
+   "1 qt = 1.1365 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "227.305 tsp",
+   "2,841.31 tsp",
+   "79,556.6 tsp",
+   "1 qt = 227.3 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "75.7682 tbsp",
+   "947.102 tbsp",
+   "26,518.9 tbsp",
+   "1 qt = 75.77 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "40 fl oz",
+   "500 fl oz",
+   "14,000 fl oz",
+   "1 qt = 40 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "4 cup",
+   "50 cup",
+   "1,400 cup",
+   "1 qt = 4 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "2 pt",
+   "25 pt",
+   "700 pt",
+   "1 qt = 2 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"qt\",\"to\":\"gal\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "0.25 gal",
+   "3.125 gal",
+   "87.5 gal",
+   "1 qt = 0.25 gal"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"ml\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "4,546.09 ml",
+   "56,826.1 ml",
+   "1,591,132 ml",
+   "1 gal = 4,546.1 ml"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"l\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "4.54609 L",
+   "56.8261 L",
+   "1,591.13 L",
+   "1 gal = 4.5461 L"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"tsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "909.218 tsp",
+   "11,365.2 tsp",
+   "318,226 tsp",
+   "1 gal = 909.2 tsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"tbsp\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "303.073 tbsp",
+   "3,788.41 tbsp",
+   "106,075 tbsp",
+   "1 gal = 303.1 tbsp"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"floz\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "160 fl oz",
+   "2,000 fl oz",
+   "56,000 fl oz",
+   "1 gal = 160 fl oz"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"cup\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "16 cup",
+   "200 cup",
+   "5,600 cup",
+   "1 gal = 16 cup"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"pt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "8 pt",
+   "100 pt",
+   "2,800 pt",
+   "1 gal = 8 pt"
+  ],
+  [
+   "{\"kind\":\"volume\",\"amount\":1.0,\"from\":\"gal\",\"to\":\"qt\",\"of\":\"\",\"karat\":24,\"system\":\"uk\"}",
+   "4 qt",
+   "50 qt",
+   "1,400 qt",
+   "1 gal = 4 qt"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "16 tbsp",
+   "200 tbsp",
+   "5,600 tbsp",
+   "1 cup = 16 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "16 tbsp",
+   "200 tbsp",
+   "5,600 tbsp",
+   "1 cup = 16 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "48 tsp",
+   "600 tsp",
+   "16,800 tsp",
+   "1 cup = 48 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "48 tsp",
+   "600 tsp",
+   "16,800 tsp",
+   "1 cup = 48 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "236.6 ml",
+   "2,957 ml",
+   "82,806 ml",
+   "1 cup = 236.59 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "236.6 ml",
+   "2,957 ml",
+   "82,806 ml",
+   "1 cup = 236.59 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "120 g",
+   "1,500 g",
+   "42,000 g",
+   "1 cup = 120 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "336 g",
+   "4,200 g",
+   "117,600 g",
+   "1 cup = 336 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "4.233 oz",
+   "52.91 oz",
+   "1,482 oz",
+   "1 cup = 4.2329 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "11.85 oz",
+   "148.2 oz",
+   "4,148 oz",
+   "1 cup = 11.852 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 cup",
+   "0.781 cup",
+   "21 ⅞ cup",
+   "1 tbsp = 0.0625 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0625 cup",
+   "0.781 cup",
+   "21 ⅞ cup",
+   "1 tbsp = 0.0625 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "14.79 ml",
+   "184.8 ml",
+   "5,175 ml",
+   "1 tbsp = 14.787 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "14.79 ml",
+   "184.8 ml",
+   "5,175 ml",
+   "1 tbsp = 14.787 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "7.5 g",
+   "93.75 g",
+   "2,625 g",
+   "1 tbsp = 7.5 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "21 g",
+   "262.5 g",
+   "7,350 g",
+   "1 tbsp = 21 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.2646 oz",
+   "3.307 oz",
+   "92.59 oz",
+   "1 tbsp = 0.26455 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.7408 oz",
+   "9.259 oz",
+   "259.3 oz",
+   "1 tbsp = 0.74075 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.0208 cup",
+   "0.26 cup",
+   "7.29 cup",
+   "1 tsp = 0.0208 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0208 cup",
+   "0.26 cup",
+   "7.29 cup",
+   "1 tsp = 0.0208 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "4.929 ml",
+   "61.61 ml",
+   "1,725 ml",
+   "1 tsp = 4.9289 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "4.929 ml",
+   "61.61 ml",
+   "1,725 ml",
+   "1 tsp = 4.9289 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "2.5 g",
+   "31.25 g",
+   "875 g",
+   "1 tsp = 2.5 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "7 g",
+   "87.5 g",
+   "2,450 g",
+   "1 tsp = 7 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.08818 oz",
+   "1.102 oz",
+   "30.86 oz",
+   "1 tsp = 0.088185 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.2469 oz",
+   "3.086 oz",
+   "86.42 oz",
+   "1 tsp = 0.24692 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.00423 cup",
+   "0.0528 cup",
+   "1.48 cup",
+   "1 ml = 0.00423 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.00423 cup",
+   "0.0528 cup",
+   "1.48 cup",
+   "1 ml = 0.00423 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.0676 tbsp",
+   "0.845 tbsp",
+   "23 ⅔ tbsp",
+   "1 ml = 0.0676 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0676 tbsp",
+   "0.845 tbsp",
+   "23 ⅔ tbsp",
+   "1 ml = 0.0676 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.203 tsp",
+   "2.54 tsp",
+   "71.01 tsp",
+   "1 ml = 0.203 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.203 tsp",
+   "2.54 tsp",
+   "71.01 tsp",
+   "1 ml = 0.203 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.5072 g",
+   "6.34 g",
+   "177.5 g",
+   "1 ml = 0.50721 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "1.42 g",
+   "17.75 g",
+   "497.1 g",
+   "1 ml = 1.4202 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.01789 oz",
+   "0.2236 oz",
+   "6.262 oz",
+   "1 ml = 0.017891 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0501 oz",
+   "0.6262 oz",
+   "17.53 oz",
+   "1 ml = 0.050096 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.00833 cup",
+   "0.104 cup",
+   "2.92 cup",
+   "1 g = 0.00833 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.00298 cup",
+   "0.0372 cup",
+   "1.04 cup",
+   "1 g = 0.00298 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.133 tbsp",
+   "1 ⅔ tbsp",
+   "46 ⅔ tbsp",
+   "1 g = 0.133 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0476 tbsp",
+   "0.595 tbsp",
+   "16 ⅔ tbsp",
+   "1 g = 0.0476 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.4 tsp",
+   "5 tsp",
+   "140 tsp",
+   "1 g = 0.4 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.143 tsp",
+   "1.79 tsp",
+   "50 tsp",
+   "1 g = 0.143 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "1.972 ml",
+   "24.64 ml",
+   "690 ml",
+   "1 g = 1.9716 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.7041 ml",
+   "8.802 ml",
+   "246.4 ml",
+   "1 g = 0.70413 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "0.236 cup",
+   "2.95 cup",
+   "82.69 cup",
+   "1 oz = 0.236 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "0.0844 cup",
+   "1.05 cup",
+   "29.53 cup",
+   "1 oz = 0.0844 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "3.78 tbsp",
+   "47 ¼ tbsp",
+   "1,323 tbsp",
+   "1 oz = 3.78 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "1.35 tbsp",
+   "16 ⅞ tbsp",
+   "472.5 tbsp",
+   "1 oz = 1.35 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "11.34 tsp",
+   "141 ¾ tsp",
+   "3,969 tsp",
+   "1 oz = 11.34 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "4.05 tsp",
+   "50 ⅝ tsp",
+   "1,417 tsp",
+   "1 oz = 4.05 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "55.89 ml",
+   "698.7 ml",
+   "19,563 ml",
+   "1 oz = 55.893 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "19.96 ml",
+   "249.5 ml",
+   "6,987 ml",
+   "1 oz = 19.962 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"us\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"us\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "18.94 tbsp",
+   "236.8 tbsp",
+   "6,630 tbsp",
+   "1 cup = 18.94 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "18.94 tbsp",
+   "236.8 tbsp",
+   "6,630 tbsp",
+   "1 cup = 18.94 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "56.83 tsp",
+   "710.3 tsp",
+   "19,889 tsp",
+   "1 cup = 56.83 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "56.83 tsp",
+   "710.3 tsp",
+   "19,889 tsp",
+   "1 cup = 56.83 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "284.1 ml",
+   "3,552 ml",
+   "99,446 ml",
+   "1 cup = 284.13 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "284.1 ml",
+   "3,552 ml",
+   "99,446 ml",
+   "1 cup = 284.13 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "144.1 g",
+   "1,801 g",
+   "50,440 g",
+   "1 cup = 144.11 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "403.5 g",
+   "5,044 g",
+   "141,232 g",
+   "1 cup = 403.52 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "5.083 oz",
+   "63.54 oz",
+   "1,779 oz",
+   "1 cup = 5.0835 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "14.23 oz",
+   "177.9 oz",
+   "4,982 oz",
+   "1 cup = 14.234 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0528 cup",
+   "0.66 cup",
+   "18.48 cup",
+   "1 tbsp = 0.0528 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0528 cup",
+   "0.66 cup",
+   "18.48 cup",
+   "1 tbsp = 0.0528 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "15 ml",
+   "187.5 ml",
+   "5,250 ml",
+   "1 tbsp = 15 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "15 ml",
+   "187.5 ml",
+   "5,250 ml",
+   "1 tbsp = 15 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "7.608 g",
+   "95.1 g",
+   "2,663 g",
+   "1 tbsp = 7.6082 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "21.3 g",
+   "266.3 g",
+   "7,456 g",
+   "1 tbsp = 21.303 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.2684 oz",
+   "3.355 oz",
+   "93.93 oz",
+   "1 tbsp = 0.26837 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.7514 oz",
+   "9.393 oz",
+   "263 oz",
+   "1 tbsp = 0.75144 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0176 cup",
+   "0.22 cup",
+   "6.16 cup",
+   "1 tsp = 0.0176 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0176 cup",
+   "0.22 cup",
+   "6.16 cup",
+   "1 tsp = 0.0176 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "5 ml",
+   "62.5 ml",
+   "1,750 ml",
+   "1 tsp = 5 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "5 ml",
+   "62.5 ml",
+   "1,750 ml",
+   "1 tsp = 5 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "2.536 g",
+   "31.7 g",
+   "887.6 g",
+   "1 tsp = 2.5361 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "7.101 g",
+   "88.76 g",
+   "2,485 g",
+   "1 tsp = 7.1009 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.08946 oz",
+   "1.118 oz",
+   "31.31 oz",
+   "1 tsp = 0.089457 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.2505 oz",
+   "3.131 oz",
+   "87.67 oz",
+   "1 tsp = 0.25048 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00352 cup",
+   "0.044 cup",
+   "1.23 cup",
+   "1 ml = 0.00352 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00352 cup",
+   "0.044 cup",
+   "1.23 cup",
+   "1 ml = 0.00352 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0667 tbsp",
+   "0.833 tbsp",
+   "23 ⅓ tbsp",
+   "1 ml = 0.0667 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0667 tbsp",
+   "0.833 tbsp",
+   "23 ⅓ tbsp",
+   "1 ml = 0.0667 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.2 tsp",
+   "2 ½ tsp",
+   "70 tsp",
+   "1 ml = 0.2 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.2 tsp",
+   "2 ½ tsp",
+   "70 tsp",
+   "1 ml = 0.2 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.5072 g",
+   "6.34 g",
+   "177.5 g",
+   "1 ml = 0.50721 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "1.42 g",
+   "17.75 g",
+   "497.1 g",
+   "1 ml = 1.4202 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.01789 oz",
+   "0.2236 oz",
+   "6.262 oz",
+   "1 ml = 0.017891 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0501 oz",
+   "0.6262 oz",
+   "17.53 oz",
+   "1 ml = 0.050096 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00694 cup",
+   "0.0867 cup",
+   "2.43 cup",
+   "1 g = 0.00694 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.00248 cup",
+   "0.031 cup",
+   "0.867 cup",
+   "1 g = 0.00248 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.131 tbsp",
+   "1.64 tbsp",
+   "46 tbsp",
+   "1 g = 0.131 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0469 tbsp",
+   "0.587 tbsp",
+   "16.43 tbsp",
+   "1 g = 0.0469 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.394 tsp",
+   "4.93 tsp",
+   "138 tsp",
+   "1 g = 0.394 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.141 tsp",
+   "1.76 tsp",
+   "49.29 tsp",
+   "1 g = 0.141 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "1.972 ml",
+   "24.64 ml",
+   "690 ml",
+   "1 g = 1.9716 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.7041 ml",
+   "8.802 ml",
+   "246.4 ml",
+   "1 g = 0.70413 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "0.197 cup",
+   "2.46 cup",
+   "68.85 cup",
+   "1 oz = 0.197 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "0.0703 cup",
+   "⅞ cup",
+   "24.59 cup",
+   "1 oz = 0.0703 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "3.73 tbsp",
+   "46.58 tbsp",
+   "1,304 tbsp",
+   "1 oz = 3.73 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "1 ⅓ tbsp",
+   "16.63 tbsp",
+   "465.8 tbsp",
+   "1 oz = 1 ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "11.18 tsp",
+   "139.7 tsp",
+   "3,913 tsp",
+   "1 oz = 11.18 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "3.99 tsp",
+   "49.9 tsp",
+   "1,397 tsp",
+   "1 oz = 3.99 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "55.89 ml",
+   "698.7 ml",
+   "19,563 ml",
+   "1 oz = 55.893 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "19.96 ml",
+   "249.5 ml",
+   "6,987 ml",
+   "1 oz = 19.962 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"uk\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"uk\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "16 ⅔ tbsp",
+   "208 ⅓ tbsp",
+   "5,833 ⅓ tbsp",
+   "1 cup = 16 ⅔ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "16 ⅔ tbsp",
+   "208 ⅓ tbsp",
+   "5,833 ⅓ tbsp",
+   "1 cup = 16 ⅔ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "50 tsp",
+   "625 tsp",
+   "17,500 tsp",
+   "1 cup = 50 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "50 tsp",
+   "625 tsp",
+   "17,500 tsp",
+   "1 cup = 50 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "250 ml",
+   "3,125 ml",
+   "87,500 ml",
+   "1 cup = 250 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "250 ml",
+   "3,125 ml",
+   "87,500 ml",
+   "1 cup = 250 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "126.8 g",
+   "1,585 g",
+   "44,381 g",
+   "1 cup = 126.8 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "355 g",
+   "4,438 g",
+   "124,267 g",
+   "1 cup = 355.05 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "4.473 oz",
+   "55.91 oz",
+   "1,565 oz",
+   "1 cup = 4.4728 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"cup\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "12.52 oz",
+   "156.5 oz",
+   "4,383 oz",
+   "1 cup = 12.524 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.06 cup",
+   "¾ cup",
+   "21 cup",
+   "1 tbsp = 0.06 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.06 cup",
+   "¾ cup",
+   "21 cup",
+   "1 tbsp = 0.06 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "3 tsp",
+   "37 ½ tsp",
+   "1,050 tsp",
+   "1 tbsp = 3 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "15 ml",
+   "187.5 ml",
+   "5,250 ml",
+   "1 tbsp = 15 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "15 ml",
+   "187.5 ml",
+   "5,250 ml",
+   "1 tbsp = 15 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "7.608 g",
+   "95.1 g",
+   "2,663 g",
+   "1 tbsp = 7.6082 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "21.3 g",
+   "266.3 g",
+   "7,456 g",
+   "1 tbsp = 21.303 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.2684 oz",
+   "3.355 oz",
+   "93.93 oz",
+   "1 tbsp = 0.26837 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tbsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.7514 oz",
+   "9.393 oz",
+   "263 oz",
+   "1 tbsp = 0.75144 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.02 cup",
+   "¼ cup",
+   "7 cup",
+   "1 tsp = 0.02 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.02 cup",
+   "¼ cup",
+   "7 cup",
+   "1 tsp = 0.02 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "⅓ tbsp",
+   "4.17 tbsp",
+   "116 ⅔ tbsp",
+   "1 tsp = ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "5 ml",
+   "62.5 ml",
+   "1,750 ml",
+   "1 tsp = 5 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "5 ml",
+   "62.5 ml",
+   "1,750 ml",
+   "1 tsp = 5 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "2.536 g",
+   "31.7 g",
+   "887.6 g",
+   "1 tsp = 2.5361 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "7.101 g",
+   "88.76 g",
+   "2,485 g",
+   "1 tsp = 7.1009 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.08946 oz",
+   "1.118 oz",
+   "31.31 oz",
+   "1 tsp = 0.089457 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"tsp\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.2505 oz",
+   "3.131 oz",
+   "87.67 oz",
+   "1 tsp = 0.25048 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.004 cup",
+   "0.05 cup",
+   "1.4 cup",
+   "1 ml = 0.004 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.004 cup",
+   "0.05 cup",
+   "1.4 cup",
+   "1 ml = 0.004 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.0667 tbsp",
+   "0.833 tbsp",
+   "23 ⅓ tbsp",
+   "1 ml = 0.0667 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.0667 tbsp",
+   "0.833 tbsp",
+   "23 ⅓ tbsp",
+   "1 ml = 0.0667 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.2 tsp",
+   "2 ½ tsp",
+   "70 tsp",
+   "1 ml = 0.2 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.2 tsp",
+   "2 ½ tsp",
+   "70 tsp",
+   "1 ml = 0.2 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.5072 g",
+   "6.34 g",
+   "177.5 g",
+   "1 ml = 0.50721 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "1.42 g",
+   "17.75 g",
+   "497.1 g",
+   "1 ml = 1.4202 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.01789 oz",
+   "0.2236 oz",
+   "6.262 oz",
+   "1 ml = 0.017891 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"ml\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.0501 oz",
+   "0.6262 oz",
+   "17.53 oz",
+   "1 ml = 0.050096 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.00789 cup",
+   "0.0986 cup",
+   "2.76 cup",
+   "1 g = 0.00789 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.00282 cup",
+   "0.0352 cup",
+   "0.986 cup",
+   "1 g = 0.00282 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.131 tbsp",
+   "1.64 tbsp",
+   "46 tbsp",
+   "1 g = 0.131 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.0469 tbsp",
+   "0.587 tbsp",
+   "16.43 tbsp",
+   "1 g = 0.0469 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.394 tsp",
+   "4.93 tsp",
+   "138 tsp",
+   "1 g = 0.394 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.141 tsp",
+   "1.76 tsp",
+   "49.29 tsp",
+   "1 g = 0.141 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "1.972 ml",
+   "24.64 ml",
+   "690 ml",
+   "1 g = 1.9716 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.7041 ml",
+   "8.802 ml",
+   "246.4 ml",
+   "1 g = 0.70413 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"g\",\"to\":\"oz\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.03527 oz",
+   "0.4409 oz",
+   "12.35 oz",
+   "1 g = 0.035274 oz"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "0.224 cup",
+   "2.79 cup",
+   "78 ¼ cup",
+   "1 oz = 0.224 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"cup\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "0.0798 cup",
+   "1 cup",
+   "27.95 cup",
+   "1 oz = 0.0798 cup"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "3.73 tbsp",
+   "46.58 tbsp",
+   "1,304 tbsp",
+   "1 oz = 3.73 tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tbsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "1 ⅓ tbsp",
+   "16.63 tbsp",
+   "465.8 tbsp",
+   "1 oz = 1 ⅓ tbsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "11.18 tsp",
+   "139.7 tsp",
+   "3,913 tsp",
+   "1 oz = 11.18 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"tsp\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "3.99 tsp",
+   "49.9 tsp",
+   "1,397 tsp",
+   "1 oz = 3.99 tsp"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "55.89 ml",
+   "698.7 ml",
+   "19,563 ml",
+   "1 oz = 55.893 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"ml\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "19.96 ml",
+   "249.5 ml",
+   "6,987 ml",
+   "1 oz = 19.962 ml"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"All-purpose (plain) flour\",\"karat\":24,\"system\":\"metric\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"baking\",\"amount\":1.0,\"from\":\"oz\",\"to\":\"g\",\"of\":\"Honey\",\"karat\":24,\"system\":\"metric\"}",
+   "28.35 g",
+   "354.4 g",
+   "9,922 g",
+   "1 oz = 28.35 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "117.02 USD",
+   "1,462.73 USD",
+   "40,956.37 USD",
+   "1 g = 117.02 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0085457 g",
+   "0.10682 g",
+   "2.991 g",
+   "1 USD = 0.0085457 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "68.26 USD",
+   "853.26 USD",
+   "23,891.21 USD",
+   "1 g = 68.26 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.01465 g",
+   "0.18312 g",
+   "5.1274 g",
+   "1 USD = 0.01465 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"USD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.9713 USD",
+   "12.14 USD",
+   "339.96 USD",
+   "1 g = 0.9713 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"g\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "1.0295 g",
+   "12.869 g",
+   "360.33 g",
+   "1 USD = 1.0295 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"USD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "32.81 USD",
+   "410.09 USD",
+   "11,482.41 USD",
+   "1 g = 32.81 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"g\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.030481 g",
+   "0.38102 g",
+   "10.668 g",
+   "1 USD = 0.030481 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "109.10 EUR",
+   "1,363.79 EUR",
+   "38,186.08 EUR",
+   "1 g = 109.10 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0091656 g",
+   "0.11457 g",
+   "3.208 g",
+   "1 EUR = 0.0091656 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "63.64 EUR",
+   "795.54 EUR",
+   "22,275.21 EUR",
+   "1 g = 63.64 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.015713 g",
+   "0.19641 g",
+   "5.4994 g",
+   "1 EUR = 0.015713 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"EUR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.9056 EUR",
+   "11.32 EUR",
+   "316.97 EUR",
+   "1 g = 0.9056 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"g\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "1.1042 g",
+   "13.803 g",
+   "386.47 g",
+   "1 EUR = 1.1042 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"EUR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "30.59 EUR",
+   "382.35 EUR",
+   "10,705.74 EUR",
+   "1 g = 30.59 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"g\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.032693 g",
+   "0.40866 g",
+   "11.442 g",
+   "1 EUR = 0.032693 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "18,948 JPY",
+   "236,845 JPY",
+   "6,631,655 JPY",
+   "1 g = 18,948 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.000052777 g",
+   "0.00065971 g",
+   "0.018472 g",
+   "1 JPY = 0.000052777 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "11,053 JPY",
+   "138,159 JPY",
+   "3,868,465 JPY",
+   "1 g = 11,053 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000090475 g",
+   "0.0011309 g",
+   "0.031666 g",
+   "1 JPY = 0.000090475 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"JPY\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "157 JPY",
+   "1,966 JPY",
+   "55,047 JPY",
+   "1 g = 157 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"g\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0063582 g",
+   "0.079478 g",
+   "2.2254 g",
+   "1 JPY = 0.0063582 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"JPY\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "5,312 JPY",
+   "66,401 JPY",
+   "1,859,232 JPY",
+   "1 g = 5,312 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"g\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.00018825 g",
+   "0.0023531 g",
+   "0.065887 g",
+   "1 JPY = 0.00018825 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "36.01 KWD",
+   "450.10 KWD",
+   "12,602.68 KWD",
+   "1 g = 36.01 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.027772 g",
+   "0.34715 g",
+   "9.7202 g",
+   "1 KWD = 0.027772 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "21.00 KWD",
+   "262.56 KWD",
+   "7,351.57 KWD",
+   "1 g = 21.00 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.047609 g",
+   "0.59511 g",
+   "16.663 g",
+   "1 KWD = 0.047609 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"KWD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.2989 KWD",
+   "3.74 KWD",
+   "104.61 KWD",
+   "1 g = 0.2989 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"g\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "3.3458 g",
+   "41.822 g",
+   "1,171 g",
+   "1 KWD = 3.3458 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"KWD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "10.10 KWD",
+   "126.19 KWD",
+   "3,533.25 KWD",
+   "1 g = 10.10 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"g\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.099059 g",
+   "1.2382 g",
+   "34.671 g",
+   "1 KWD = 0.099059 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "4,927,133 IRR",
+   "61,589,158 IRR",
+   "1,724,496,420 IRR",
+   "1 g = 4,927,133 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000020296 g",
+   "0.000002537 g",
+   "0.000071035 g",
+   "1 IRR = 0.00000020296 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "2,874,161 IRR",
+   "35,927,009 IRR",
+   "1,005,956,245 IRR",
+   "1 g = 2,874,161 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"g\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.00000034793 g",
+   "0.0000043491 g",
+   "0.00012177 g",
+   "1 IRR = 0.00000034793 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"IRR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "40,898 IRR",
+   "511,227 IRR",
+   "14,314,362 IRR",
+   "1 g = 40,898 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"g\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.000024451 g",
+   "0.00030564 g",
+   "0.0085578 g",
+   "1 IRR = 0.000024451 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"g\",\"to\":\"IRR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "1,381,357 IRR",
+   "17,266,960 IRR",
+   "483,474,889 IRR",
+   "1 g = 1,381,357 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"g\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000072393 g",
+   "0.0000090491 g",
+   "0.00025337 g",
+   "1 IRR = 0.00000072393 g"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "3,639.67 USD",
+   "45,495.91 USD",
+   "1,273,885.35 USD",
+   "1 oz t = 3,639.67 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.00027475 oz t",
+   "0.0034344 oz t",
+   "0.096163 oz t",
+   "1 USD = 0.00027475 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "2,123.14 USD",
+   "26,539.28 USD",
+   "743,099.79 USD",
+   "1 oz t = 2,123.14 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000471 oz t",
+   "0.0058875 oz t",
+   "0.16485 oz t",
+   "1 USD = 0.000471 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"USD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "30.21 USD",
+   "377.64 USD",
+   "10,574.02 USD",
+   "1 oz t = 30.21 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"ozt\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0331 oz t",
+   "0.41375 oz t",
+   "11.585 oz t",
+   "1 USD = 0.0331 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"USD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "1,020.41 USD",
+   "12,755.10 USD",
+   "357,142.86 USD",
+   "1 oz t = 1,020.41 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"ozt\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.00098 oz t",
+   "0.01225 oz t",
+   "0.343 oz t",
+   "1 USD = 0.00098 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "3,393.48 EUR",
+   "42,418.56 EUR",
+   "1,187,719.75 EUR",
+   "1 oz t = 3,393.48 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.00029468 oz t",
+   "0.0036835 oz t",
+   "0.10314 oz t",
+   "1 EUR = 0.00029468 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "1,979.53 EUR",
+   "24,744.16 EUR",
+   "692,836.52 EUR",
+   "1 oz t = 1,979.53 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.00050517 oz t",
+   "0.0063146 oz t",
+   "0.17681 oz t",
+   "1 EUR = 0.00050517 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"EUR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "28.17 EUR",
+   "352.10 EUR",
+   "9,858.79 EUR",
+   "1 oz t = 28.17 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"ozt\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.035501 oz t",
+   "0.44377 oz t",
+   "12.425 oz t",
+   "1 EUR = 0.035501 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"EUR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "951.39 EUR",
+   "11,892.35 EUR",
+   "332,985.71 EUR",
+   "1 oz t = 951.39 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"ozt\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.0010511 oz t",
+   "0.013139 oz t",
+   "0.36788 oz t",
+   "1 EUR = 0.0010511 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "589,336 JPY",
+   "7,366,697 JPY",
+   "206,267,516 JPY",
+   "1 oz t = 589,336 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000016968 oz t",
+   "0.00002121 oz t",
+   "0.00059389 oz t",
+   "1 JPY = 0.0000016968 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "343,779 JPY",
+   "4,297,240 JPY",
+   "120,322,718 JPY",
+   "1 oz t = 343,779 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.0000029088 oz t",
+   "0.000036361 oz t",
+   "0.0010181 oz t",
+   "1 JPY = 0.0000029088 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"JPY\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "4,892 JPY",
+   "61,148 JPY",
+   "1,712,145 JPY",
+   "1 oz t = 4,892 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"ozt\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.00020442 oz t",
+   "0.0025553 oz t",
+   "0.071548 oz t",
+   "1 JPY = 0.00020442 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"JPY\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "165,224 JPY",
+   "2,065,306 JPY",
+   "57,828,571 JPY",
+   "1 oz t = 165,224 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"ozt\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000060524 oz t",
+   "0.000075655 oz t",
+   "0.0021183 oz t",
+   "1 JPY = 0.0000060524 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "1,119.96 KWD",
+   "13,999.55 KWD",
+   "391,987.26 KWD",
+   "1 oz t = 1,119.96 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.00089289 oz t",
+   "0.011161 oz t",
+   "0.31251 oz t",
+   "1 KWD = 0.00089289 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "653.31 KWD",
+   "8,166.40 KWD",
+   "228,659.24 KWD",
+   "1 oz t = 653.31 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.0015307 oz t",
+   "0.019133 oz t",
+   "0.53573 oz t",
+   "1 KWD = 0.0015307 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"KWD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "9.30 KWD",
+   "116.20 KWD",
+   "3,253.73 KWD",
+   "1 oz t = 9.30 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"ozt\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.10757 oz t",
+   "1.3446 oz t",
+   "37.649 oz t",
+   "1 KWD = 0.10757 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"KWD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "313.99 KWD",
+   "3,924.87 KWD",
+   "109,896.43 KWD",
+   "1 oz t = 313.99 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"ozt\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.0031848 oz t",
+   "0.03981 oz t",
+   "1.1147 oz t",
+   "1 KWD = 0.0031848 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "153,250,955 IRR",
+   "1,915,636,943 IRR",
+   "53,637,834,395 IRR",
+   "1 oz t = 153,250,955 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000000065252 oz t",
+   "0.000000081566 oz t",
+   "0.0000022838 oz t",
+   "1 IRR = 0.0000000065252 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "89,396,391 IRR",
+   "1,117,454,883 IRR",
+   "31,288,736,730 IRR",
+   "1 oz t = 89,396,391 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"ozt\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000000011186 oz t",
+   "0.00000013983 oz t",
+   "0.0000039151 oz t",
+   "1 IRR = 0.000000011186 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"IRR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "1,272,076 IRR",
+   "15,900,944 IRR",
+   "445,226,435 IRR",
+   "1 oz t = 1,272,076 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"ozt\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000078612 oz t",
+   "0.0000098265 oz t",
+   "0.00027514 oz t",
+   "1 IRR = 0.00000078612 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"ozt\",\"to\":\"IRR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "42,965,000 IRR",
+   "537,062,500 IRR",
+   "15,037,750,000 IRR",
+   "1 oz t = 42,965,000 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"ozt\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.000000023275 oz t",
+   "0.00000029093 oz t",
+   "0.0000081462 oz t",
+   "1 IRR = 0.000000023275 oz t"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "117,018.19 USD",
+   "1,462,727.32 USD",
+   "40,956,365.06 USD",
+   "1 kg = 117,018.19 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000085457 kg",
+   "0.00010682 kg",
+   "0.002991 kg",
+   "1 USD = 0.0000085457 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"USD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "68,260.61 USD",
+   "853,257.61 USD",
+   "23,891,212.95 USD",
+   "1 kg = 68,260.61 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.00001465 kg",
+   "0.00018312 kg",
+   "0.0051274 kg",
+   "1 USD = 0.00001465 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"USD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "971.32 USD",
+   "12,141.52 USD",
+   "339,962.58 USD",
+   "1 kg = 971.32 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"kg\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0010295 kg",
+   "0.012869 kg",
+   "0.36033 kg",
+   "1 USD = 0.0010295 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"USD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "32,806.88 USD",
+   "410,086.05 USD",
+   "11,482,409.49 USD",
+   "1 kg = 32,806.88 USD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"USD\",\"to\":\"kg\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.000030481 kg",
+   "0.00038102 kg",
+   "0.010668 kg",
+   "1 USD = 0.000030481 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "109,103.08 EUR",
+   "1,363,788.45 EUR",
+   "38,186,076.52 EUR",
+   "1 kg = 109,103.08 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000091656 kg",
+   "0.00011457 kg",
+   "0.003208 kg",
+   "1 EUR = 0.0000091656 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"EUR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "63,643.46 EUR",
+   "795,543.26 EUR",
+   "22,275,211.31 EUR",
+   "1 kg = 63,643.46 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000015713 kg",
+   "0.00019641 kg",
+   "0.0054994 kg",
+   "1 EUR = 0.000015713 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"EUR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "905.62 EUR",
+   "11,320.27 EUR",
+   "316,967.51 EUR",
+   "1 kg = 905.62 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"kg\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0011042 kg",
+   "0.013803 kg",
+   "0.38647 kg",
+   "1 EUR = 0.0011042 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"EUR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "30,587.83 EUR",
+   "382,347.83 EUR",
+   "10,705,739.31 EUR",
+   "1 kg = 30,587.83 EUR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"EUR\",\"to\":\"kg\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.000032693 kg",
+   "0.00040866 kg",
+   "0.011442 kg",
+   "1 EUR = 0.000032693 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "18,947,585 JPY",
+   "236,844,808 JPY",
+   "6,631,654,630 JPY",
+   "1 kg = 18,947,585 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.000000052777 kg",
+   "0.00000065971 kg",
+   "0.000018472 kg",
+   "1 JPY = 0.000000052777 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"JPY\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "11,052,758 JPY",
+   "138,159,471 JPY",
+   "3,868,465,201 JPY",
+   "1 kg = 11,052,758 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000000090475 kg",
+   "0.0000011309 kg",
+   "0.000031666 kg",
+   "1 JPY = 0.000000090475 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"JPY\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "157,276 JPY",
+   "1,965,955 JPY",
+   "55,046,740 JPY",
+   "1 kg = 157,276 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"kg\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0000063582 kg",
+   "0.000079478 kg",
+   "0.0022254 kg",
+   "1 JPY = 0.0000063582 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"JPY\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "5,312,091 JPY",
+   "66,401,134 JPY",
+   "1,859,231,744 JPY",
+   "1 kg = 5,312,091 JPY"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"JPY\",\"to\":\"kg\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.00000018825 kg",
+   "0.0000023531 kg",
+   "0.000065887 kg",
+   "1 JPY = 0.00000018825 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "36,007.67 KWD",
+   "450,095.82 KWD",
+   "12,602,683.09 KWD",
+   "1 kg = 36,007.67 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "0.000027772 kg",
+   "0.00034715 kg",
+   "0.0097202 kg",
+   "1 KWD = 0.000027772 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"KWD\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "21,004.47 KWD",
+   "262,555.90 KWD",
+   "7,351,565.14 KWD",
+   "1 kg = 21,004.47 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "0.000047609 kg",
+   "0.00059511 kg",
+   "0.016663 kg",
+   "1 KWD = 0.000047609 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"KWD\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "298.89 KWD",
+   "3,736.07 KWD",
+   "104,609.88 KWD",
+   "1 kg = 298.89 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"kg\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.0033458 kg",
+   "0.041822 kg",
+   "1.171 kg",
+   "1 KWD = 0.0033458 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"KWD\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "10,095.01 KWD",
+   "126,187.58 KWD",
+   "3,533,252.22 KWD",
+   "1 kg = 10,095.01 KWD"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"KWD\",\"to\":\"kg\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "0.000099059 kg",
+   "0.0012382 kg",
+   "0.034671 kg",
+   "1 KWD = 0.000099059 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "4,927,132,629 IRR",
+   "61,589,157,861 IRR",
+   "1,724,496,420,121 IRR",
+   "1 kg = 4,927,132,629 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":24,\"system\":\"us\"}",
+   "2.030e-10 kg",
+   "0.000000002537 kg",
+   "0.000000071035 kg",
+   "1 IRR = 2.030e-10 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"IRR\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "2,874,160,700 IRR",
+   "35,927,008,753 IRR",
+   "1,005,956,245,070 IRR",
+   "1 kg = 2,874,160,700 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"kg\",\"of\":\"XAU\",\"karat\":14,\"system\":\"us\"}",
+   "3.479e-10 kg",
+   "0.0000000043491 kg",
+   "0.00000012177 kg",
+   "1 IRR = 3.479e-10 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"IRR\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "40,898,178 IRR",
+   "511,227,224 IRR",
+   "14,314,362,279 IRR",
+   "1 kg = 40,898,178 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"kg\",\"of\":\"XAG\",\"karat\":24,\"system\":\"us\"}",
+   "0.000000024451 kg",
+   "0.00000030564 kg",
+   "0.0000085578 kg",
+   "1 IRR = 0.000000024451 kg"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"kg\",\"to\":\"IRR\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "1,381,356,826 IRR",
+   "17,266,960,329 IRR",
+   "483,474,889,212 IRR",
+   "1 kg = 1,381,356,826 IRR"
+  ],
+  [
+   "{\"kind\":\"metals\",\"amount\":1.0,\"from\":\"IRR\",\"to\":\"kg\",\"of\":\"XPD\",\"karat\":24,\"system\":\"us\"}",
+   "7.239e-10 kg",
+   "0.0000000090491 kg",
+   "0.00000025337 kg",
+   "1 IRR = 7.239e-10 kg"
+  ],
+  [
+   "{\"kind\":\"oven\",\"amount\":1.0,\"from\":\"F\",\"to\":\"C\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "-17 °C",
+   "-11 °C",
+   "177 °C",
+   null
+  ],
+  [
+   "{\"kind\":\"oven\",\"amount\":1.0,\"from\":\"C\",\"to\":\"F\",\"of\":\"\",\"karat\":24,\"system\":\"us\"}",
+   "34 °F",
+   "55 °F",
+   "662 °F",
+   null
   ]
- }
-]
+ ]
+}

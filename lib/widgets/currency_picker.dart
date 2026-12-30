@@ -7,9 +7,37 @@ import 'common.dart';
 Future<String?> pickCurrency(BuildContext context, String selected) =>
     showSheet<String>(context, (_) => _CurrencyPicker(selected));
 
+/// The same list, but tapping a currency pins it.
+Future<void> editPins(BuildContext context) =>
+    showSheet<void>(context, (_) => const _CurrencyPicker(null));
+
+/// Shown where the pinned currencies would be.
+class NoPins extends StatelessWidget {
+  const NoPins({super.key});
+
+  @override
+  Widget build(BuildContext context) => Panel(
+    onTap: () => editPins(context),
+    child: const Row(
+      children: [
+        Icon(Icons.push_pin_outlined),
+        SizedBox(width: 14),
+        Expanded(
+          child: Text(
+            'Pin the currencies you use most to see them here.',
+            style: TextStyle(fontSize: 16, height: 1.35),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class _CurrencyPicker extends StatefulWidget {
   const _CurrencyPicker(this.selected);
-  final String selected;
+
+  /// Null when this is for pinning.
+  final String? selected;
   @override
   State<_CurrencyPicker> createState() => _CurrencyPickerState();
 }
@@ -17,14 +45,19 @@ class _CurrencyPicker extends StatefulWidget {
 class _CurrencyPickerState extends State<_CurrencyPicker> {
   String _query = '';
 
+  /// Pinned ones first. Fixed while this is open, so that a currency doesn't
+  /// jump away when it's pinned.
+  late final List<String> _order = () {
+    final app = AppScope.read(context);
+    return {...app.pinned, ...app.currencies}.toList();
+  }();
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final pinned = app.pinned;
-    final codes = [
-      ...pinned,
-      ...app.currencies.where((c) => !pinned.contains(c)),
-    ].where((c) => currencyMatches(c, _query)).toList();
+    final picking = widget.selected != null;
+    final codes = _order.where((c) => currencyMatches(c, _query)).toList();
     final pill = UnderlineInputBorder(
       borderSide: BorderSide.none,
       borderRadius: BorderRadius.circular(40),
@@ -33,6 +66,14 @@ class _CurrencyPickerState extends State<_CurrencyPicker> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         children: [
+          if (!picking)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 14),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text('Pinned currencies', style: sheetTitleStyle),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
@@ -71,12 +112,14 @@ class _CurrencyPickerState extends State<_CurrencyPicker> {
                           tooltip: isPinned ? 'Unpin $c' : 'Pin $c',
                           icon: Icon(
                             isPinned
-                                ? Icons.star_rounded
-                                : Icons.star_border_rounded,
+                                ? Icons.push_pin_rounded
+                                : Icons.push_pin_outlined,
                           ),
                           onPressed: () => app.togglePin(c),
                         ),
-                        onTap: () => Navigator.pop(context, c),
+                        onTap: () => picking
+                            ? Navigator.pop(context, c)
+                            : app.togglePin(c),
                       );
                     },
                   ),

@@ -12,4 +12,5 @@
     <color name="widget_peach">#FF9F6E</color>
     <color name="widget_on_peach">#232220</color>
     <color name="widget_on_result">#F5F2EC</color>
+    <color name="widget_faint_on_result">#B5B0A6</color>
 </resources>

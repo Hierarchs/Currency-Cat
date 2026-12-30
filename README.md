@@ -6,11 +6,14 @@ An offline-first converter for iPhone and Android, built with Flutter.
 weight and distance, a bill splitter with saved history, and folders that keep
 conversions together and add them up. A placeholder cat mascot dresses for each
 section.
-The home screen shows saved favorites. Along the top are a drop-down menu of
-everything and a calculator, whose answer can go straight into the open screen.
+The home screen shows saved favorites and what the pinned currencies are worth.
+Along the top are a calculator, whose answer can go straight into the open screen,
+and a drop-down menu of everything, grouped into Travel, Cooking and General.
+Every converter says what one is worth, such as "1 USD = 0.93 EUR".
+Settings has light and dark, pinned currencies, the widget and backups.
 Bill splits can be filed in folders, counting one person's share or all of it.
 On Android there's a home screen widget with number keys, which converts without
-opening the app. A translator covers English, Spanish, Mandarin, Cantonese, French,
+opening the app. It can be switched to any converter and unit. A translator covers English, Spanish, Mandarin, Cantonese, French,
 German, Korean and Japanese, and works offline once a language is downloaded. It
 also translates photos of signs and menus, writing the translation over the words.
 The bill splitter can read a photo of a receipt, and split it by who had what.
@@ -31,18 +34,23 @@ Everything can be saved to a backup file and restored on another phone.
 - `assets/rates.json` ships with the app, so it works offline from first launch.
 - New rates come from [currency-api](https://github.com/fawazahmed0/exchange-api)
   (free, no key), with a second host as a fallback. No personal data is sent.
-- The app checks when opened. On Android a daily background job checks too.
+- The app checks when opened. On Android a background job checks every four hours
+  too, and using the widget checks when its rates are from another day.
   iPhone background updates are not set up yet.
 - A failed or broken download never replaces saved rates.
 
 ## The Android widget
 
-- It shows one favorite at a time. Android doesn't allow text boxes in widgets,
-  so each key is a button.
-- `lib/logic/widget_deck.dart` works out every favorite in advance, and
-  `lib/data/home_widget.dart` hands them over whenever favorites or rates change.
+- Android doesn't allow text boxes in widgets, so each key is a button. Tapping
+  the name at the top picks another converter, and tapping a unit changes it. The
+  small size only steps through favorites.
+- `lib/logic/widget_deck.dart` writes down everything it can convert, and
+  `lib/data/home_widget.dart` hands that over whenever favorites, pinned
+  currencies or rates change.
+- The rates it shows are kept fresh by the app's own background job. The widget
+  starts that job itself when its rates are from another day, at most once an hour.
 - `ConverterWidget.kt` draws it in three sizes, and `WidgetDeck.kt` does the
-  typing and math. Its answers must read the same as the app's, so both sides are
+  picking, typing and math. Its answers must read the same as the app's, so both sides are
   tested against `android/app/src/test/resources/widget_cases.json`.
 - Android tests: `flutter build apk` once, then in `android` run
   `./gradlew :app:testDebugUnitTest`.

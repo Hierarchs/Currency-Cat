@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:conversion_cat/widgets/menu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -135,7 +136,10 @@ Future<AppState> launch(
   await t.pumpAndSettle();
   await t.tap(find.byTooltip('Menu'));
   await t.pumpAndSettle();
-  final item = find.widgetWithText(ListTile, 'Groups');
+  final item = find.descendant(
+    of: find.byType(MenuPanel),
+    matching: find.text('Groups'),
+  );
   await t.ensureVisible(item);
   await t.pumpAndSettle();
   await t.tap(item);
