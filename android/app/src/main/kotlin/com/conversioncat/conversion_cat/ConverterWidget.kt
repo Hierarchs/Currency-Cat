@@ -59,9 +59,12 @@ class ConverterWidget : AppWidgetProvider() {
         keepFresh(context)
     }
 
-    /** Gets new rates when these are from another day. The app then draws the widget again. */
+    /**
+     * Gets new rates when these are from another day. The app then draws the widget again. That also
+     * helps right after an update, when what the last version saved can't be read.
+     */
     private fun keepFresh(context: Context) {
-        val date = deck(context)?.date ?: return
+        val date = deck(context)?.date ?: ""
         val now = clock()
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
         if (date >= day.format(Date(now))) return

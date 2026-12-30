@@ -29,6 +29,8 @@ void backgroundMain() {
     }
     final store = RatesStore(prefs);
     final current = await store.load();
+    // After an update, the widget can't read what the last version gave it.
+    await updateHomeWidget(AppState(prefs, store, current));
     if (!store.isDue(current)) return true;
     try {
       final rates = await store.download(current);

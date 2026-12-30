@@ -37,6 +37,16 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w411dp-h914dp-420dpi")
 class ConverterWidgetTest {
+    private val asked = mutableListOf<Unit>()
+
+    /** Noon on 27 December 2026, the day of the rates. */
+    private var now = 1798372800000L
+
+    init {
+        ConverterWidget.fetchRates = { asked += Unit }
+        ConverterWidget.clock = { now }
+    }
+
     private val app: Application = RuntimeEnvironment.getApplication()
     private val manager = AppWidgetManager.getInstance(app)
     private val widget = ConverterWidget()
@@ -46,15 +56,10 @@ class ConverterWidgetTest {
     private val wide = SizeF(276f, 220f)
     private val small = SizeF(276f, 86f)
 
-    private val asked = mutableListOf<Unit>()
-
-    /** Noon on 27 December 2026, the day of the rates. */
-    private var now = 1798372800000L
-
     @Before
-    fun noInternet() {
-        ConverterWidget.fetchRates = { asked += Unit }
-        ConverterWidget.clock = { now }
+    fun startOver() {
+        asked.clear()
+        reset()
     }
 
     private fun save(deck: Int = 0) {
@@ -241,6 +246,15 @@ class ConverterWidgetTest {
             assertEquals("settings", opened())
             tap(show(size), R.id.job)
         }
+    }
+
+    @Test
+    fun asksForDataItCanRead() {
+        // What version 1.13 saved, right after an update.
+        HomeWidgetPlugin.getData(app).edit().putString("deck", "[{\"id\":\"x\"}]").commit()
+        repeat(2) { widget.onUpdate(app, manager, intArrayOf(id)) }
+        assertEquals(1, asked.size)
+        assertTrue(show(tall).findViewById<View>(android.R.id.background).hasOnClickListeners())
     }
 
     @Test
