@@ -1,0 +1,67 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "groups": {
+      "$code": {
+        ".read": "$code.matches(/^[2-9B-DF-HJKMNP-TV-Z]{9}$/)",
+        ".write": "$code.matches(/^[2-9B-DF-HJKMNP-TV-Z]{9}$/) && (!data.exists() || !newData.exists())",
+        ".validate": "newData.hasChildren(['info', 'people', 'changed'])",
+        "changed": {
+          ".write": "newData.exists()",
+          ".validate": "newData.val() === now"
+        },
+        "info": {
+          ".write": "newData.exists()",
+          ".validate": "newData.hasChildren(['name', 'currency', 'created'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+          "currency": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z]$/) && (!data.exists() || newData.val() === data.val())" },
+          "created": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+        "people": {
+          "$id": {
+            ".write": "newData.exists()",
+            ".validate": "$id.matches(/^p[2-9B-DF-HJKMNP-TV-Z]{9}$/) && newData.hasChild('name')",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+            "phone": { ".validate": "newData.isBoolean()" },
+            "gone": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "spends": {
+          "$id": {
+            ".write": "newData.exists()",
+            ".validate": "$id.matches(/^s[2-9B-DF-HJKMNP-TV-Z]{11}$/) && newData.hasChildren(['title', 'payer', 'cents', 'currency', 'rate', 'date', 'shares', 'by'])",
+            "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+            "payer": { ".validate": "newData.isString() && newData.parent().parent().parent().child('people').hasChild(newData.val())" },
+            "by": { ".validate": "newData.isString() && newData.parent().parent().parent().child('people').hasChild(newData.val())" },
+            "cents": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000000000 && newData.val() % 1 === 0" },
+            "currency": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z][A-Z][A-Z]$/)" },
+            "rate": { ".validate": "newData.isNumber() && newData.val() > 0" },
+            "date": { ".validate": "newData.isNumber()" },
+            "shares": {
+              "$person": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000000000 && newData.val() % 1 === 0 && newData.parent().parent().parent().parent().child('people').hasChild($person)" }
+            },
+            "payment": { ".validate": "newData.isBoolean()" },
+            "deleted": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "comments": {
+          "$id": {
+            ".write": "newData.exists()",
+            ".validate": "$id.matches(/^c[2-9B-DF-HJKMNP-TV-Z]{11}$/) && newData.hasChildren(['spend', 'by', 'text', 'date'])",
+            "spend": { ".validate": "newData.isString() && newData.parent().parent().parent().child('spends').hasChild(newData.val())" },
+            "by": { ".validate": "newData.isString() && newData.parent().parent().parent().child('people').hasChild(newData.val())" },
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300" },
+            "date": { ".validate": "newData.isNumber()" },
+            "deleted": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Converter with keypad</string>
+    <string name="widget_about">Convert money, weights, cooking measures and more, without opening the app.</string>
+    <string name="widget_empty">Open Conversion Cat once to set up this widget.</string>
+    <string name="widget_answer">%1$s is %2$s</string>
+    <string name="widget_date">%1$s rates</string>
+    <string name="widget_from">From %1$s. Tap to change</string>
+    <string name="widget_to">To %1$s. Tap to change</string>
+    <string name="widget_job">%1$s. %2$s. Tap to pick another converter</string>
+    <string name="widget_settings">Settings</string>
+    <string name="widget_favorites">Your favorites</string>
+    <string name="widget_pick_job">Convert what?</string>
+    <string name="widget_pick_from">From</string>
+    <string name="widget_pick_to">To</string>
+    <string name="widget_pick_metal">Which metal?</string>
+    <string name="widget_pick_ingredient">Which ingredient?</string>
+    <string name="widget_sample_job">Currency ▾</string>
+    <string name="widget_next">Next favorite. Showing %1$d of %2$d</string>
+    <string name="widget_swap">Swap</string>
+    <string name="widget_back">Delete last digit</string>
+    <string name="widget_clear">Clear</string>
+</resources>

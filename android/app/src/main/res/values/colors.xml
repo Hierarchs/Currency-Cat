@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's page color, so opening it doesn't flash. -->
+    <color name="launch">#F4F1EA</color>
+    <!-- The home screen widget, matching theme.dart. -->
+    <color name="widget_page">#F4F1EA</color>
+    <color name="widget_card">#FFFFFF</color>
+    <color name="widget_soft">#ECE8DF</color>
+    <color name="widget_result">#232220</color>
+    <color name="widget_ink">#232220</color>
+    <color name="widget_faint">#6B675F</color>
+    <color name="widget_peach">#FF9F6E</color>
+    <color name="widget_on_peach">#232220</color>
+    <color name="widget_on_result">#F5F2EC</color>
+    <color name="widget_faint_on_result">#B5B0A6</color>
+</resources>
